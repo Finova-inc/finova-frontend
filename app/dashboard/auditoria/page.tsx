@@ -260,7 +260,7 @@ function TablaEventos({
                     </tbody>
                 </table>
             </div>
-            <div className="flex items-center justify-between gap-3 border-t border-[var(--border-subtle)] px-4 py-3 text-[12.5px] text-[var(--foreground-muted)]">
+            <div className="flex items-center justify-between gap-3 border-t border-[var(--border-subtle)] px-4 py-3 text-[13px] text-[var(--foreground-muted)]">
                 <span className="tabular">
                     {pagina.items.length > 0 ? `${primero}–${ultimo}` : "0"} de {pagina.total}
                 </span>
@@ -318,7 +318,7 @@ function FilaEvento({
                 )}
             </td>
             <td className="whitespace-nowrap px-4 py-2.5">
-                <Etiqueta tono={tono}>{etiquetaAccion(evento.accion)}</Etiqueta>
+                <Etiqueta tono={tono === "neutro" ? "callado" : tono}>{etiquetaAccion(evento.accion)}</Etiqueta>
             </td>
             <td className="px-4 py-2.5">
                 {enlace ? (

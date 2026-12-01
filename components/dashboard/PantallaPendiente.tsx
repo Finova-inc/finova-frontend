@@ -47,7 +47,7 @@ export function PantallaPendiente({
                     <Icon name={icono} className="size-5" />
                 </div>
 
-                <p className="text-[13.5px] leading-relaxed text-[var(--foreground-muted)]">
+                <p className="text-[14px] leading-relaxed text-[var(--foreground-muted)]">
                     {descripcion}
                 </p>
 

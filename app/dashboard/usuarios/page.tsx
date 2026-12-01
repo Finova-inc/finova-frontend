@@ -21,6 +21,8 @@ import { Aviso, CLASES_TH, Encabezado, Guia, ReglasGuia } from "../core-contable
 import { AccionesMiembro } from "./AccionesMiembro";
 import { FormularioUsuario } from "./FormularioUsuario";
 
+const plural = (n: number, uno: string, varios: string) => `${n} ${n === 1 ? uno : varios}`;
+
 export const dynamic = "force-dynamic";
 export const metadata = { title: "Usuarios" };
 
@@ -41,7 +43,6 @@ export default async function UsuariosPage() {
     const encabezado = (
         <Encabezado
             titulo="Usuarios"
-            descripcion="Quiénes tienen acceso a esta empresa y con qué rol. Solo el administrador los gestiona."
         />
     );
 
@@ -86,7 +87,7 @@ export default async function UsuariosPage() {
                         <div className="px-5 pt-4">
                             <PanelCabecera
                                 titulo={`${miembros.length} ${miembros.length === 1 ? "persona" : "personas"} con acceso`}
-                                nota={`${miembros.filter((m) => m.id_rol === ROL.ADMINISTRADOR).length} administradores`}
+                                nota={plural(miembros.filter((m) => m.id_rol === ROL.ADMINISTRADOR).length, "administrador", "administradores")}
                             />
                         </div>
                         <div className="overflow-x-auto pt-2">

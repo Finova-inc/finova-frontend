@@ -127,7 +127,7 @@ export function Filtros({ base, esRcv }: { readonly base: ParametrosLibro; reado
                 {hayFiltros ? (
                     <Link
                         href={urlLibro({ libro: base.libro, periodo: base.periodo })}
-                        className="text-[12.5px] font-medium text-[var(--foreground-muted)] underline-offset-4 hover:underline"
+                        className="text-[13px] font-medium text-[var(--foreground-muted)] underline-offset-4 hover:underline"
                     >
                         Quitar filtros
                     </Link>

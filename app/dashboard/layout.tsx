@@ -11,12 +11,14 @@ import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import {
     COOKIE_ANCHO_COPILOTO,
+    COOKIE_GRUPOS,
     COOKIE_MENU,
     MENU_PLEGADO,
 } from "@/components/dashboard/preferencias-panel";
 import { PreguntarSeleccion } from "@/components/dashboard/copiloto/PreguntarSeleccion";
 import { ApiError, authApi, type EmpresaDelUsuario } from "@/lib/api";
 import { leerAncho } from "@/lib/ancho-copiloto";
+import { leerGrupos } from "@/lib/menu";
 import { exigirTokenSesion, obtenerEmpresaDelToken, obtenerRolDelToken, obtenerUsuarioDelToken } from "@/lib/session";
 
 /* ============================================================================
@@ -47,7 +49,7 @@ export default async function DashboardLayout({
     const idUsuario = await obtenerUsuarioDelToken();
     // Solo para mostrar u ocultar enlaces del menú; el backend autoriza.
     const rol = await obtenerRolDelToken();
-    // Como se reparte el espacio (menu plegado, ancho del copiloto): ver preferencias-panel.ts.
+    // Como se reparte el espacio (menu plegado, grupos, ancho del copiloto): ver preferencias-panel.ts.
     const preferencias = await cookies();
     const menuPlegado = preferencias.get(COOKIE_MENU)?.value === MENU_PLEGADO;
     const anchoCopiloto = leerAncho(preferencias.get(COOKIE_ANCHO_COPILOTO)?.value);
@@ -69,7 +71,7 @@ export default async function DashboardLayout({
         <MovimientoProvider>
             <div className="flex min-h-screen flex-col bg-[var(--background)] lg:flex-row">
                 <SaltarAlContenido destino="#contenido-panel" />
-                <Sidebar plegadoInicial={menuPlegado} rol={rol} />
+                <Sidebar plegadoInicial={menuPlegado} gruposIniciales={leerGrupos(preferencias.get(COOKIE_GRUPOS)?.value)} rol={rol} />
 
                 <div className="flex min-w-0 flex-1 flex-col">
                     {/* La cabecera es sticky para que el selector de empresa, la busqueda y el tema

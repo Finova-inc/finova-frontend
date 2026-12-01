@@ -4,6 +4,8 @@ Este documento describe qué se construyó, cómo está organizado y qué práct
 de seguridad se aplicaron. Está pensado para que alguien que no participó en la
 implementación pueda revisarla o continuarla.
 
+> **Actualizado el 2026-12-01: la landing se rehízo desde una maqueta.** Hoy se compone de `SiteHeader`, `HeroSection`, `BentoInicio`, `QueEsFinova`, `Razones` (con el carrusel cliente `CarruselRazones`), `ComoFunciona`, `PricingSection` y `SiteFooter`, con todo el CSS bajo `.lp` en `components/landing/landing.css` y las capturas en `public/landing/`. Las secciones 2 a 6 de abajo describen la versión anterior (demo animada, carrusel de módulos, ventajas, testimonios y tema oscuro de la landing): `AboutSection`, `FeaturesSection`, `TrustSection`, `FaqSection`, `HeroDemo` y `ModuleStrip` ya no se muestran, aunque sus archivos siguen. Pendiente: rediseñar Confianza y Preguntas, y activar «Solicitar demo».
+>
 > **Actualizado el 2026-11-12.** La landing se rediseñó el 2 y el 5 de octubre de 2026:
 > - header fijo que se compacta al hacer scroll;
 > - hero con una demo animada del panel;
@@ -95,17 +97,14 @@ carrusel, pero no encabeza el discurso.
 
 | Archivo en public/ | Origen | Uso |
 |---|---|---|
-| `logo-finova.png` | `images/Logo Finova.png` | Marca, en header y login |
 | `login-photo.png` | mitad izquierda de `images/Login_view.png` | Fondo del login |
 
-Ambos se procesaron antes de usarse:
+El logo no es un archivo de `public/`: es el SVG de `components/ui/LogoFinova.tsx`
+(dos barras que suben y una tercera que forma la F), con los tonos `--logo-1..3` de
+`globals.css`. Los iconos de la pestana y de la app son `app/icon.png`,
+`app/apple-icon.png` y `app/favicon.ico`.
 
-**El logo** venia como una imagen de 672x675 con fondo casi negro incrustado.
-Sobre un header crema eso habria mostrado un rectangulo oscuro. Se recorto a la
-marca (135x184) y se hizo transparente el fondo, con transicion suave en los
-bordes para que no queden dientes de sierra. El archivo original trae ademas una
-franja espuria en el borde superior, que hubo que excluir para que el recorte
-detectara la marca real.
+La foto se proceso antes de usarse:
 
 **La foto del login** se recorto dejando FUERA las zonas donde el mockup traia
 texto dibujado (logo, titular y testimonio). El titular se compone ahora en HTML

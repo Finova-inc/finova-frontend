@@ -47,7 +47,7 @@ export function AccionesMiembro({
                     value={rol}
                     disabled={enCurso}
                     onChange={(e) => ejecutar(() => cambiarRolUsuario(id, Number(e.target.value)))}
-                    className="rounded-lg border border-[var(--border-strong)] bg-[var(--background)] px-2 py-1.5 text-[12.5px]"
+                    className="rounded-lg border border-[var(--border-strong)] bg-[var(--background)] px-2 py-1.5 text-[13px]"
                 >
                     {ROLES.map((r) => (
                         <option key={r.id} value={r.id}>
@@ -71,7 +71,7 @@ export function AccionesMiembro({
                 )}
             </div>
             {confirmando ? (
-                <p className="max-w-xs text-right text-[11.5px] text-[var(--foreground-muted)]">
+                <p className="max-w-xs text-right text-[12px] text-[var(--foreground-muted)]">
                     Deja de entrar a esta empresa desde ya. Su cuenta y todo lo que registró se conservan.
                 </p>
             ) : null}

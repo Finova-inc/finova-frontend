@@ -61,7 +61,7 @@ export default async function CostosIaPage({ searchParams }: { searchParams: Pro
                     </p>
                 </div>
                 <form method="get" className="flex items-center gap-2">
-                    <label htmlFor="mes" className="text-[12.5px] text-[var(--foreground-muted)]">
+                    <label htmlFor="mes" className="text-[13px] text-[var(--foreground-muted)]">
                         Mes
                     </label>
                     <input id="mes" name="mes" type="month" defaultValue={metricas.mes} className={CAMPO} />

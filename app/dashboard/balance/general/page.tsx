@@ -81,7 +81,7 @@ function Cuerpo({ balance, notas }: { readonly balance: BalanceGeneral; readonly
                         <Bloque titulo="Activos" secciones={de("activo_corriente", "activo_no_corriente")} total={totales.activo} mayor={mayor} notas={notas} />
                         <Bloque titulo="Pasivos" secciones={de("pasivo_corriente", "pasivo_no_corriente")} total={totales.pasivo} mayor={mayor} notas={notas} />
                         <tr className="bg-[var(--background-raised)]">
-                            <th scope="colgroup" colSpan={2} className="px-4 py-2 text-left font-bold">
+                            <th scope="colgroup" colSpan={2} className="px-4 py-2 text-left font-semibold">
                                 Patrimonio
                             </th>
                         </tr>
@@ -96,9 +96,9 @@ function Cuerpo({ balance, notas }: { readonly balance: BalanceGeneral; readonly
                             <td className="px-4 py-1.5 text-[var(--foreground-muted)]">Resultado del ejercicio</td>
                             <td className={CELDA}>{formatearCLP(totales.resultado_ejercicio)}</td>
                         </tr>
-                        <tr>
-                            <td className="border-t border-[var(--border-strong)] px-4 py-2 font-bold">Total pasivos y patrimonio</td>
-                            <td className={`${CELDA} border-t border-[var(--border-strong)] font-bold`}>{formatearCLP(totales.pasivo_mas_patrimonio)}</td>
+                        <tr className="total-libro">
+                            <td className="border-t border-[var(--border-strong)] px-4 py-2 font-semibold">Total pasivos y patrimonio</td>
+                            <td className={`${CELDA} border-t border-[var(--border-strong)] font-semibold`}>{formatearCLP(totales.pasivo_mas_patrimonio)}</td>
                         </tr>
                     </tbody>
                 </table>
@@ -131,7 +131,7 @@ function Bloque({
     return (
         <>
             <tr className="bg-[var(--background-raised)]">
-                <th scope="colgroup" colSpan={2} className="px-4 py-2 text-left font-bold">
+                <th scope="colgroup" colSpan={2} className="px-4 py-2 text-left font-semibold">
                     {titulo}
                 </th>
             </tr>
@@ -139,8 +139,8 @@ function Bloque({
                 <Seccion key={s.rubro} seccion={s} mayor={mayor} notas={notas} />
             ))}
             <tr>
-                <td className="border-t border-[var(--border-strong)] px-4 py-2 font-bold">Total {titulo.toLowerCase()}</td>
-                <td className={`${CELDA} border-t border-[var(--border-strong)] font-bold`}>{formatearCLP(total)}</td>
+                <td className="border-t border-[var(--border-strong)] px-4 py-2 font-semibold">Total {titulo.toLowerCase()}</td>
+                <td className={`${CELDA} border-t border-[var(--border-strong)] font-semibold`}>{formatearCLP(total)}</td>
             </tr>
         </>
     );

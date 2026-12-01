@@ -132,7 +132,7 @@ function FilaAlerta({ alerta }: { readonly alerta: Alerta }) {
             </div>
 
             {alerta.monto ? (
-                <span className="tabular shrink-0 pl-2 font-display text-[15px] font-semibold">
+                <span className="tabular shrink-0 pl-2 font-display text-[16px] font-semibold">
                     {formatearCLP(alerta.monto)}
                 </span>
             ) : null}

@@ -47,7 +47,6 @@ const VARIANTES = {
     comprobacion: {
         ruta: "/dashboard/balance/comprobacion",
         titulo: "Balance de comprobación",
-        descripcion: "Debe, haber y saldos de cada cuenta con movimientos en el período. Verifica que el libro cuadre.",
         guia: "Cómo leer el balance de comprobación",
         reglas: [
             "Debe y haber: todo lo cargado y abonado a cada cuenta en el período. Saldo deudor o acreedor: la diferencia, del lado que corresponda.",
@@ -59,7 +58,6 @@ const VARIANTES = {
     tributario: {
         ruta: "/dashboard/balance/tributario",
         titulo: "Balance tributario (8 columnas)",
-        descripcion: "Sumas, saldos, inventario y resultados de cada cuenta, con la utilidad o pérdida del período.",
         guia: "Cómo leer el balance de 8 columnas",
         reglas: [
             "Sumas: todo lo cargado (débitos) y abonado (créditos) a cada cuenta. Saldos: la diferencia, del lado que corresponda.",
@@ -98,7 +96,6 @@ export async function PaginaBalance({
         <div className="flex flex-col gap-4">
             <Encabezado
                 titulo={v.titulo}
-                descripcion={v.descripcion}
                 volverA="/dashboard/balance"
                 acciones={
                     balance ? (
@@ -161,7 +158,7 @@ function TablaBalance({
                 {todoCuadra ? <Etiqueta tono="positivo">Cuadra</Etiqueta> : <Etiqueta tono="critico">No cuadra</Etiqueta>}
             </div>
             <div className="overflow-x-auto pt-2">
-                <table className={`w-full border-collapse text-left text-[12.5px] ${ocho ? "min-w-[1100px]" : "min-w-[640px]"}`}>
+                <table className={`w-full border-collapse text-left text-[13px] ${ocho ? "min-w-[1100px]" : "min-w-[640px]"}`}>
                     <thead className="border-b border-[var(--border-subtle)]">
                         {ocho ? (
                             <tr>
@@ -206,7 +203,7 @@ function TablaBalance({
                         ))}
                     </tbody>
                     <tfoot>
-                        <tr>
+                        <tr className={ocho ? undefined : "total-libro"}>
                             <td className="border-t border-[var(--border-strong)] px-3 py-2.5 font-semibold">Totales</td>
                             {columnas.map((c) => (
                                 <td key={c.clave} className={PIE}>
@@ -226,10 +223,10 @@ function TablaBalance({
                                     <td className="tabular px-3 py-2 text-right">{hayUtilidad ? formatearCLP(resultado.utilidad) : ""}</td>
                                     <td className="tabular px-3 py-2 text-right">{hayPerdida ? formatearCLP(resultado.perdida) : ""}</td>
                                 </tr>
-                                <tr className="bg-[var(--background-raised)]">
-                                    <td className="px-3 py-2.5 font-bold">Sumas iguales</td>
+                                <tr className="total-libro bg-[var(--background-raised)]">
+                                    <td className="px-3 py-2.5 font-semibold">Sumas iguales</td>
                                     {columnas.map((c) => (
-                                        <td key={c.clave} className="tabular px-3 py-2.5 text-right font-bold">
+                                        <td key={c.clave} className="tabular px-3 py-2.5 text-right font-semibold">
                                             {formatearCLP(balance.sumas_iguales[c.clave])}
                                         </td>
                                     ))}

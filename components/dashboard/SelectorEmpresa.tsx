@@ -85,7 +85,7 @@ const DESTACADORES = [
 const ESTADO_INICIAL: EstadoCambioEmpresa = {};
 
 const CLASES_CAMPO =
-    "w-full rounded-lg border border-[var(--border-strong)] bg-[var(--background)] px-3 py-2 text-[13.5px] text-[var(--foreground)] placeholder:text-[var(--foreground-muted)]";
+    "w-full rounded-lg border border-[var(--border-strong)] bg-[var(--background)] px-3 py-2 text-[14px] text-[var(--foreground)] placeholder:text-[var(--foreground-muted)]";
 
 type Paso =
     | { readonly tipo: "lista" }
@@ -258,7 +258,7 @@ function PasoLista({
             {mensaje ? (
                 <p
                     role={mensaje.tono === "critico" ? "alert" : "status"}
-                    className={`mx-5 mb-3 flex items-start gap-2 rounded-lg px-3 py-2 text-[12.5px] ${
+                    className={`mx-5 mb-3 flex items-start gap-2 rounded-lg px-3 py-2 text-[13px] ${
                         mensaje.tono === "critico"
                             ? "bg-[var(--critico-bg)] text-[var(--critico)]"
                             : "bg-[var(--positivo-bg)] text-[var(--positivo)]"
@@ -362,16 +362,16 @@ function FilaEmpresa({
             <Monograma empresa={empresa} />
 
             <span className="min-w-0 flex-1">
-                <span className="block truncate text-[13.5px] font-semibold">
+                <span className="block truncate text-[14px] font-semibold">
                     {empresa.razon_social ?? "Sin nombre"}
                 </span>
-                <span className="tabular block truncate text-[11.5px] text-[var(--foreground-muted)]">
+                <span className="tabular block truncate text-[12px] text-[var(--foreground-muted)]">
                     {empresa.rut} · {NOMBRE_ROL[empresa.id_rol] ?? `Rol ${empresa.id_rol}`}
                 </span>
             </span>
 
             {pending ? (
-                <span className="shrink-0 text-[11.5px] text-[var(--foreground-muted)]">Entrando…</span>
+                <span className="shrink-0 text-[12px] text-[var(--foreground-muted)]">Entrando…</span>
             ) : esActual ? (
                 <Etiqueta tono="positivo" className="shrink-0">
                     Activa
@@ -400,7 +400,7 @@ function Monograma({ empresa }: { readonly empresa: EmpresaDelUsuario }) {
         <span
             aria-hidden="true"
             style={{ "--hl": colorDeEmpresa(empresa.rut) } as CSSProperties}
-            className="relative grid size-9 shrink-0 place-items-center overflow-hidden rounded-lg bg-[color-mix(in_srgb,var(--hl)_18%,var(--surface))] font-display text-[13px] font-bold tracking-[-0.01em]"
+            className="relative grid size-9 shrink-0 place-items-center overflow-hidden rounded-lg bg-[color-mix(in_srgb,var(--hl)_18%,var(--surface))] font-display text-[13px] font-semibold tracking-[-0.01em]"
         >
             <span className="absolute inset-y-0 left-0 w-[3px] bg-[var(--hl)]" />
             {iniciales || "?"}
@@ -645,7 +645,7 @@ function PasoEliminar({
                 </ul>
 
                 <div className="flex flex-col gap-1.5">
-                    <label htmlFor={idCampo} className="text-[12.5px] font-medium text-[var(--foreground-muted)]">
+                    <label htmlFor={idCampo} className="text-[13px] font-medium text-[var(--foreground-muted)]">
                         Para confirmar, escribe {pideRut ? "el RUT" : "el nombre exacto"} de la empresa:{" "}
                         <span className="tabular font-semibold text-[var(--foreground)]">{textoDeConfirmacion(empresa)}</span>
                     </label>
@@ -706,7 +706,7 @@ function Encabezado({
             <div className="min-w-0 flex-1 pt-1.5">
                 <h2
                     id={idTitulo}
-                    className={`flex items-center gap-2 font-display text-[17px] font-semibold leading-tight tracking-[-0.015em] ${
+                    className={`flex items-center gap-2 font-display text-[16px] font-semibold leading-tight tracking-[-0.015em] ${
                         critico ? "text-[var(--critico)]" : ""
                     }`}
                 >
@@ -714,7 +714,7 @@ function Encabezado({
                     <span className="truncate">{titulo}</span>
                 </h2>
                 {children ? (
-                    <p className="mt-1 text-[12.5px] leading-relaxed text-[var(--foreground-muted)]">{children}</p>
+                    <p className="mt-1 text-[13px] leading-relaxed text-[var(--foreground-muted)]">{children}</p>
                 ) : null}
             </div>
 
@@ -728,7 +728,7 @@ function Encabezado({
 function Campo({ id, etiqueta, children }: { readonly id: string; readonly etiqueta: string; readonly children: ReactNode }) {
     return (
         <div className="flex flex-col gap-1.5">
-            <label htmlFor={id} className="text-[12.5px] font-medium text-[var(--foreground-muted)]">
+            <label htmlFor={id} className="text-[13px] font-medium text-[var(--foreground-muted)]">
                 {etiqueta}
             </label>
             {children}
@@ -749,7 +749,7 @@ function Errores({ errores }: { readonly errores: readonly string[] }) {
     if (errores.length === 0) return null;
 
     return (
-        <ul role="alert" className="grid gap-1 rounded-lg bg-[var(--critico-bg)] px-3 py-2 text-[12.5px] text-[var(--critico)]">
+        <ul role="alert" className="grid gap-1 rounded-lg bg-[var(--critico-bg)] px-3 py-2 text-[13px] text-[var(--critico)]">
             {errores.map((error) => (
                 <li key={error}>{error}</li>
             ))}

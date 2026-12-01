@@ -65,7 +65,7 @@ export function CuentasContabilizacion({
                                 aria-label={`Cuenta de ${c.nombre}`}
                                 value={valores[c.funcion]}
                                 onChange={(e) => setValores((actual) => ({ ...actual, [c.funcion]: e.target.value }))}
-                                className="rounded-lg border border-[var(--border-strong)] bg-[var(--background)] px-2 py-1.5 text-[12.5px]"
+                                className="rounded-lg border border-[var(--border-strong)] bg-[var(--background)] px-2 py-1.5 text-[13px]"
                             >
                                 <option value={PLAN_BASE}>
                                     {c.codigo_sugerido
@@ -81,7 +81,7 @@ export function CuentasContabilizacion({
                                     ))}
                             </select>
                         ) : (
-                            <p className="tabular text-[12.5px]">{c.cuenta ? `${c.cuenta.codigo} · ${c.cuenta.nombre}` : "—"}</p>
+                            <p className="tabular text-[13px]">{c.cuenta ? `${c.cuenta.codigo} · ${c.cuenta.nombre}` : "—"}</p>
                         )}
                     </li>
                 ))}
@@ -91,9 +91,9 @@ export function CuentasContabilizacion({
                     <Boton variante="neutro" aria-busy={enCurso} disabled={enCurso || cambiadas.length === 0} onClick={guardar}>
                         {enCurso ? "Guardando…" : `Guardar cambios${cambiadas.length > 0 ? ` (${cambiadas.length})` : ""}`}
                     </Boton>
-                    {estado.ok ? <span className="text-[12.5px] text-[var(--positivo)]">{estado.ok}</span> : null}
+                    {estado.ok ? <span className="text-[13px] text-[var(--positivo)]">{estado.ok}</span> : null}
                     {estado.errores && estado.errores.length > 0 ? (
-                        <span role="alert" className="text-[12.5px] text-[var(--critico)]">
+                        <span role="alert" className="text-[13px] text-[var(--critico)]">
                             {estado.errores.join(" ")}
                         </span>
                     ) : null}

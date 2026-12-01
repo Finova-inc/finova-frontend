@@ -140,7 +140,7 @@ function Vista({ datos }: { readonly datos: NotasDelEjercicio }) {
     return (
         <article className="flex flex-col gap-6 rounded-xl border border-[var(--border-subtle)] bg-[var(--surface)] p-6 print:border-0 print:p-0">
             <header>
-                <p className="no-imprimir text-[11px] font-bold uppercase tracking-[0.07em] text-[var(--foreground-muted)]">
+                <p className="no-imprimir text-[12px] font-semibold text-[var(--foreground-muted)]">
                     Vista previa
                 </p>
                 <h2 className="font-display text-lg font-semibold">
@@ -152,7 +152,7 @@ function Vista({ datos }: { readonly datos: NotasDelEjercicio }) {
             </header>
             {datos.notas.map((n) => (
                 <section key={n.clave} id={`nota-${n.clave}`} className="scroll-mt-20 break-inside-avoid">
-                    <h3 className="font-display text-[15px] font-semibold">
+                    <h3 className="font-display text-[16px] font-semibold">
                         Nota {n.numero} · {n.titulo}
                     </h3>
                     {n.tipo === "general" ? (
@@ -190,10 +190,10 @@ function Vista({ datos }: { readonly datos: NotasDelEjercicio }) {
                                     </tr>
                                 ))}
                                 <tr>
-                                    <th scope="row" className="py-1.5 pr-4 text-left font-bold">
+                                    <th scope="row" className="py-1.5 pr-4 text-left font-semibold">
                                         Total {n.titulo.toLowerCase()}
                                     </th>
-                                    <td className="tabular py-1.5 text-right font-bold">{formatearCLP(n.total)}</td>
+                                    <td className="tabular py-1.5 text-right font-semibold">{formatearCLP(n.total)}</td>
                                 </tr>
                             </tbody>
                         </table>

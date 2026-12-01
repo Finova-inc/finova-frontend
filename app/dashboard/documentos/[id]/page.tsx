@@ -29,8 +29,8 @@ const FILAS_MONTOS = [
 function Dato({ titulo, children }: { readonly titulo: string; readonly children: React.ReactNode }) {
     return (
         <div>
-            <dt className="text-[11.5px] font-medium text-[var(--foreground-muted)]">{titulo}</dt>
-            <dd className="mt-0.5 text-[13.5px]">{children}</dd>
+            <dt className="text-[12px] font-medium text-[var(--foreground-muted)]">{titulo}</dt>
+            <dd className="mt-0.5 text-[14px]">{children}</dd>
         </div>
     );
 }
@@ -51,7 +51,7 @@ function Cuadratura({ detalle }: { readonly detalle: DetalleDocumentoSii }) {
     const { documento: d, xml } = detalle;
     if (!xml) {
         return (
-            <p className="text-[13.5px] text-[var(--foreground-muted)]">
+            <p className="text-[14px] text-[var(--foreground-muted)]">
                 Todavía no se importó el DTE de este documento, así que no se puede cuadrar. Súbelo desde la pantalla de
                 documentos, suelto, en un sobre EnvioDTE o dentro de un ZIP.
             </p>

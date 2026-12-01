@@ -42,7 +42,7 @@ const REGLAS: readonly string[] = [
 const CELDA = "px-4 py-2.5";
 
 function chip(activo: boolean): string {
-    return `inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-[12.5px] font-medium transition-colors ${
+    return `inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-[13px] font-medium transition-colors ${
         activo
             ? "border-[var(--accent)] bg-[var(--accent)] text-ink"
             : "border-[var(--border-strong)] text-[var(--foreground-muted)] hover:text-[var(--foreground)]"
@@ -69,7 +69,7 @@ function Filtros({ filtros, todos }: { readonly filtros: FiltroTerceros; readonl
                         maxLength={100}
                         placeholder="Buscar por nombre o RUT…"
                         aria-label="Buscar terceros por nombre o RUT"
-                        className="min-w-0 flex-1 bg-transparent text-[13.5px] text-[var(--foreground)] outline-none placeholder:text-[var(--foreground-muted)]"
+                        className="min-w-0 flex-1 bg-transparent text-[14px] text-[var(--foreground)] outline-none placeholder:text-[var(--foreground-muted)]"
                     />
                 </label>
                 <button
@@ -143,7 +143,7 @@ function TablaTerceros({ terceros }: { readonly terceros: readonly Tercero[] }) 
                             <td className={CELDA}>{t.tipo_persona === "N" ? "Persona natural" : "Persona jurídica"}</td>
                             <td className={CELDA}>{nombreRoles(t)}</td>
                             <td className={CELDA}>
-                                <Etiqueta tono={t.is_active ? "positivo" : "aviso"}>{t.is_active ? "Activo" : "Inactivo"}</Etiqueta>
+                                <Etiqueta tono={t.is_active ? "callado" : "aviso"}>{t.is_active ? "Activo" : "Inactivo"}</Etiqueta>
                             </td>
                         </tr>
                     ))}
@@ -190,7 +190,7 @@ function Sugerencias({ sugerencias, puede }: { readonly sugerencias: readonly Co
                                         <p className="truncate font-medium" title={s.nombre ?? undefined}>
                                             {s.nombre ?? "Sin nombre en el documento"}
                                         </p>
-                                        <p className="tabular text-[11.5px] text-[var(--foreground-muted)]">{s.rut}</p>
+                                        <p className="tabular text-[12px] text-[var(--foreground-muted)]">{s.rut}</p>
                                     </td>
                                     <td className={CELDA}>
                                         {nombreRoles({ es_proveedor: s.como_proveedor, es_cliente: s.como_cliente })}
@@ -200,7 +200,7 @@ function Sugerencias({ sugerencias, puede }: { readonly sugerencias: readonly Co
                                     <td className={`tabular whitespace-nowrap ${CELDA}`}>{formatearFechaContable(s.ultima_fecha)}</td>
                                     <td className={CELDA} title={s.motivo_tipo_persona}>
                                         {s.tipo_persona_sugerido === "N" ? "Natural" : "Jurídica"}
-                                        <span className="block text-[11px] text-[var(--foreground-muted)]">sugerido</span>
+                                        <span className="block text-[12px] text-[var(--foreground-muted)]">sugerido</span>
                                     </td>
                                     <td className={`${CELDA} text-right`}>
                                         {puede ? (
@@ -263,7 +263,6 @@ export default async function TercerosPage({ searchParams }: { searchParams: Pro
         <div className="flex flex-col gap-4">
             <Encabezado
                 titulo="Terceros"
-                descripcion="Clientes y proveedores de la empresa: con quién se hizo cada compra y cada venta. Sus documentos del SII se enlazan por RUT."
                 acciones={
                     puede ? (
                         <EnlaceAccion href="/dashboard/terceros/nuevo">
@@ -295,7 +294,7 @@ export default async function TercerosPage({ searchParams }: { searchParams: Pro
             ) : lista.length === 0 ? (
                 <Panel>
                     <PanelCabecera titulo="Todavía no hay terceros registrados" />
-                    <p className="mt-2 max-w-3xl text-[13.5px] text-[var(--foreground-muted)]">
+                    <p className="mt-2 max-w-3xl text-[14px] text-[var(--foreground-muted)]">
                         Registra a tus clientes y proveedores con su RUT y su razón social.
                         {porRegistrar.length > 0
                             ? " Puedes partir por las contrapartes de tus documentos del SII, que aparecen arriba con sus datos ya propuestos."

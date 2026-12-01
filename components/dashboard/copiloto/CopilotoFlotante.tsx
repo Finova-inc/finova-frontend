@@ -35,7 +35,7 @@ import { ChatCopiloto } from "./ChatCopiloto";
      conversacion guardada sin diferencias con el HTML del servidor.
    - Desde 1024 px es una columna a la derecha, bajo la cabecera del panel, que
      llena el espacio que deja el contenido (380 px como minimo). Sin cabecera
-     propia ni linea de color, para no cortar la del panel: sus opciones van en
+     propia, para no cortar la del panel: sus opciones van en
      un menu del tablero (MenuCopiloto). Bajo 1024 px no cabe una columna: es
      una ventana sobre la pantalla, a pantalla completa en el celular.
    - "Agrandar" (en el menu) le da todo el espacio de la pantalla abierta y
@@ -224,7 +224,6 @@ export function CopilotoFlotante({ idUsuario, idEmpresa, anchoInicial = null }: 
                     abierto ? "flex animate-pantalla" : "hidden"
                 }`}
             >
-                <div aria-hidden="true" className="h-[3px] shrink-0 bg-[image:var(--copiloto-franja)] lg:hidden" />
                 {!agrandado && (
                     <div
                         role="separator"

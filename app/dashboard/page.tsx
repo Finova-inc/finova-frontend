@@ -14,6 +14,14 @@
    cobranza por vencimiento) no se muestra: una cifra inventada en una
    herramienta contable se lee como el saldo real de la empresa.
 
+   ---------------------------------------------------------------------------
+   DOS VISTAS (lib/vista-inicio.ts)
+   ---------------------------------------------------------------------------
+   Dashboard: cifras clave, ingresos y gastos y últimos asientos. Pendientes:
+   «Lo urgente» y «Por contabilizar»; su pestaña lleva el número de alertas para
+   que un plazo no quede escondido. La vista va en ?vista=. El servidor dibuja
+   las dos y VistasInicio muestra una: cambiar de pestaña no vuelve a consultar.
+
    La sección «Por contabilizar» (#por-contabilizar) es el antiguo módulo
    /dashboard/contabilizacion, hoy integrado aquí: el mes va en ?periodo=.
    ========================================================================== */
@@ -23,6 +31,7 @@ import { redirect } from "next/navigation";
 import type { ReactNode } from "react";
 
 import { GraficoIngresosGastos } from "@/components/dashboard/GraficoIngresosGastos";
+import { VistasInicio } from "@/components/dashboard/VistasInicio";
 import { ZonaAlertas, type Alerta } from "@/components/dashboard/ZonaAlertas";
 import { Cifra } from "@/components/ui/Cifra";
 import { EstadoVacio } from "@/components/ui/EstadoVacio";
@@ -56,6 +65,7 @@ import {
 import { insigniaPlazoF29, plazoF29, severidadPlazoF29 } from "@/lib/periodos";
 import { periodoValido } from "@/lib/sii";
 import { exigirTokenSesion, obtenerRolDelToken, puedeRegistrar } from "@/lib/session";
+import { urlDeVista } from "@/lib/vista-inicio";
 import { SeccionPorContabilizar } from "./SeccionPorContabilizar";
 
 export const dynamic = "force-dynamic";
@@ -155,7 +165,8 @@ export default async function DashboardPage({
     const { resumen, anio, mes } = datos;
     const periodoActual = datos.periodos?.find((p) => p.anio === anio && p.mes === mes);
     // Reintentar = pedir la misma pantalla otra vez al servidor (un Link, sin JavaScript propio).
-    const reintento = { texto: "Reintentar", href: `/dashboard?periodo=${datos.periodoContab}` };
+    const reintento = { texto: "Reintentar", href: "/dashboard" };
+    const alertas = construirAlertas(datos);
 
     return (
         <div className="flex flex-col gap-10">
@@ -188,93 +199,104 @@ export default async function DashboardPage({
                 </p>
             ) : null}
 
-            {/* ---- Lo urgente: solo alertas que salen de datos reales ---- */}
-            <section className="animate-entrada">
-                <EncabezadoZona titulo="Lo urgente" nota="Pendientes del libro y del IVA" />
-                <ZonaAlertas alertas={construirAlertas(datos)} />
-            </section>
+            <VistasInicio
+                pendientes={alertas.length}
+                urgente={alertas.some((a) => a.severidad === "critica")}
+                vistas={{
+                    pendientes: (
+                        <>
+                    {/* ---- Lo urgente: solo alertas que salen de datos reales ---- */}
+                    <section className="animate-entrada">
+                        <EncabezadoZona titulo="Lo urgente" nota="Pendientes del libro y del IVA" />
+                        <ZonaAlertas alertas={alertas} />
+                    </section>
 
-            {/* ---- Cifras clave: saldos a la fecha de corte y resultado ---- */}
-            <section className="@container animate-entrada [animation-delay:50ms]">
-                <EncabezadoZona
-                    titulo="Cifras clave"
-                    nota={
-                        resumen ? (
-                            `Según el libro al ${formatearFechaContable(resumen.hasta)}`
-                        ) : (
-                            <>
-                                Sin datos ·{" "}
-                                <Link href={reintento.href} className="font-semibold text-[var(--accent-text)] hover:underline">
-                                    Reintentar
-                                </Link>
-                            </>
-                        )
-                    }
-                />
-                <div className="grid gap-4 @md:grid-cols-2 @4xl:grid-cols-4">
-                    <Cifra titulo="Efectivo" icono="bank" valor={clp(resumen?.saldos.efectivo)} nota="Caja y bancos" />
-                    <Cifra
-                        titulo="Por cobrar"
-                        icono="document"
-                        valor={clp(resumen?.saldos.por_cobrar)}
-                        nota={
-                            resumen && esNegativo(resumen.saldos.por_cobrar) ? (
-                                <span role="note">
-                                    <span className="font-semibold text-[var(--aviso)]">Saldo negativo.</span> Hay más cobros
-                                    que ventas contabilizadas (por ejemplo, un cobro sin factura previa). Revisa las cuentas de
-                                    clientes en el{" "}
-                                    <Link href="/dashboard/libro-mayor" className="font-semibold underline-offset-2 hover:underline">
-                                        libro mayor
-                                    </Link>
-                                    .
-                                </span>
+                    {/* ---- Por contabilizar: antes una pantalla aparte. scroll-mt deja el título debajo de la cabecera fija. ---- */}
+                    <section id="por-contabilizar" className="scroll-mt-20 animate-entrada [animation-delay:50ms]">
+                        <EncabezadoZona titulo="Por contabilizar" nota="Los documentos del SII del mes, de factura a asiento" />
+                        <SeccionPorContabilizar
+                            periodo={datos.periodoContab}
+                            datos={datos.porContabilizar}
+                            plan={datos.cuentas}
+                            registra={puedeRegistrar(rol)}
+                        />
+                    </section>
+                        </>
+                    ),
+                    dashboard: (
+                        <>
+                    {/* ---- Cifras clave: saldos a la fecha de corte y resultado ---- */}
+                    <section className="@container animate-entrada">
+                        <EncabezadoZona
+                            titulo="Cifras clave"
+                            nota={
+                                resumen ? (
+                                    `Según el libro al ${formatearFechaContable(resumen.hasta)}`
+                                ) : (
+                                    <>
+                                        Sin datos ·{" "}
+                                        <Link href={reintento.href} className="font-semibold text-[var(--accent-text)] hover:underline">
+                                            Reintentar
+                                        </Link>
+                                    </>
+                                )
+                            }
+                        />
+                        <div className="grid gap-4 @md:grid-cols-2 @4xl:grid-cols-[1fr_1fr_1fr_1.35fr]">
+                            <Cifra titulo="Efectivo" valor={clp(resumen?.saldos.efectivo)} nota="Caja y bancos" />
+                            <Cifra
+                                titulo="Por cobrar"
+                                valor={clp(resumen?.saldos.por_cobrar)}
+                                nota={
+                                    resumen && esNegativo(resumen.saldos.por_cobrar) ? (
+                                        <span role="note">
+                                            <span className="font-semibold text-[var(--aviso)]">Saldo negativo.</span> Hay más cobros
+                                            que ventas contabilizadas (por ejemplo, un cobro sin factura previa). Revisa las cuentas de
+                                            clientes en el{" "}
+                                            <Link href="/dashboard/libro-mayor" className="font-semibold underline-offset-2 hover:underline">
+                                                libro mayor
+                                            </Link>
+                                            .
+                                        </span>
+                                    ) : (
+                                        "Clientes y otros deudores"
+                                    )
+                                }
+                            />
+                            <Cifra titulo="Por pagar" valor={clp(resumen?.saldos.por_pagar)} nota="Proveedores y otras cuentas" />
+                            <Cifra
+                                titulo={`Resultado ${anio}`}
+                                tono={tonoDelResultado(resumen?.resultado_ejercicio)}
+                                valor={clp(resumen?.resultado_ejercicio)}
+                                nota={resumen ? <EtiquetaResultado monto={resumen.resultado_ejercicio} /> : null}
+                                tamano="grande"
+                            />
+                        </div>
+                    </section>
+
+                    {/* ---- El ejercicio: resultado mes a mes y ultimos asientos ---- */}
+                    <section className="animate-entrada [animation-delay:50ms]">
+                        <EncabezadoZona titulo="El ejercicio" nota={`Enero a ${nombreMesLargo(mes).toLowerCase()} de ${anio}`} />
+                        {/* minmax(0, ...): sin el, los textos truncados de la lista fijan
+                            un ancho minimo a la columna y en un celular la grilla se sale
+                            de la pantalla. */}
+                        <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] 2xl:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
+                            {resumen ? (
+                                <GraficoIngresosGastos meses={resumen.meses} anio={anio} />
                             ) : (
-                                "Clientes y otros deudores"
-                            )
-                        }
-                    />
-                    <Cifra titulo="Por pagar" icono="clock" valor={clp(resumen?.saldos.por_pagar)} nota="Proveedores y otras cuentas" />
-                    <Cifra
-                        titulo={`Resultado ${anio}`}
-                        icono="calculator"
-                        tono={tonoDelResultado(resumen?.resultado_ejercicio)}
-                        valor={clp(resumen?.resultado_ejercicio)}
-                        nota={resumen ? <EtiquetaResultado monto={resumen.resultado_ejercicio} /> : null}
-                        tamano="grande"
-                    />
-                </div>
-            </section>
-
-            {/* ---- El ejercicio: resultado mes a mes y ultimos asientos ---- */}
-            <section className="animate-entrada [animation-delay:100ms]">
-                <EncabezadoZona titulo="El ejercicio" nota={`Enero a ${nombreMesLargo(mes).toLowerCase()} de ${anio}`} />
-                {/* minmax(0, ...): sin el, los textos truncados de la lista fijan
-                    un ancho minimo a la columna y en un celular la grilla se sale
-                    de la pantalla. */}
-                <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] 2xl:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
-                    {resumen ? (
-                        <GraficoIngresosGastos meses={resumen.meses} anio={anio} />
-                    ) : (
-                        <Panel>
-                            <EstadoVacio icono="alert" tono="critico" accion={reintento}>
-                                No pudimos cargar los ingresos y gastos del ejercicio.
-                            </EstadoVacio>
-                        </Panel>
-                    )}
-                    <UltimosAsientos asientos={datos.recientes} reintento={reintento} />
-                </div>
-            </section>
-
-            {/* ---- Por contabilizar: antes una pantalla aparte; va al final porque es la zona más larga. scroll-mt deja el título debajo de la cabecera fija. ---- */}
-            <section id="por-contabilizar" className="scroll-mt-20 animate-entrada [animation-delay:150ms]">
-                <EncabezadoZona titulo="Por contabilizar" nota="Los documentos del SII del mes, de factura a asiento" />
-                <SeccionPorContabilizar
-                    periodo={datos.periodoContab}
-                    datos={datos.porContabilizar}
-                    plan={datos.cuentas}
-                    registra={puedeRegistrar(rol)}
-                />
-            </section>
+                                <Panel>
+                                    <EstadoVacio icono="alert" tono="critico" accion={reintento}>
+                                        No pudimos cargar los ingresos y gastos del ejercicio.
+                                    </EstadoVacio>
+                                </Panel>
+                            )}
+                            <UltimosAsientos asientos={datos.recientes} reintento={reintento} />
+                        </div>
+                    </section>
+                        </>
+                    ),
+                }}
+            />
         </div>
     );
 }
@@ -458,7 +480,7 @@ function construirAlertas(datos: DatosPanel): Alerta[] {
                     ? "1 documento del SII por contabilizar"
                     : `${pendientesSii} documentos del SII por contabilizar`,
             detalle: "Finova propone un borrador por documento; tú lo revisas y lo contabilizas.",
-            accion: { texto: "Ver documentos", href: `/dashboard?periodo=${datos.periodoAlerta}#por-contabilizar` },
+            accion: { texto: "Ver documentos", href: `${urlDeVista("pendientes", datos.periodoAlerta)}#por-contabilizar` },
             pregunta: `¿Qué documentos del SII de ${nombreMesLargo(Number(datos.periodoAlerta.slice(5, 7))).toLowerCase()} me faltan contabilizar?`,
         });
     }
@@ -511,7 +533,7 @@ function construirAlertas(datos: DatosPanel): Alerta[] {
 function EncabezadoZona({ titulo, nota }: { readonly titulo: string; readonly nota: ReactNode }) {
     return (
         <div className="mb-4 flex flex-wrap items-baseline gap-x-3 gap-y-0.5 border-b border-[var(--border-subtle)] pb-2.5">
-            <h2 className="font-display text-[15px] font-semibold tracking-[-0.01em]">{titulo}</h2>
+            <h2 className="font-display text-[16px] font-semibold tracking-[-0.01em]">{titulo}</h2>
             <span className="text-xs text-[var(--foreground-muted)]">{nota}</span>
         </div>
     );

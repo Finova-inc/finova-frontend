@@ -411,7 +411,7 @@ function TablaComprobantes({
                     </tbody>
                 </table>
             </div>
-            <div className="no-imprimir flex items-center justify-between gap-3 border-t border-[var(--border-subtle)] px-4 py-3 text-[12.5px] text-[var(--foreground-muted)]">
+            <div className="no-imprimir flex items-center justify-between gap-3 border-t border-[var(--border-subtle)] px-4 py-3 text-[13px] text-[var(--foreground-muted)]">
                 <span className="tabular">
                     {primero}–{ultimo} de {pagina.total}
                 </span>
@@ -463,7 +463,7 @@ function VistaLibro({ libro, rol, hoy }: { readonly libro: LibroDiario; readonly
                     {libro.dias.map((dia) => (
                         <tbody key={dia.fecha} className="break-inside-avoid-page">
                             <tr className="bg-[var(--background-raised)]">
-                                <th scope="rowgroup" colSpan={5} className="px-4 py-2 text-[12.5px] font-semibold">
+                                <th scope="rowgroup" colSpan={5} className="px-4 py-2 text-[13px] font-semibold">
                                     <span className="tabular">{formatearFechaContable(dia.fecha)}</span>
                                     <span className="ml-3 font-normal text-[var(--foreground-muted)]">
                                         {dia.cantidad_comprobantes}{" "}
@@ -486,14 +486,14 @@ function VistaLibro({ libro, rol, hoy }: { readonly libro: LibroDiario; readonly
                     ))}
                     <tfoot>
                         <tr>
-                            <td colSpan={3} className="border-t-2 border-[var(--border-strong)] px-4 py-3 font-bold">
+                            <td colSpan={3} className="border-t-2 border-[var(--border-strong)] px-4 py-3 font-semibold">
                                 Totales · {libro.totales.cantidad_comprobantes} comprobantes ·{" "}
                                 {libro.totales.cantidad_movimientos} movimientos
                             </td>
-                            <td className="tabular border-t-2 border-[var(--border-strong)] px-4 py-3 text-right font-bold">
+                            <td className="tabular border-t-2 border-[var(--border-strong)] px-4 py-3 text-right font-semibold">
                                 {formatearCLP(libro.totales.total_debe)}
                             </td>
-                            <td className="tabular border-t-2 border-[var(--border-strong)] px-4 py-3 text-right font-bold">
+                            <td className="tabular border-t-2 border-[var(--border-strong)] px-4 py-3 text-right font-semibold">
                                 {formatearCLP(libro.totales.total_haber)}
                             </td>
                         </tr>
@@ -522,7 +522,7 @@ function FilasComprobante({
     return (
         <>
             <tr>
-                <td colSpan={5} className="px-4 pt-3 pb-1 text-[12.5px]">
+                <td colSpan={5} className="px-4 pt-3 pb-1 text-[13px]">
                     <Link
                         href={`${RUTA}/${comprobante.id_asiento}`}
                         className="tabular font-semibold text-[var(--accent-text)] underline-offset-4 hover:underline"
@@ -668,7 +668,7 @@ function PrimerosPasos({
                         </span>
                         <div className="min-w-0 flex-1">
                             <p className="font-medium first-letter:uppercase">{paso.titulo}</p>
-                            <p className="text-[12.5px] text-[var(--foreground-muted)]">{paso.detalle}</p>
+                            <p className="text-[13px] text-[var(--foreground-muted)]">{paso.detalle}</p>
                         </div>
                         {!paso.hecho && paso.href ? (
                             <EnlaceAccion href={paso.href} variante={indice === 2 ? "acento" : "neutro"}>

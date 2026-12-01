@@ -26,14 +26,14 @@ export function MensajeDeEstado({
             className="mx-auto w-full max-w-[560px] animate-aparecer rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface)] p-6 text-[var(--foreground)] sm:p-8"
         >
             <p
-                className={`text-[12px] font-semibold uppercase tracking-wide ${
+                className={`text-[12px] font-semibold ${
                     tono === "critico" ? "text-[var(--critico)]" : "text-[var(--foreground-muted)]"
                 }`}
             >
                 {codigo}
             </p>
             <h1 className="mt-2 text-xl font-semibold">{titulo}</h1>
-            <div className="mt-2 text-[13.5px] leading-relaxed text-[var(--foreground-muted)]">{children}</div>
+            <div className="mt-2 text-[14px] leading-relaxed text-[var(--foreground-muted)]">{children}</div>
             <div className="mt-5 flex flex-wrap gap-2">{acciones}</div>
         </div>
     );

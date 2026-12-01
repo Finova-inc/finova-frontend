@@ -322,7 +322,7 @@ export function ConfiguradorPlan({ plantilla, cuentas, idEmpresa }: Configurador
     return (
         <div className="flex flex-col gap-4">
             {primeraVez ? (
-                <p className="max-w-3xl text-[13.5px] text-[var(--foreground-muted)]">
+                <p className="max-w-3xl text-[14px] text-[var(--foreground-muted)]">
                     Marcamos las cuentas que casi toda PYME necesita. Quita las que no uses, marca las de tu giro y
                     agrega las tuyas dentro de cada rubro.
                 </p>
@@ -391,11 +391,11 @@ export function ConfiguradorPlan({ plantilla, cuentas, idEmpresa }: Configurador
                 paneles.map(({ clase, grupos }) => (
                     <Panel key={clase.codigo} sinRelleno>
                         <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 px-5 pb-3 pt-4">
-                            <h2 className="font-display text-[15px] font-semibold tracking-[-0.01em]">
+                            <h2 className="font-display text-[16px] font-semibold tracking-[-0.01em]">
                                 <span className="tabular mr-2 text-[var(--foreground-muted)]">{clase.codigo}</span>
                                 {clase.nombre}
                             </h2>
-                            <p className="text-[11.5px] text-[var(--foreground-muted)]">
+                            <p className="text-[12px] text-[var(--foreground-muted)]">
                                 Naturaleza {claseDe(clase.id_tipo_cuenta).naturaleza}
                             </p>
                         </div>
@@ -404,7 +404,7 @@ export function ConfiguradorPlan({ plantilla, cuentas, idEmpresa }: Configurador
                                 <section key={grupo.codigo} aria-labelledby={`grupo-${grupo.codigo}`}>
                                     <h3
                                         id={`grupo-${grupo.codigo}`}
-                                        className="text-[11.5px] font-semibold uppercase tracking-[0.07em] text-[var(--foreground-muted)]"
+                                        className="text-[12px] font-semibold text-[var(--foreground-muted)]"
                                     >
                                         <span className="tabular mr-1.5">{grupo.codigo}</span>
                                         {grupo.nombre}
@@ -441,7 +441,7 @@ export function ConfiguradorPlan({ plantilla, cuentas, idEmpresa }: Configurador
                 al final del contenido quedarían fuera de la vista. */}
             <div className="sticky bottom-3 z-10 flex flex-col gap-3 rounded-xl border border-[var(--border-strong)] bg-[var(--surface)] px-4 py-3 shadow-[0_12px_32px_rgb(20_17_15_/_0.16)]">
                 {erroresVisibles.length > 0 ? (
-                    <ul role="alert" className="flex flex-col gap-1 rounded-lg bg-[var(--critico-bg)] px-3 py-2 text-[12.5px] text-[var(--critico)]">
+                    <ul role="alert" className="flex flex-col gap-1 rounded-lg bg-[var(--critico-bg)] px-3 py-2 text-[13px] text-[var(--critico)]">
                         {erroresVisibles.map((error) => (
                             <li key={error}>{error}</li>
                         ))}
@@ -534,7 +534,7 @@ function Rubro({
                     {rubro.nombre}
                     <span className="sr-only"> (todas sus cuentas)</span>
                 </label>
-                <span className="tabular shrink-0 text-[11.5px] text-[var(--foreground-muted)]">
+                <span className="tabular shrink-0 text-[12px] text-[var(--foreground-muted)]">
                     {elegidas} de {todas.length}
                 </span>
             </div>
@@ -558,14 +558,14 @@ function Rubro({
                                     onChange={(evento) => alAlternar([fila.codigo], evento.target.checked)}
                                     className="size-4 shrink-0 accent-[var(--accent)]"
                                 />
-                                <span className="tabular w-[4.5rem] shrink-0 text-[12.5px] text-[var(--foreground-muted)]">
+                                <span className="tabular w-[4.5rem] shrink-0 text-[13px] text-[var(--foreground-muted)]">
                                     {existente?.codigo ?? fila.codigo}
                                 </span>
                                 <span className={`min-w-0 flex-1 ${enPlan ? "text-[var(--foreground-muted)]" : ""}`}>
                                     {existente?.nombre ?? fila.nombre}
                                 </span>
                                 {enPlan ? (
-                                    <Etiqueta tono="positivo" className="shrink-0">
+                                    <Etiqueta tono="callado" className="shrink-0">
                                         En tu plan
                                     </Etiqueta>
                                 ) : fila.recomendada ? (
@@ -579,7 +579,7 @@ function Rubro({
                 {existentes.map((cuenta) => (
                     <li key={cuenta.id_cuenta} className="flex items-center gap-3 px-2.5 py-1.5 text-[13px]">
                         <Icon name="check" className="size-4 shrink-0 text-[var(--foreground-muted)]" />
-                        <span className="tabular w-[4.5rem] shrink-0 text-[12.5px] text-[var(--foreground-muted)]">
+                        <span className="tabular w-[4.5rem] shrink-0 text-[13px] text-[var(--foreground-muted)]">
                             {cuenta.codigo}
                         </span>
                         <span className="min-w-0 flex-1 text-[var(--foreground-muted)]">{cuenta.nombre}</span>

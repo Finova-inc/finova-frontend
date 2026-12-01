@@ -48,7 +48,8 @@ export function DialogoRevertir({
     const motivoValido = motivo.trim().length >= 3;
 
     const botonQueAbre = (
-        <Boton variante="neutro" onClick={() => setAbierto(true)}>
+        // En la fila del libro (flotante) va sin borde: repetido en cada fila pesaba mas que los datos.
+        <Boton variante={flotante ? "fantasma" : "neutro"} onClick={() => setAbierto(true)}>
             <Icon name="undo" className="size-4" />
             {etiqueta}
         </Boton>
@@ -84,7 +85,7 @@ export function DialogoRevertir({
 
             <div className="mt-3 grid gap-3">
                 <div className="flex flex-col gap-1.5">
-                    <label htmlFor={`${idBase}-fecha`} className="text-[12.5px] font-medium text-[var(--foreground-muted)]">
+                    <label htmlFor={`${idBase}-fecha`} className="text-[13px] font-medium text-[var(--foreground-muted)]">
                         Fecha de la reversa
                     </label>
                     <input
@@ -96,12 +97,12 @@ export function DialogoRevertir({
                         onChange={(evento) => setFecha(evento.target.value)}
                         className={`tabular ${CLASES_CAMPO}`}
                     />
-                    <span className="text-[11.5px] text-[var(--foreground-muted)]">
+                    <span className="text-[12px] text-[var(--foreground-muted)]">
                         Por norma, la fecha en que se detectó el error. Tiene que caer en un período abierto.
                     </span>
                 </div>
                 <div className="flex flex-col gap-1.5">
-                    <label htmlFor={`${idBase}-motivo`} className="text-[12.5px] font-medium text-[var(--foreground-muted)]">
+                    <label htmlFor={`${idBase}-motivo`} className="text-[13px] font-medium text-[var(--foreground-muted)]">
                         Motivo
                     </label>
                     <input

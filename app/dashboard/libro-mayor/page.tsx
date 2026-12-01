@@ -123,7 +123,7 @@ export default async function LibroMayorPage({ searchParams }: { searchParams: P
                     Hasta
                     <input type="date" name="hasta" defaultValue={rango.hasta} className={`tabular ${CLASES_CAMPO}`} />
                 </label>
-                <label className="flex items-center gap-2 pb-2 text-[12.5px] text-[var(--foreground-muted)]">
+                <label className="flex items-center gap-2 pb-2 text-[13px] text-[var(--foreground-muted)]">
                     <input type="checkbox" name="analitico" value="1" defaultChecked={conAnalitico} className="size-4 accent-[var(--accent)]" />
                     Ver detalle analítico
                 </label>
@@ -261,17 +261,17 @@ function TablaMayor({ mayor }: { readonly mayor: LibroMayor }) {
                     </tbody>
                     <tfoot>
                         <tr>
-                            <td colSpan={3} className="border-t-2 border-[var(--border-strong)] px-4 py-3 font-bold">
+                            <td colSpan={3} className="border-t-2 border-[var(--border-strong)] px-4 py-3 font-semibold">
                                 Totales · {mayor.movimientos.length}{" "}
                                 {mayor.movimientos.length === 1 ? "movimiento" : "movimientos"}
                             </td>
-                            <td className="tabular border-t-2 border-[var(--border-strong)] px-4 py-3 text-right font-bold">
+                            <td className="tabular border-t-2 border-[var(--border-strong)] px-4 py-3 text-right font-semibold">
                                 {formatearCLP(totales.total_debe)}
                             </td>
-                            <td className="tabular border-t-2 border-[var(--border-strong)] px-4 py-3 text-right font-bold">
+                            <td className="tabular border-t-2 border-[var(--border-strong)] px-4 py-3 text-right font-semibold">
                                 {formatearCLP(totales.total_haber)}
                             </td>
-                            <td className="tabular border-t-2 border-[var(--border-strong)] px-4 py-3 text-right font-bold">
+                            <td className="tabular border-t-2 border-[var(--border-strong)] px-4 py-3 text-right font-semibold">
                                 {formatearCLP(totales.saldo_final)}
                             </td>
                         </tr>

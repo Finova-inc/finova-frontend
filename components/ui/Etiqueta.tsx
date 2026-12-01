@@ -17,9 +17,11 @@ import type { ReactNode } from "react";
    que se lea como "provisional" de un vistazo.
    ========================================================================== */
 
-type TonoEtiqueta = "critico" | "aviso" | "positivo" | "neutro" | "demo";
+export type TonoEtiqueta = "critico" | "aviso" | "positivo" | "neutro" | "demo" | "callado";
 
 const TONOS: Record<TonoEtiqueta, string> = {
+    // Sin pastilla: el estado normal de una fila. Asi las excepciones son lo unico que destaca.
+    callado: "text-[var(--foreground-muted)]",
     critico: "bg-[var(--critico-bg)] text-[var(--critico)]",
     aviso: "bg-[var(--aviso-bg)] text-[var(--aviso)]",
     positivo: "bg-[var(--positivo-bg)] text-[var(--positivo)]",
@@ -36,7 +38,7 @@ type EtiquetaProps = {
 export function Etiqueta({ children, tono = "neutro", className = "" }: EtiquetaProps) {
     return (
         <span
-            className={`inline-flex items-center rounded px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-[0.07em] ${TONOS[tono]} ${className}`}
+            className={`inline-flex items-center text-[12px] ${tono === "callado" ? "" : "rounded px-1.5 py-0.5 font-medium"} ${TONOS[tono]} ${className}`}
         >
             {children}
         </span>

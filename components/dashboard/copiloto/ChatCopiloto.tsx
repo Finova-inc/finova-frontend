@@ -44,7 +44,7 @@ import { BurbujaAsistente, BurbujaUsuario, Sugerencias } from "./partes";
 
 /** Sin borde ni fondo propios: el foco se marca en el tablero completo (.copiloto-tablero). */
 const CAMPO =
-    "w-full resize-none bg-transparent px-1.5 py-1 text-[13.5px] text-[var(--foreground)] outline-none placeholder:text-[var(--foreground-muted)] disabled:cursor-not-allowed";
+    "w-full resize-none bg-transparent px-1.5 py-1 text-[14px] text-[var(--foreground)] outline-none placeholder:text-[var(--foreground-muted)] disabled:cursor-not-allowed";
 
 /** Si quien lee esta a menos de esto del final, la respuesta nueva lo arrastra hacia abajo. */
 const MARGEN_PEGADO_PX = 80;
@@ -242,10 +242,10 @@ export function ChatCopiloto({
                 </div>
                 <div className="min-w-0 flex-1">
                     <div className="flex items-center gap-2">
-                        <h2 className="font-display text-[15px] font-semibold text-[var(--foreground)]">Copiloto IA</h2>
+                        <h2 className="font-display text-[16px] font-semibold text-[var(--foreground)]">Copiloto IA</h2>
                         <Etiqueta tono="aviso">Beta</Etiqueta>
                     </div>
-                    <p className="truncate text-[11.5px] text-[var(--foreground-muted)]">
+                    <p className="truncate text-[12px] text-[var(--foreground-muted)]">
                         Solo consulta tu contabilidad. Verifica las cifras importantes.
                     </p>
                 </div>
@@ -280,7 +280,7 @@ export function ChatCopiloto({
                         ) : (
                             <>
                                 {restauradaEl && (
-                                    <p className="text-center text-[11.5px] text-[var(--foreground-muted)]">
+                                    <p className="text-center text-[12px] text-[var(--foreground-muted)]">
                                         Conversación guardada en este navegador el {formatearFecha(restauradaEl)}.
                                     </p>
                                 )}
@@ -299,7 +299,7 @@ export function ChatCopiloto({
                 <div className="pointer-events-none absolute inset-x-3 bottom-3">
                     <form onSubmit={alEnviar} className={`copiloto-tablero pointer-events-auto p-2.5 ${ancho}`}>
                         {pantalla && (
-                            <p className="mb-1 truncate px-1.5 text-[11px] text-[var(--foreground-muted)]" title={pantalla}>
+                            <p className="mb-1 truncate px-1.5 text-[12px] text-[var(--foreground-muted)]" title={pantalla}>
                                 Viendo: {pantalla}
                             </p>
                         )}
@@ -391,7 +391,7 @@ export function ChatCopiloto({
                                 </Boton>
                             )}
                         </div>
-                        <div className="mt-1 flex items-baseline justify-between gap-3 px-1.5 text-[11px]">
+                        <div className="mt-1 flex items-baseline justify-between gap-3 px-1.5 text-[12px]">
                             <p
                                 id="ayuda-copiloto"
                                 className={

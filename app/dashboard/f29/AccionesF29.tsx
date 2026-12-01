@@ -61,7 +61,7 @@ export function AccionesF29({
 
     const errores =
         resultado.errores && resultado.errores.length > 0 ? (
-            <p role="alert" className="text-[12.5px] text-[var(--critico)]">
+            <p role="alert" className="text-[13px] text-[var(--critico)]">
                 {resultado.errores.join(" ")}
             </p>
         ) : null;
@@ -79,13 +79,13 @@ export function AccionesF29({
                         }}
                         className="flex max-w-2xl flex-col gap-3 rounded-xl border border-[var(--border-strong)] p-4"
                     >
-                        <p className="text-[12.5px] text-[var(--foreground-muted)]">
+                        <p className="text-[13px] text-[var(--foreground-muted)]">
                             Anótalo después de presentar el F29 en sii.cl. Desde ahí la propuesta queda cerrada: si
                             hubiera que corregir algo, se hace con una rectificatoria en el SII.
                         </p>
                         <div className="grid gap-3 sm:grid-cols-2">
                             <div className="flex flex-col gap-1.5">
-                                <label htmlFor={`${id}-folio`} className="text-[12.5px] font-medium text-[var(--foreground-muted)]">
+                                <label htmlFor={`${id}-folio`} className="text-[13px] font-medium text-[var(--foreground-muted)]">
                                     Folio de la declaración en el SII
                                 </label>
                                 <input
@@ -99,7 +99,7 @@ export function AccionesF29({
                                 />
                             </div>
                             <div className="flex flex-col gap-1.5">
-                                <label htmlFor={`${id}-fecha`} className="text-[12.5px] font-medium text-[var(--foreground-muted)]">
+                                <label htmlFor={`${id}-fecha`} className="text-[13px] font-medium text-[var(--foreground-muted)]">
                                     Fecha de presentación
                                 </label>
                                 <input
@@ -136,7 +136,7 @@ export function AccionesF29({
                     </div>
                 )}
                 {cambios > 0 ? (
-                    <p className="text-[12.5px] text-[var(--foreground-muted)]">
+                    <p className="text-[13px] text-[var(--foreground-muted)]">
                         Los documentos cambiaron después de aprobar: vuelve a borrador, revisa y aprueba de nuevo antes de declarar.
                     </p>
                 ) : null}
@@ -148,7 +148,7 @@ export function AccionesF29({
     // Sin guardar o en borrador.
     if (!mesTerminado) {
         return (
-            <p className="no-imprimir text-[12.5px] text-[var(--foreground-muted)]">
+            <p className="no-imprimir text-[13px] text-[var(--foreground-muted)]">
                 El mes todavía no termina: la propuesta se puede aprobar desde el {desde.split("-").reverse().join("-")}.
             </p>
         );
@@ -157,7 +157,7 @@ export function AccionesF29({
     return (
         <div className="no-imprimir flex flex-col gap-3 text-[13px]">
             {criticas > 0 ? (
-                <label className="flex max-w-2xl items-start gap-2.5 rounded-xl bg-[var(--critico-bg)] p-3 text-[12.5px]">
+                <label className="flex max-w-2xl items-start gap-2.5 rounded-xl bg-[var(--critico-bg)] p-3 text-[13px]">
                     <input
                         type="checkbox"
                         checked={revisadas}
@@ -180,7 +180,7 @@ export function AccionesF29({
                     <Icon name="check" className="size-4" />
                     {enCurso ? "Aprobando…" : "Aprobar propuesta"}
                 </Boton>
-                <span className="text-[12.5px] text-[var(--foreground-muted)]">
+                <span className="text-[13px] text-[var(--foreground-muted)]">
                     Guarda una copia de los montos y quién aprobó. Se puede volver a borrador mientras no se declare.
                 </span>
             </div>

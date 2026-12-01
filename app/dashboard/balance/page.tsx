@@ -55,7 +55,7 @@ export default function BalanceHubPage() {
                                 className="flex h-full flex-col gap-1.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--surface)] p-4 transition-[background-color,border-color,box-shadow,transform] hover:-translate-y-px hover:border-[var(--accent)] hover:bg-[var(--background-raised)] hover:shadow-[0_2px_8px_rgb(20_17_15/0.08)] motion-reduce:hover:translate-y-0"
                             >
                                 <span className="font-display text-[14px] font-semibold">{r.titulo}</span>
-                                <span className="text-[12.5px] text-[var(--foreground-muted)]">{r.descripcion}</span>
+                                <span className="text-[13px] text-[var(--foreground-muted)]">{r.descripcion}</span>
                             </Link>
                         ) : (
                             <div className="flex h-full flex-col gap-1.5 rounded-xl border border-dashed border-[var(--border-strong)] p-4 opacity-70">
@@ -63,7 +63,7 @@ export default function BalanceHubPage() {
                                     {r.titulo}
                                     <Etiqueta tono="neutro">Próximamente</Etiqueta>
                                 </span>
-                                <span className="text-[12.5px] text-[var(--foreground-muted)]">{r.descripcion}</span>
+                                <span className="text-[13px] text-[var(--foreground-muted)]">{r.descripcion}</span>
                             </div>
                         )}
                     </li>

@@ -58,7 +58,7 @@ function Contraparte({
                     {nombre ?? "—"}
                 </p>
             )}
-            <p className="tabular whitespace-nowrap text-[11.5px] text-[var(--foreground-muted)]">
+            <p className="tabular whitespace-nowrap text-[12px] text-[var(--foreground-muted)]">
                 {rut}
                 {!idTercero && terceros?.puedeRegistrar ? (
                     <>
@@ -112,7 +112,7 @@ export function TablaDocumentos({
                             >
                                 N° {d.folio}
                             </Link>
-                            <p className="text-[11.5px] text-[var(--foreground-muted)]">{nombreTipoDte(d.tipo_dte)}</p>
+                            <p className="text-[12px] text-[var(--foreground-muted)]">{nombreTipoDte(d.tipo_dte)}</p>
                         </td>
                         <td className={`max-w-[280px] ${CELDA}`}>
                             <Contraparte
@@ -193,7 +193,7 @@ export function TablaHonorarios({
                             <td className={`${NUMERO} font-medium ${anulada ? "line-through" : ""}`}>{formatearCLP(h.monto_liquido)}</td>
                             <td className={CELDA}>
                                 <span className="flex flex-wrap items-center gap-1">
-                                    <Etiqueta tono={anulada ? "neutro" : "positivo"}>{anulada ? "Anulada" : "Vigente"}</Etiqueta>
+                                    <Etiqueta tono={anulada ? "neutro" : "callado"}>{anulada ? "Anulada" : "Vigente"}</Etiqueta>
                                     {h.advertencias.length > 0 ? (
                                         <span title={h.advertencias.join("\n")}>
                                             <Etiqueta tono="aviso">Revisar</Etiqueta>

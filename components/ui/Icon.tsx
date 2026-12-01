@@ -162,6 +162,20 @@ const ICON_PATHS = {
             <path d="M4 9h16M9 9v11M12 13h5M12 16h5" />
         </>
     ),
+    /** Balanza: el balance. */
+    balance: (
+        <>
+            <path d="M12 3v18M7 21h10M5 7h14" />
+            <path d="M5 7l-3 7a3 3 0 0 0 6 0zM19 7l-3 7a3 3 0 0 0 6 0z" />
+        </>
+    ),
+    /** Árbol de cuentas: el plan de cuentas. */
+    tree: (
+        <>
+            <path d="M4 3h6v5H4zM14 10h6v4h-6zM14 17h6v4h-6z" />
+            <path d="M7 8v11h7M7 12h7" />
+        </>
+    ),
     /** Banco: frontis con columnas. */
     bank: (
         <>

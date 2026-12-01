@@ -9,8 +9,8 @@ import { validarRazonSocial, validateRut } from "@/lib/validation";
 import { editarTercero, registrarTercero, type EstadoTercero } from "./actions";
 
 const CAMPO =
-    "rounded-lg border border-[var(--border-strong)] bg-[var(--background)] px-3 py-2 text-[13.5px] text-[var(--foreground)] disabled:cursor-not-allowed disabled:opacity-60";
-const ETIQUETA = "flex flex-col gap-1.5 text-[12.5px] font-medium text-[var(--foreground-muted)]";
+    "rounded-lg border border-[var(--border-strong)] bg-[var(--background)] px-3 py-2 text-[14px] text-[var(--foreground)] disabled:cursor-not-allowed disabled:opacity-60";
+const ETIQUETA = "flex flex-col gap-1.5 text-[13px] font-medium text-[var(--foreground-muted)]";
 
 type Props = {
     readonly inicial?: Partial<TerceroInput>;
@@ -110,7 +110,7 @@ export function FormularioTercero(props: Props) {
                         aria-describedby={`${idBase}-rut`}
                         className={`tabular ${CAMPO}`}
                     />
-                    <span id={`${idBase}-rut`} className="text-[11.5px] font-normal">
+                    <span id={`${idBase}-rut`} className="text-[12px] font-normal">
                         {rutBloqueado
                             ? "Tiene documentos o asientos: el RUT ya no se puede cambiar."
                             : avisoRut && !avisoRut.isValid
@@ -129,15 +129,15 @@ export function FormularioTercero(props: Props) {
                         className={CAMPO}
                     />
                     {erroresRazon.length > 0 ? (
-                        <span className="text-[11.5px] font-normal text-[var(--critico)]">{erroresRazon[0]}</span>
+                        <span className="text-[12px] font-normal text-[var(--critico)]">{erroresRazon[0]}</span>
                     ) : (
-                        <span className="text-[11.5px] font-normal">El nombre legal, como figura en sus documentos.</span>
+                        <span className="text-[12px] font-normal">El nombre legal, como figura en sus documentos.</span>
                     )}
                 </label>
             </div>
 
             <fieldset className="flex flex-col gap-2">
-                <legend className="text-[12.5px] font-medium text-[var(--foreground-muted)]">Tipo de persona</legend>
+                <legend className="text-[13px] font-medium text-[var(--foreground-muted)]">Tipo de persona</legend>
                 <div className="flex flex-wrap gap-2">
                     {(
                         [
@@ -173,7 +173,7 @@ export function FormularioTercero(props: Props) {
                     </p>
                 ) : null}
                 {tipo === "N" ? (
-                    <p className="rounded-lg bg-[var(--aviso-bg)] px-3 py-2 text-[12.5px]">
+                    <p className="rounded-lg bg-[var(--aviso-bg)] px-3 py-2 text-[13px]">
                         Los datos de una persona natural son datos personales (Ley 21.719): registra solo lo necesario.
                         Las consultas a su ficha quedan en la auditoría.
                     </p>
@@ -181,8 +181,8 @@ export function FormularioTercero(props: Props) {
             </fieldset>
 
             <fieldset className="flex flex-col gap-2">
-                <legend className="text-[12.5px] font-medium text-[var(--foreground-muted)]">Rol con la empresa</legend>
-                <div className="flex flex-wrap gap-x-6 gap-y-2 text-[13.5px]">
+                <legend className="text-[13px] font-medium text-[var(--foreground-muted)]">Rol con la empresa</legend>
+                <div className="flex flex-wrap gap-x-6 gap-y-2 text-[14px]">
                     <label className="flex cursor-pointer items-center gap-2">
                         <input
                             type="checkbox"

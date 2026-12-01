@@ -69,11 +69,11 @@ export function SeccionPorContabilizar({
                 </Aviso>
             ) : (
                 <>
-                    <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-                        <Cifra titulo="Por contabilizar" valor={datos.resumen.pendientes} />
-                        <Cifra titulo="En borrador" valor={datos.resumen.borradores} nota="Revisados, falta contabilizar" />
-                        <Cifra titulo="Contabilizados" valor={datos.resumen.contabilizados} />
-                        <Cifra titulo="No se proponen" valor={datos.resumen.no_contabilizables} nota="Cada uno dice por qué" />
+                    <div className="grid grid-cols-2 gap-3 lg:grid-cols-[1.35fr_1fr_1fr_1fr]">
+                        <Cifra tamano="compacta" titulo="Por contabilizar" valor={datos.resumen.pendientes} />
+                        <Cifra tamano="compacta" titulo="En borrador" valor={datos.resumen.borradores} nota="Revisados, falta contabilizar" />
+                        <Cifra tamano="compacta" titulo="Contabilizados" valor={datos.resumen.contabilizados} />
+                        <Cifra tamano="compacta" titulo="No se proponen" valor={datos.resumen.no_contabilizables} nota="Cada uno dice por qué" />
                     </div>
 
                     {!registra ? (

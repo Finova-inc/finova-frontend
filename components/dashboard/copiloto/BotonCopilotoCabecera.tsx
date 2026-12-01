@@ -12,8 +12,8 @@ import { EVENTO_COPILOTO_CABECERA, ID_BOTON_CABECERA, indicadorCopiloto } from "
    abierto, los avisos sin ver y si hay una respuesta nueva, que el boton
    muestra como numero o punto.
 
-   Un halo muy tenue con los colores del copiloto respira detras para que se
-   note que es la IA; con "reducir movimiento" queda quieto.
+   Es un boton plano como el de tema; el color de acento en el icono lo
+   distingue.
    ========================================================================== */
 
 const sinIndicador = () => null;
@@ -39,15 +39,9 @@ export function BotonCopilotoCabecera() {
             aria-label={etiqueta}
             aria-keyshortcuts="Control+J Meta+J"
             title={abierto ? "Cerrar el copiloto (Ctrl+J)" : "Copiloto IA (Ctrl+J)"}
-            className="copiloto-tema group relative grid size-9 shrink-0 place-items-center rounded-lg"
+            className="relative grid size-9 shrink-0 place-items-center rounded-lg border border-[var(--border-strong)] text-[var(--accent-text)] transition-colors hover:bg-[var(--background-raised)] aria-expanded:bg-[var(--background-raised)]"
         >
-            <span
-                aria-hidden="true"
-                className="absolute inset-0 animate-brillo rounded-lg bg-[image:var(--copiloto-franja)] blur-[8px]"
-            />
-            <span className="relative grid size-full place-items-center rounded-lg border border-[var(--accent)]/35 bg-[var(--surface)] text-[var(--accent)] transition-colors group-hover:bg-[var(--background-raised)]">
-                <Icon name="sparkle" className="size-[18px]" />
-            </span>
+            <Icon name="sparkle" className="size-[18px]" />
             {indicador?.respuestaNueva ? (
                 <span className="absolute -right-1 -top-1 size-3 rounded-full border-2 border-[var(--surface)] bg-[var(--critico)]">
                     <span className="sr-only">Hay una respuesta nueva</span>
@@ -55,7 +49,7 @@ export function BotonCopilotoCabecera() {
             ) : avisos > 0 ? (
                 <span
                     aria-hidden="true"
-                    className="tabular absolute -right-1.5 -top-1.5 grid h-4 min-w-4 place-items-center rounded-full bg-[var(--critico)] px-1 text-[10px] font-semibold leading-none text-white"
+                    className="tabular absolute -right-1.5 -top-1.5 grid h-4 min-w-4 place-items-center rounded-full bg-[var(--critico)] px-1 text-[12px] font-semibold leading-none text-white"
                 >
                     {avisos}
                 </span>

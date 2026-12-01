@@ -86,11 +86,11 @@ export default async function DetalleAsientoPage({ params }: { params: Promise<{
             <Panel>
                 <dl className="grid gap-4 text-[13px] sm:grid-cols-2 lg:grid-cols-4">
                     <div>
-                        <dt className="text-[11.5px] text-[var(--foreground-muted)]">Fecha contable</dt>
+                        <dt className="text-[12px] text-[var(--foreground-muted)]">Fecha contable</dt>
                         <dd className="tabular mt-0.5 font-medium">{formatearFechaContable(asiento.fecha_contable)}</dd>
                     </div>
                     <div>
-                        <dt className="text-[11.5px] text-[var(--foreground-muted)]">Período</dt>
+                        <dt className="text-[12px] text-[var(--foreground-muted)]">Período</dt>
                         <dd className="mt-0.5 font-medium capitalize">
                             {asiento.periodo ? nombrePeriodo(asiento.periodo.anio, asiento.periodo.mes) : "—"}
                             {asiento.periodo?.estado === "cerrado" ? (
@@ -99,21 +99,21 @@ export default async function DetalleAsientoPage({ params }: { params: Promise<{
                         </dd>
                     </div>
                     <div>
-                        <dt className="text-[11.5px] text-[var(--foreground-muted)]">Valor del comprobante</dt>
+                        <dt className="text-[12px] text-[var(--foreground-muted)]">Valor del comprobante</dt>
                         <dd className="tabular mt-0.5 font-medium">{formatearCLP(asiento.valor_comprobante)}</dd>
                     </div>
                     <div>
-                        <dt className="text-[11.5px] text-[var(--foreground-muted)]">Estado</dt>
+                        <dt className="text-[12px] text-[var(--foreground-muted)]">Estado</dt>
                         <dd className="mt-1">
                             <EtiquetasDeEstado asiento={asiento} revertidoPor={asiento.revertido_por} />
                         </dd>
                     </div>
                     <div>
-                        <dt className="text-[11.5px] text-[var(--foreground-muted)]">Origen</dt>
+                        <dt className="text-[12px] text-[var(--foreground-muted)]">Origen</dt>
                         <dd className="mt-0.5">{NOMBRE_ORIGEN[asiento.origen] ?? asiento.origen}</dd>
                     </div>
                     <div className="sm:col-span-2 lg:col-span-3">
-                        <dt className="text-[11.5px] text-[var(--foreground-muted)]">Registrado</dt>
+                        <dt className="text-[12px] text-[var(--foreground-muted)]">Registrado</dt>
                         <dd className="mt-0.5">{formatearFechaLarga(asiento.created_at)}</dd>
                     </div>
                 </dl>
@@ -150,7 +150,7 @@ export default async function DetalleAsientoPage({ params }: { params: Promise<{
                                     <td className="px-4 py-2.5 text-[var(--foreground-muted)]">
                                         {movimiento.glosa ?? ""}
                                         {movimiento.codigo_iso ? (
-                                            <span className="block text-[11.5px]">
+                                            <span className="block text-[12px]">
                                                 {movimiento.monto_moneda_original} {movimiento.codigo_iso} a {movimiento.tipo_cambio}
                                             </span>
                                         ) : null}
@@ -159,7 +159,7 @@ export default async function DetalleAsientoPage({ params }: { params: Promise<{
                                         {movimiento.tercero ? (
                                             <>
                                                 {formatearRut(movimiento.tercero.rut)}
-                                                <span className="block text-[11.5px] text-[var(--foreground-muted)]">
+                                                <span className="block text-[12px] text-[var(--foreground-muted)]">
                                                     {movimiento.tercero.razon_social}
                                                 </span>
                                             </>
@@ -177,14 +177,14 @@ export default async function DetalleAsientoPage({ params }: { params: Promise<{
                             ))}
                         </tbody>
                         <tfoot>
-                            <tr>
-                                <td colSpan={4} className="border-t-2 border-[var(--border-strong)] px-4 py-3 font-bold">
+                            <tr className="total-libro">
+                                <td colSpan={4} className="border-t-2 border-[var(--border-strong)] px-4 py-3 font-semibold">
                                     Totales
                                 </td>
-                                <td className="tabular border-t-2 border-[var(--border-strong)] px-4 py-3 text-right font-bold">
+                                <td className="tabular border-t-2 border-[var(--border-strong)] px-4 py-3 text-right font-semibold">
                                     {formatearCLP(totalDebe)}
                                 </td>
-                                <td className="tabular border-t-2 border-[var(--border-strong)] px-4 py-3 text-right font-bold">
+                                <td className="tabular border-t-2 border-[var(--border-strong)] px-4 py-3 text-right font-semibold">
                                     {formatearCLP(totalHaber)}
                                 </td>
                             </tr>
@@ -194,7 +194,7 @@ export default async function DetalleAsientoPage({ params }: { params: Promise<{
             </Panel>
 
             <div className="no-imprimir flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-                <p className="max-w-xl text-[12.5px] text-[var(--foreground-muted)]">
+                <p className="max-w-xl text-[13px] text-[var(--foreground-muted)]">
                     Un asiento contabilizado no se modifica ni se elimina (art. 31 del Código de Comercio). Si
                     tiene un error, se revierte con un asiento nuevo y se registra el correcto (art. 32).
                 </p>

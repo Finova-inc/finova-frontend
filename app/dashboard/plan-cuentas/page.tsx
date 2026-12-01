@@ -52,7 +52,7 @@ function GuiaPlanCuentas() {
                     <li key={paso.codigo} className="flex items-center gap-2">
                         {indice > 0 ? <Icon name="chevron" className="size-3.5 shrink-0 text-[var(--foreground-muted)]" /> : null}
                         <span className="flex flex-col">
-                            <span className="text-[11px] text-[var(--foreground-muted)]">{paso.nivel}</span>
+                            <span className="text-[12px] text-[var(--foreground-muted)]">{paso.nivel}</span>
                             <span className="text-[13px]">
                                 <span className="tabular font-semibold">{paso.codigo}</span> {paso.nombre}
                             </span>
@@ -70,7 +70,7 @@ function PlanVacio({ puedeConfigurar }: { readonly puedeConfigurar: boolean }) {
     return (
         <Panel>
             <PanelCabecera titulo="Esta empresa todavía no tiene plan de cuentas" />
-            <p className="mt-2 max-w-3xl text-[13.5px] text-[var(--foreground-muted)]">
+            <p className="mt-2 max-w-3xl text-[14px] text-[var(--foreground-muted)]">
                 Elige del plan base para PYMES, ordenado según NIIF, las cuentas que usa la empresa: vienen marcadas
                 las que casi toda PYME necesita (caja, banco, clientes, proveedores, IVA, PPM, retenciones y
                 remuneraciones). Agrega también las tuyas, con el código que necesites. Puedes volver a configurarlo
@@ -97,7 +97,7 @@ function AvisoCompletar({ puedeConfigurar }: { readonly puedeConfigurar: boolean
     return (
         <Panel>
             <PanelCabecera titulo="Falta la estructura NIIF en este plan" />
-            <p className="mt-2 max-w-3xl text-[13.5px] text-[var(--foreground-muted)]">
+            <p className="mt-2 max-w-3xl text-[14px] text-[var(--foreground-muted)]">
                 Hay cuentas que todavía no pertenecen a un rubro. Al guardar la configuración del plan, cada cuenta
                 queda en su partida NIIF (por ejemplo, el banco en efectivo y equivalentes, y los gastos financieros
                 fuera de los gastos de administración). Ningún asiento cambia y tus cuentas conservan su código.
@@ -128,7 +128,7 @@ function AvisoAgregadas({ cantidad }: { readonly cantidad: number }) {
                           ? "Listo: se agregó 1 cuenta al plan."
                           : `Listo: se agregaron ${cantidad} cuentas al plan, contando sus agrupaciones.`}
                 </span>
-                <Link href="/dashboard/plan-cuentas" className="text-[12.5px] font-medium underline-offset-2 hover:underline">
+                <Link href="/dashboard/plan-cuentas" className="text-[13px] font-medium underline-offset-2 hover:underline">
                     Ocultar
                 </Link>
             </span>
@@ -161,7 +161,6 @@ export default async function PlanCuentasPage({
         <div className="flex flex-col gap-4">
             <Encabezado
                 titulo="Plan de cuentas"
-                descripcion="Las agrupaciones (clase, grupo y rubro) ordenan y suman; solo las cuentas imputables reciben asientos. Una cuenta con historia no se borra: se desactiva."
                 acciones={
                     puedeConfigurar && lista.length > 0 ? (
                         <EnlaceAccion href={RUTA_CONFIGURAR} variante="neutro">
