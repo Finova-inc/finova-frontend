@@ -59,16 +59,15 @@ import {
    COLORES
    ---------------------------------------------------------------------------
    Ingresos y gastos son identidades, no estados: no van en el verde y el rojo
-   de --positivo/--critico, que se reservan para "bien"/"mal". Celeste y rosa
-   del estuche de destacadores, con el rosa un punto mas profundo que
-   --hl-pink: asi el par pasa los chequeos de luminosidad, daltonismo y
-   contraste (validate_palette.js del skill de visualizacion) en tema claro Y
-   oscuro con los mismos valores. El Resultado si es un estado (utilidad o
-   perdida) y usa los tokens de estado, siempre con el signo y la palabra.
+   de --positivo/--critico, que se reservan para "bien"/"mal". Ingresos lleva el
+   acento de la marca y gastos un neutro (--serie-*, en globals.css, distintos en
+   cada tema): se distinguen por tono y por claridad, y cada cifra tiene ademas
+   su leyenda y su texto. El Resultado si es un estado (utilidad o perdida) y
+   usa los tokens de estado, siempre con el signo y la palabra.
    ========================================================================== */
 
-const COLOR_INGRESOS = "#2f8cff";
-const COLOR_GASTOS = "#f2437f";
+const COLOR_INGRESOS = "var(--serie-ingresos)";
+const COLOR_GASTOS = "var(--serie-gastos)";
 
 /** Alto del area de barras. El ancho lo reparte CSS: el texto del grafico es HTML y mide 12px reales a cualquier ancho. */
 const ALTO_AREA = "h-44";
@@ -176,7 +175,7 @@ export function GraficoIngresosGastos({ meses, anio }: GraficoIngresosGastosProp
                             tabIndex={0}
                             className="overflow-x-auto rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--accent)]"
                         >
-                            <div className="min-w-[32rem]">
+                            <div className="min-w-[21rem]">
                                 <Barras
                                     meses={meses}
                                     mesMostrado={activo.mes}
@@ -240,7 +239,7 @@ function Resumen({
                     <div className="flex flex-col gap-0.5">
                         <span className="text-xs text-[var(--foreground-muted)]">Resultado de {nombre}</span>
                         <span className="flex items-baseline gap-2">
-                            <span className={`tabular font-display text-2xl font-bold ${COLOR_RESULTADO[tono]}`}>
+                            <span className={`tabular font-display text-2xl font-semibold ${COLOR_RESULTADO[tono]}`}>
                                 {resultadoConSigno(activo.resultado)}
                             </span>
                             {palabra ? <span className={`text-xs font-semibold ${COLOR_RESULTADO[tono]}`}>{palabra}</span> : null}
@@ -387,7 +386,7 @@ function Barras({
                                 </span>
                                 <span
                                     className={`block h-8 pt-1.5 text-center text-xs ${
-                                        mostrado ? "font-bold text-[var(--foreground)]" : "text-[var(--foreground-muted)]"
+                                        mostrado ? "font-semibold text-[var(--foreground)]" : "text-[var(--foreground-muted)]"
                                     }`}
                                 >
                                     {nombreMes(mes.mes)}
@@ -444,7 +443,7 @@ function DatosDelMes({ mes, indice, total }: { readonly mes: MesResumen; readonl
                     </dt>
                     <dd className="tabular text-right font-semibold">{formatearCLP(mes.gastos)}</dd>
                     <dt className="border-t border-[var(--border-subtle)] pt-1 text-[var(--foreground-muted)]">Resultado</dt>
-                    <dd className={`tabular border-t border-[var(--border-subtle)] pt-1 text-right font-bold ${COLOR_RESULTADO[tono]}`}>
+                    <dd className={`tabular border-t border-[var(--border-subtle)] pt-1 text-right font-semibold ${COLOR_RESULTADO[tono]}`}>
                         {resultadoConSigno(mes.resultado)}
                     </dd>
                 </dl>

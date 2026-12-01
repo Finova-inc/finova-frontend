@@ -81,7 +81,7 @@ export function EnlaceVolver({
         <Link
             href={porDefecto}
             onClick={volver}
-            className="no-imprimir -ml-1 mb-1.5 flex w-fit items-center gap-1.5 rounded-md px-1 py-1 text-[12.5px] font-medium text-[var(--foreground-muted)] transition-colors hover:text-[var(--foreground)]"
+            className="no-imprimir -ml-1 mb-1.5 flex w-fit items-center gap-1.5 rounded-md px-1 py-1 text-[13px] font-medium text-[var(--foreground-muted)] transition-colors hover:text-[var(--foreground)]"
         >
             <Icon name="arrowRight" className="size-3.5 rotate-180" />
             Volver

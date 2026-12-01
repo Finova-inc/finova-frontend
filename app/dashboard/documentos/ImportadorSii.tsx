@@ -80,7 +80,7 @@ export function ImportadorSii({
         <div>
             <form ref={formulario} onSubmit={alRevisar} className="grid gap-4 sm:grid-cols-2 xl:grid-cols-[9rem_1.2fr_11rem_1.4fr_auto] xl:items-end">
                 {/* El origen no viaja en el formulario (sin name): la revisión y la importación siguen recibiendo solo tipo, período y archivo. */}
-                <label className="flex flex-col gap-1.5 text-[12.5px] font-medium">
+                <label className="flex flex-col gap-1.5 text-[13px] font-medium">
                     Origen
                     <select
                         value={origen}
@@ -95,7 +95,7 @@ export function ImportadorSii({
                     </select>
                 </label>
 
-                <label className="flex flex-col gap-1.5 text-[12.5px] font-medium">
+                <label className="flex flex-col gap-1.5 text-[13px] font-medium">
                     Qué vas a subir
                     <select
                         name="tipo"
@@ -120,7 +120,7 @@ export function ImportadorSii({
 
                 {/* Las boletas y los DTE traen su propia fecha: el período solo aplica al RCV. */}
                 {importable.esRcv ? (
-                    <div className="flex flex-col gap-1.5 text-[12.5px] font-medium">
+                    <div className="flex flex-col gap-1.5 text-[13px] font-medium">
                         Período
                         <CampoMes
                             valor={periodo}
@@ -146,7 +146,7 @@ export function ImportadorSii({
                 ) : null}
 
                 {vista.campoArchivo ? (
-                <div className="flex flex-col gap-1.5 text-[12.5px] font-medium">
+                <div className="flex flex-col gap-1.5 text-[13px] font-medium">
                     <span>Archivo</span>
                     {/* "Elegir archivo" abre un diálogo: subir desde el computador (abre el selector del navegador) o ir al SII.
                         El selector nativo muestra "Choose File / No file chosen" en el idioma del navegador:

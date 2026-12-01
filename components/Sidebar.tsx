@@ -1,13 +1,15 @@
 "use client";
 
 import * as m from "motion/react-m";
-import Link from "next/link";
+import Link, { useLinkStatus } from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 
-import { COOKIE_MENU, guardarPreferencia, MENU_PLEGADO } from "@/components/dashboard/preferencias-panel";
+import { COOKIE_GRUPOS, COOKIE_MENU, guardarPreferencia, MENU_PLEGADO } from "@/components/dashboard/preferencias-panel";
 import { Icon, type IconName } from "@/components/ui/Icon";
+import { escribirGrupos, esRutaActiva, grupoDeRuta } from "@/lib/menu";
 import { puedeAuditar } from "@/lib/roles";
+import { LogoFinova } from "@/components/ui/LogoFinova";
 
 /* ============================================================================
    Barra lateral del panel.
@@ -41,13 +43,19 @@ type EnlaceNav = {
 };
 
 type GrupoNav = {
+    /** Para recordar si esta desplegado (cookie). */
+    readonly id: string;
     readonly titulo: string;
+    /** Siempre a la vista: no se pliega. */
+    readonly fijo?: boolean;
     readonly enlaces: readonly EnlaceNav[];
 };
 
 const GRUPOS: readonly GrupoNav[] = [
     {
+        id: "principal",
         titulo: "Principal",
+        fijo: true,
         enlaces: [
             { href: "/dashboard", etiqueta: "Panel de control", icono: "grid" },
             // Las empresas se gestionan desde el popup de la cabecera.
@@ -56,43 +64,53 @@ const GRUPOS: readonly GrupoNav[] = [
         ],
     },
     {
-        titulo: "Contabilidad",
+        id: "libros",
+        titulo: "Libros",
         enlaces: [
             { href: "/dashboard/core-contable", etiqueta: "Libro diario", icono: "calculator" },
             { href: "/dashboard/libro-mayor", etiqueta: "Libro mayor", icono: "ledger" },
-            { href: "/dashboard/balance", etiqueta: "Balance", icono: "calculator" },
-            { href: "/dashboard/plan-cuentas", etiqueta: "Plan de cuentas", icono: "ledger" },
+            { href: "/dashboard/balance", etiqueta: "Balance", icono: "balance" },
+        ],
+    },
+    {
+        id: "configuracion",
+        titulo: "Configuración contable",
+        enlaces: [
+            { href: "/dashboard/plan-cuentas", etiqueta: "Plan de cuentas", icono: "tree" },
             { href: "/dashboard/periodos", etiqueta: "Períodos", icono: "lock" },
             { href: "/dashboard/parametros", etiqueta: "Parámetros", icono: "pencil" },
-            { href: "/dashboard/f29", etiqueta: "Formulario F29", icono: "check" },
         ],
     },
     {
-        titulo: "Inteligencia",
+        id: "impuestos",
+        titulo: "Impuestos",
+        enlaces: [{ href: "/dashboard/f29", etiqueta: "Formulario F29", icono: "check" }],
+    },
+    {
+        id: "empresa",
+        titulo: "Empresa",
         enlaces: [
+            { href: "/dashboard/usuarios", etiqueta: "Usuarios", icono: "shield" },
             { href: "/dashboard/auditoria", etiqueta: "Auditoría", icono: "clock", soloAuditores: true },
         ],
-    },
-    {
-        titulo: "Empresa",
-        enlaces: [{ href: "/dashboard/usuarios", etiqueta: "Usuarios", icono: "shield" }],
     },
 ];
 
 /**
- * Decide si un enlace corresponde a la ruta actual.
- *
- * /dashboard se compara de forma exacta; el resto por prefijo, para que una
- * subruta como /dashboard/core-contable/nuevo siga marcando "Libro diario". Sin la
- * excepcion, /dashboard quedaria activo en TODAS las pantallas del panel,
- * porque es prefijo de todas.
+ * Punto en el enlace pulsado mientras el servidor responde, para que el clic se
+ * note al instante. Ocupa siempre su lugar (no mueve nada) y espera 150 ms para no
+ * parpadear en las navegaciones rápidas.
  */
-function esRutaActiva(pathname: string, href: string): boolean {
-    if (href === "/dashboard") {
-        return pathname === "/dashboard";
-    }
-
-    return pathname === href || pathname.startsWith(`${href}/`);
+function AvisoDeCarga() {
+    const { pending } = useLinkStatus();
+    return (
+        <span
+            aria-hidden="true"
+            className={`absolute right-1.5 top-1/2 size-1.5 -translate-y-1/2 rounded-full bg-[var(--accent)] transition-opacity ${
+                pending ? "opacity-100 delay-150 motion-safe:animate-pulse" : "opacity-0"
+            }`}
+        />
+    );
 }
 
 /*
@@ -109,12 +127,20 @@ function esRutaActiva(pathname: string, href: string): boolean {
    "no animar width" que se pidio a proposito, porque el cambio de golpe se
    veia tosco. Es un solo elemento, y el relleno y las etiquetas cambian junto
    con el ancho para que el icono no salte (ver el comentario dentro del aside).
+
+   Los grupos (salvo Principal) se despliegan con su titulo. El de la pantalla
+   abierta se despliega solo al entrar; lo que la persona abra o cierre se
+   recuerda en una cookie. Plegada a iconos se ven solo los de los grupos
+   desplegados (y los de Principal).
 */
 export default function Sidebar({
     plegadoInicial = false,
+    gruposIniciales = [],
     rol = null,
 }: {
     readonly plegadoInicial?: boolean;
+    /** De la cookie: los grupos que la persona dejo desplegados. */
+    readonly gruposIniciales?: readonly string[];
     /** El rol del token, para mostrar u ocultar enlaces. Sin rol, solo los que no piden uno. */
     readonly rol?: number | null;
 }) {
@@ -123,6 +149,23 @@ export default function Sidebar({
     const [plegado, setPlegado] = useState(plegadoInicial);
     // Solo pesa desde lg: bajo eso la barra es el cajon de siempre.
     const angosto = plegado;
+
+    const grupoActual = grupoDeRuta(pathname, GRUPOS);
+    const [desplegados, setDesplegados] = useState<readonly string[]>(() =>
+        grupoActual ? [...new Set([...gruposIniciales, grupoActual])] : gruposIniciales,
+    );
+    // Al navegar a otro grupo se despliega. Se ajusta durante el render, sin un cuadro de mas.
+    const [grupoVisto, setGrupoVisto] = useState(grupoActual);
+    if (grupoVisto !== grupoActual) {
+        setGrupoVisto(grupoActual);
+        if (grupoActual && !desplegados.includes(grupoActual)) setDesplegados([...desplegados, grupoActual]);
+    }
+
+    function alternarGrupo(id: string) {
+        const nuevos = desplegados.includes(id) ? desplegados.filter((g) => g !== id) : [...desplegados, id];
+        setDesplegados(nuevos);
+        guardarPreferencia(COOKIE_GRUPOS, escribirGrupos(nuevos));
+    }
 
     function alternarPlegado() {
         setPlegado((actual) => {
@@ -189,13 +232,13 @@ export default function Sidebar({
                     en vez de aparecer y desaparecer de golpe. Las etiquetas siguen en el DOM
                     (opacity 0, ancho 0): el lector de pantalla las lee igual. */}
                 <div className={`flex items-center pb-5 pl-5 pr-5 transition-[padding] duration-(--duracion-larga) ease-(--curva-salida) ${angosto ? "lg:pl-[19px] lg:pr-0" : ""}`}>
-                    <GlifoFinova />
+                    <LogoFinova className="size-7 shrink-0" />
 
                     <div className={`ml-2.5 max-w-[200px] min-w-0 flex-1 overflow-hidden whitespace-nowrap transition-[max-width,margin,opacity] duration-(--duracion-larga) ease-(--curva-salida) ${angosto ? "lg:ml-0 lg:max-w-0 lg:opacity-0" : ""}`}>
-                        <div className="font-display text-[17px] font-bold leading-tight tracking-[-0.01em]">
+                        <div className="font-display text-[16px] font-semibold leading-tight tracking-[-0.01em]">
                             Finova
                         </div>
-                        <div className="text-[11px] leading-tight text-[var(--sidebar-muted)]">
+                        <div className="text-[12px] leading-tight text-[var(--sidebar-muted)]">
                             Gestión contable
                         </div>
                     </div>
@@ -211,21 +254,33 @@ export default function Sidebar({
                 </div>
 
                 <nav className="flex flex-col gap-0.5">
-                    {GRUPOS.map((grupo) => ({
-                        ...grupo,
-                        enlaces: grupo.enlaces.filter((enlace) => !enlace.soloAuditores || puedeAuditar(rol)),
-                    })).filter((grupo) => grupo.enlaces.length > 0).map((grupo) => (
-                        <div key={grupo.titulo} className="flex flex-col gap-0.5">
-                            {/* Plegada, el titulo queda para el lector de pantalla y una linea separa los grupos. */}
-                            <p
-                                className={`border-t border-transparent px-5 pb-1.5 pt-4 text-[10px] font-semibold uppercase tracking-[0.09em] text-[var(--sidebar-muted)] transition-[margin,padding,border-color] duration-(--duracion-larga) ease-(--curva-salida) ${
-                                    angosto ? "lg:mx-4 lg:mt-2 lg:border-[var(--sidebar-hover)] lg:px-0 lg:pb-0 lg:pt-2" : ""
-                                }`}
-                            >
-                                <span className={`block max-h-5 overflow-hidden whitespace-nowrap transition-[max-height,opacity] duration-(--duracion-larga) ease-(--curva-salida) ${angosto ? "lg:max-h-0 lg:opacity-0" : ""}`}>{grupo.titulo}</span>
-                            </p>
+                    {GRUPOS.map((grupo) => {
+                        const visible = grupo.fijo || desplegados.includes(grupo.id);
+                        return (
+                        <div key={grupo.id} className="flex flex-col gap-0.5">
+                            {/* Plegada la barra, una linea separa los grupos en lugar del titulo. */}
+                            {angosto && visible ? <div aria-hidden="true" className="mx-4 mt-2 hidden border-t border-[var(--sidebar-hover)] pt-2 lg:block" /> : null}
+                            {grupo.fijo ? (
+                                <p className={`px-5 pb-1.5 pt-4 text-[12px] font-semibold text-[var(--sidebar-muted)] ${angosto ? "lg:hidden" : ""}`}>
+                                    {grupo.titulo}
+                                </p>
+                            ) : (
+                                <button
+                                    type="button"
+                                    onClick={() => alternarGrupo(grupo.id)}
+                                    aria-expanded={visible}
+                                    aria-controls={`grupo-${grupo.id}`}
+                                    className={`mx-2.5 mt-2 flex items-center justify-between gap-2 rounded-md px-2.5 py-2 text-left text-[12px] font-semibold text-[var(--sidebar-muted)] transition-colors hover:bg-[var(--sidebar-hover)] hover:text-[var(--sidebar-ink)] ${angosto ? "lg:hidden" : ""}`}
+                                >
+                                    <span className="truncate">{grupo.titulo}</span>
+                                    <span aria-hidden="true" className={`shrink-0 transition-transform duration-150 ${visible ? "rotate-90" : ""}`}>
+                                        <Icon name="chevron" className="size-3.5" />
+                                    </span>
+                                </button>
+                            )}
 
-                            {grupo.enlaces.map((enlace) => {
+                            <div id={`grupo-${grupo.id}`} className={`flex-col gap-0.5 ${visible ? "flex" : "hidden"}`}>
+                            {grupo.enlaces.filter((enlace) => !enlace.soloAuditores || puedeAuditar(rol)).map((enlace) => {
                                 const activo = esRutaActiva(pathname, enlace.href);
 
                                 return (
@@ -237,7 +292,7 @@ export default function Sidebar({
                                            lector de pantalla. El color por si solo no lo dice. */
                                         aria-current={activo ? "page" : undefined}
                                         title={angosto ? enlace.etiqueta : undefined}
-                                        className={`relative isolate mx-2.5 flex items-center rounded-md py-2 pl-2.5 pr-2.5 text-[13.5px] transition-[padding,background-color,color] duration-(--duracion-larga) ease-(--curva-salida) ${
+                                        className={`relative isolate mx-2.5 flex items-center rounded-md py-2 pl-2.5 pr-2.5 text-[14px] transition-[padding,background-color,color] duration-(--duracion-larga) ease-(--curva-salida) ${
                                             angosto ? "lg:pl-[14px] lg:pr-0" : ""
                                         } ${
                                             activo
@@ -259,11 +314,14 @@ export default function Sidebar({
                                         ) : null}
                                         <Icon name={enlace.icono} className="size-4 shrink-0 opacity-85" />
                                         <span className={`ml-2.5 max-w-[180px] overflow-hidden whitespace-nowrap transition-[max-width,margin,opacity] duration-(--duracion-larga) ease-(--curva-salida) ${angosto ? "lg:ml-0 lg:max-w-0 lg:opacity-0" : ""}`}>{enlace.etiqueta}</span>
+                                        <AvisoDeCarga />
                                     </Link>
                                 );
                             })}
+                            </div>
                         </div>
-                    ))}
+                        );
+                    })}
                 </nav>
 
                 <button
@@ -273,7 +331,7 @@ export default function Sidebar({
                         aria-controls="menu-lateral"
                         aria-keyshortcuts="Control+B Meta+B"
                         title={plegado ? "Expandir el menú (Ctrl+B)" : "Plegar el menú (Ctrl+B)"}
-                        className={`mx-2.5 mt-auto hidden items-center rounded-md py-2 pl-2.5 pr-2.5 text-[12.5px] text-[var(--sidebar-muted)] transition-[padding,background-color,color] duration-(--duracion-larga) ease-(--curva-salida) hover:bg-[var(--sidebar-hover)] hover:text-[var(--sidebar-ink)] lg:flex ${
+                        className={`mx-2.5 mt-auto hidden items-center rounded-md py-2 pl-2.5 pr-2.5 text-[13px] text-[var(--sidebar-muted)] transition-[padding,background-color,color] duration-(--duracion-larga) ease-(--curva-salida) hover:bg-[var(--sidebar-hover)] hover:text-[var(--sidebar-ink)] lg:flex ${
                             plegado ? "lg:pl-[14px] lg:pr-0" : ""
                         }`}
                     >
@@ -285,34 +343,3 @@ export default function Sidebar({
     );
 }
 
-/**
- * Glifo de la marca.
- *
- * Redibujado del logotipo: dos barras inclinadas, la delantera en naranjo
- * solido y la trasera en degradado hacia el grafito. Va como SVG inline y no
- * como <img> para que herede el tamano del contenedor y no cueste una peticion.
- */
-function GlifoFinova() {
-    return (
-        <svg
-            width="26"
-            height="26"
-            viewBox="0 0 26 26"
-            fill="none"
-            aria-hidden="true"
-            className="shrink-0"
-        >
-            <defs>
-                <linearGradient id="glifo-finova" x1="0" y1="0" x2="1" y2="1">
-                    <stop offset="0%" stopColor="#ff8642" />
-                    <stop offset="100%" stopColor="#6e6459" />
-                </linearGradient>
-            </defs>
-            <path d="M5 17.5 L8.5 5.5 L11 5.5 L7.5 17.5 Z" fill="#ff6a1a" />
-            <path
-                d="M12.5 20.5 L17 3.5 L21 3.5 L20 7.5 L16.5 7.5 L15.5 11 L19 11 L16.5 20.5 Z"
-                fill="url(#glifo-finova)"
-            />
-        </svg>
-    );
-}

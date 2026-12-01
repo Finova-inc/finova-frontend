@@ -45,7 +45,7 @@ export function SectionShell({
             <div className="mx-auto w-full max-w-6xl">
                 {hasHeading && (
                     <header className="mb-12 max-w-2xl md:mb-16">
-                        <h2 className="font-display text-3xl font-bold leading-[1.1] tracking-tight text-balance sm:text-4xl md:text-5xl">
+                        <h2 className="font-display text-3xl font-semibold leading-[1.1] tracking-tight text-balance sm:text-4xl md:text-5xl">
                             {title}
                         </h2>
 

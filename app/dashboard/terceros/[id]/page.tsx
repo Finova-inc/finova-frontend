@@ -38,7 +38,7 @@ const NUMERO = `tabular ${CELDA} text-right`;
 function Cifra({ titulo, valor, detalle }: { readonly titulo: string; readonly valor: ReactNode; readonly detalle?: ReactNode }) {
     return (
         <div className="flex flex-col gap-1">
-            <span className="text-[11px] font-semibold uppercase tracking-[0.07em] text-[var(--foreground-muted)]">{titulo}</span>
+            <span className="text-[12px] font-semibold text-[var(--foreground-muted)]">{titulo}</span>
             <span className="tabular font-display text-lg font-semibold">{valor}</span>
             {detalle ? <span className="text-[12px] text-[var(--foreground-muted)]">{detalle}</span> : null}
         </div>
@@ -206,7 +206,7 @@ export default async function TerceroPage({
                                                         >
                                                             N° {d.folio}
                                                         </Link>
-                                                        <p className="text-[11.5px] text-[var(--foreground-muted)]">{nombreTipoDte(d.tipo_dte)}</p>
+                                                        <p className="text-[12px] text-[var(--foreground-muted)]">{nombreTipoDte(d.tipo_dte)}</p>
                                                     </td>
                                                     <td className={CELDA}>
                                                         <span className="flex flex-wrap gap-1">
@@ -255,7 +255,7 @@ export default async function TerceroPage({
                                                     <td className={`tabular whitespace-nowrap ${CELDA}`}>{formatearFechaContable(h.fecha_emision)}</td>
                                                     <td className={`tabular ${CELDA}`}>
                                                         N° {h.folio}
-                                                        <p className="text-[11.5px] text-[var(--foreground-muted)]">
+                                                        <p className="text-[12px] text-[var(--foreground-muted)]">
                                                             {h.sentido === "recibida" ? "Recibida" : "Emitida"}
                                                         </p>
                                                     </td>
@@ -263,7 +263,7 @@ export default async function TerceroPage({
                                                     <td className={`${NUMERO} ${anulada ? "line-through" : ""}`}>{formatearCLP(h.retencion)}</td>
                                                     <td className={`${NUMERO} font-medium ${anulada ? "line-through" : ""}`}>{formatearCLP(h.monto_liquido)}</td>
                                                     <td className={CELDA}>
-                                                        <Etiqueta tono={anulada ? "neutro" : "positivo"}>{anulada ? "Anulada" : "Vigente"}</Etiqueta>
+                                                        <Etiqueta tono={anulada ? "neutro" : "callado"}>{anulada ? "Anulada" : "Vigente"}</Etiqueta>
                                                     </td>
                                                 </tr>
                                             );
@@ -306,7 +306,7 @@ export default async function TerceroPage({
                                                     >
                                                         {formatearComprobante(m.tipo_comprobante, m.numero, m.anio)}
                                                     </Link>
-                                                    <p className="truncate text-[11.5px] text-[var(--foreground-muted)]" title={m.glosa}>
+                                                    <p className="truncate text-[12px] text-[var(--foreground-muted)]" title={m.glosa}>
                                                         {m.glosa}
                                                     </p>
                                                 </td>

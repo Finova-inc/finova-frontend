@@ -85,7 +85,7 @@ function dentro<T extends string>(valor: string | undefined, validos: readonly T
 function ChipsDeCuadratura({ conteo, base }: { readonly conteo: ConteoLibroSii; readonly base: ParametrosLibro }) {
     if (conteo.total === 0) return null;
     const chip = (activo: boolean) =>
-        `inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-[12.5px] font-medium transition-colors ${
+        `inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-[13px] font-medium transition-colors ${
             activo
                 ? "border-[var(--accent)] bg-[var(--accent)] text-ink"
                 : "border-[var(--border-strong)] text-[var(--foreground-muted)] hover:text-[var(--foreground)]"
@@ -118,9 +118,9 @@ function ChipsDeCuadratura({ conteo, base }: { readonly conteo: ConteoLibroSii; 
 function Paginacion({ base, pagina, porPagina, total }: { readonly base: ParametrosLibro; readonly pagina: number; readonly porPagina: number; readonly total: number }) {
     const paginas = Math.max(1, Math.ceil(total / porPagina));
     if (paginas === 1) return null;
-    const clase = "rounded-md border border-[var(--border-strong)] px-3 py-1.5 text-[12.5px] font-medium hover:bg-[var(--background-raised)]";
+    const clase = "rounded-md border border-[var(--border-strong)] px-3 py-1.5 text-[13px] font-medium hover:bg-[var(--background-raised)]";
     return (
-        <nav aria-label="Páginas del libro" className="flex items-center justify-between gap-3 border-t border-[var(--border-subtle)] px-4 py-3 text-[12.5px] text-[var(--foreground-muted)]">
+        <nav aria-label="Páginas del libro" className="flex items-center justify-between gap-3 border-t border-[var(--border-subtle)] px-4 py-3 text-[13px] text-[var(--foreground-muted)]">
             <span>
                 Página <span className="tabular font-semibold text-[var(--foreground)]">{pagina}</span> de {paginas}
             </span>
@@ -227,7 +227,6 @@ export default async function DocumentosPage({ searchParams }: { searchParams: P
         <div className="flex flex-col gap-4">
             <Encabezado
                 titulo="Documentos tributarios"
-                descripcion="Importa lo que descargas del portal del SII —compras, ventas, honorarios y los DTE— y revisa cada mes con sus totales y su cuadratura."
             />
 
             <Guia titulo="Cómo funciona la importación y la cuadratura">
@@ -259,13 +258,13 @@ export default async function DocumentosPage({ searchParams }: { searchParams: P
                             replace
                             href={urlLibro({ libro: l.id, periodo })}
                             aria-current={activo ? "page" : undefined}
-                            className={`-mb-px flex items-center gap-2 border-b-2 px-3.5 py-2 text-[13.5px] font-medium transition-colors ${
+                            className={`-mb-px flex items-center gap-2 border-b-2 px-3.5 py-2 text-[14px] font-medium transition-colors ${
                                 activo ? "border-[var(--accent)] text-[var(--foreground)]" : "border-transparent text-[var(--foreground-muted)] hover:text-[var(--foreground)]"
                             }`}
                         >
                             {l.corta}
                             {cuenta !== null ? (
-                                <span className={`tabular rounded-full px-1.5 py-0.5 text-[11px] ${cuenta > 0 ? "bg-[var(--background-raised)] text-[var(--foreground)]" : "text-[var(--foreground-muted)]"}`}>
+                                <span className={`tabular rounded-full px-1.5 py-0.5 text-[12px] ${cuenta > 0 ? "bg-[var(--background-raised)] text-[var(--foreground)]" : "text-[var(--foreground-muted)]"}`}>
                                     {cuenta}
                                 </span>
                             ) : null}
@@ -284,7 +283,7 @@ export default async function DocumentosPage({ searchParams }: { searchParams: P
                     {/* Los totales de TODO el filtro, no solo de la página: viven aquí y no se repiten al pie de la tabla. */}
                     {rcv ? (
                         <div className="@container">
-                            <div className="grid grid-cols-2 gap-3 @3xl:grid-cols-4">
+                            <div className="grid grid-cols-2 gap-3 @3xl:grid-cols-[1fr_1fr_1fr_1.35fr]">
                                 <Indicador titulo="Neto" valor={formatearCLP(rcv.totales.neto)} />
                                 <Indicador titulo="Exento" valor={formatearCLP(rcv.totales.exento)} />
                                 <Indicador titulo={libro.id === "compras" ? "IVA crédito fiscal" : "IVA débito fiscal"} valor={formatearCLP(rcv.totales.iva)} />
@@ -327,7 +326,7 @@ export default async function DocumentosPage({ searchParams }: { searchParams: P
                                 <Paginacion base={base} pagina={rcv?.pagina ?? honorarios?.pagina ?? 1} porPagina={POR_PAGINA} total={total} />
                             </>
                         ) : (
-                            <p className="px-5 py-8 text-[13.5px] text-[var(--foreground-muted)]">
+                            <p className="px-5 py-8 text-[14px] text-[var(--foreground-muted)]">
                                 {invertido ? (
                                     "Corrige el rango de fechas para ver los documentos."
                                 ) : hayFiltros ? (

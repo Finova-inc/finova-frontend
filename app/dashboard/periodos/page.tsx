@@ -57,7 +57,7 @@ const REGLAS: readonly string[] = [
 
 type Mes = MesDelEjercicio<PeriodoContable>;
 
-/** Qué significa cada etiqueta de una tarjeta, para quien llega sin conocer el cierre mensual. */
+/** Qué significa cada etiqueta de un mes, para quien llega sin conocer el cierre mensual. */
 function LeyendaEstados({ esHistoria }: { readonly esHistoria: boolean }) {
     const sinPeriodo = esHistoria ? "Sin cargar" : "Sin abrir";
     const filas: readonly { readonly etiqueta: ReactNode; readonly texto: string }[] = [
@@ -90,7 +90,7 @@ function LeyendaEstados({ esHistoria }: { readonly esHistoria: boolean }) {
     return (
         <ul
             aria-label="Significado de los estados"
-            className="grid gap-x-6 gap-y-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--surface)] p-4 text-[12.5px] text-[var(--foreground-muted)] md:grid-cols-2"
+            className="grid gap-x-6 gap-y-2 border-t border-[var(--border-subtle)] pt-4 text-[13px] text-[var(--foreground-muted)] md:grid-cols-2"
         >
             {filas.map(({ etiqueta, texto }, indice) => (
                 <li key={indice} className="flex items-start gap-2.5">
@@ -138,7 +138,7 @@ function texto(parametros: Parametros, clave: string): string | undefined {
 function EtiquetaMes({ mes, esHistoria }: { readonly mes: Mes; readonly esHistoria: boolean }) {
     if (mes.estado === "cerrado") {
         return (
-            <Etiqueta tono="neutro">
+            <Etiqueta tono="callado">
                 <Icon name="lock" className="mr-1 size-3" />
                 Cerrado
             </Etiqueta>
@@ -146,7 +146,7 @@ function EtiquetaMes({ mes, esHistoria }: { readonly mes: Mes; readonly esHistor
     }
     if (mes.estado === "sin-abrir") {
         return (
-            <Etiqueta tono="neutro">{mes.futuro ? "Aún no comienza" : esHistoria ? "Sin cargar" : "Sin abrir"}</Etiqueta>
+            <Etiqueta tono="callado">{mes.futuro ? "Aún no comienza" : esHistoria ? "Sin cargar" : "Sin abrir"}</Etiqueta>
         );
     }
     // Abierto antes de que existiera la regla de no abrir el futuro: el
@@ -155,7 +155,7 @@ function EtiquetaMes({ mes, esHistoria }: { readonly mes: Mes; readonly esHistor
     return mes.terminado ? <Etiqueta tono="aviso">Por cerrar</Etiqueta> : <Etiqueta tono="positivo">Abierto</Etiqueta>;
 }
 
-function TarjetaMes({
+function FilaMes({
     mes,
     esHistoria,
     anioHoy,
@@ -176,75 +176,67 @@ function TarjetaMes({
     // Un mes cerrado ya se declaró (se cierra cuando está declarado): su plazo pasado no es una falta.
     const f29Vencido = plazo.dias < 0 && mes.estado === "abierto";
     const nombre = nombrePeriodo(anio, numero);
-    const sinAbrir = mes.estado === "sin-abrir";
-    // Color del borde: el mes en curso manda; un mes sin abrir es un hueco punteado.
-    const borde = mes.enCurso
-        ? "border-[var(--accent)]"
-        : sinAbrir
-          ? "border-[var(--border-strong)]"
-          : "border-[var(--border-subtle)]";
 
     return (
-        <li
-            className={`flex min-h-44 flex-col gap-3 rounded-xl border p-4 ${borde} ${
-                sinAbrir ? "border-dashed" : "bg-[var(--surface)] shadow-[0_1px_2px_rgb(20_17_15_/_0.04)]"
-            }`}
-        >
-            <div className="flex items-start justify-between gap-2">
-                <div>
-                    <h3 className="font-display text-[15px] font-semibold capitalize">{nombreMesLargo(numero)}</h3>
-                    {mes.enCurso ? <p className="text-[11.5px] font-medium text-[var(--accent-text)]">Mes en curso</p> : null}
-                </div>
+        <li className={`flex flex-wrap items-center gap-x-4 gap-y-2 px-4 py-3 ${mes.enCurso ? "bg-[var(--background-raised)]" : ""}`}>
+            <div className="w-32">
+                <h3 className="font-display text-[16px] font-semibold capitalize">{nombreMesLargo(numero)}</h3>
+                {mes.enCurso ? <p className="text-[12px] font-medium text-[var(--accent-text)]">Mes en curso</p> : null}
+            </div>
+            <div className="w-36">
                 <EtiquetaMes mes={mes} esHistoria={esHistoria} />
             </div>
 
-            {periodo ? (
-                <div className="flex flex-col gap-1 text-[12.5px] text-[var(--foreground-muted)]">
-                    <p>
-                        <span className="tabular font-semibold text-[var(--foreground)]">{periodo.cantidad_asientos}</span>{" "}
-                        {periodo.cantidad_asientos === 1 ? "asiento" : "asientos"}
-                        {periodo.cantidad_borradores > 0 ? (
-                            <>
-                                {" · "}
-                                <span className="tabular font-semibold text-[var(--foreground)]">
-                                    {periodo.cantidad_borradores}
-                                </span>{" "}
-                                {periodo.cantidad_borradores === 1 ? "borrador" : "borradores"}
-                            </>
+            <div className="flex min-w-56 flex-1 flex-wrap items-center gap-x-4 gap-y-1 text-[13px] text-[var(--foreground-muted)]">
+                {periodo ? (
+                    <>
+                        <p>
+                            <span className="tabular font-semibold text-[var(--foreground)]">{periodo.cantidad_asientos}</span>{" "}
+                            {periodo.cantidad_asientos === 1 ? "asiento" : "asientos"}
+                            {periodo.cantidad_borradores > 0 ? (
+                                <>
+                                    {" · "}
+                                    <span className="tabular font-semibold text-[var(--foreground)]">
+                                        {periodo.cantidad_borradores}
+                                    </span>{" "}
+                                    {periodo.cantidad_borradores === 1 ? "borrador" : "borradores"}
+                                </>
+                            ) : null}
+                        </p>
+                        {mes.futuro && mes.estado === "abierto" ? (
+                            <p>Admitirá asientos desde el {primerDia(anio, numero, anioHoy)}.</p>
                         ) : null}
-                    </p>
-                    {mes.futuro && mes.estado === "abierto" ? (
-                        <p>Admitirá asientos desde el {primerDia(anio, numero, anioHoy)}.</p>
-                    ) : null}
-                    {f29Vencido ? (
-                        <p className="flex flex-wrap items-center gap-1.5 font-medium text-[var(--critico)]">
-                            <Etiqueta tono="critico">Vencido</Etiqueta>
-                            F29: el plazo era el {textoPlazoF29(plazo)}
-                        </p>
-                    ) : plazo.dias < 0 ? (
-                        <p>Plazo del F29: {textoPlazoF29(plazo)}</p>
-                    ) : (
-                        <p>F29 hasta el {textoPlazoF29(plazo)}</p>
-                    )}
-                    {mes.estado === "cerrado" && periodo.cerrado_at ? (
-                        <p>Cerrado el {formatearFechaLarga(periodo.cerrado_at)}</p>
-                    ) : periodo.motivo_reapertura ? (
-                        <p className="line-clamp-2" title={periodo.motivo_reapertura}>
-                            Reabierto: {periodo.motivo_reapertura}
-                        </p>
-                    ) : null}
-                </div>
-            ) : (
-                <p className="text-[12.5px] text-[var(--foreground-muted)]">
-                    {mes.futuro
-                        ? "Todavía no comienza."
-                        : esHistoria
-                          ? "No admite asientos hasta cargarlo."
-                          : "No admite asientos hasta abrirlo."}
-                </p>
-            )}
+                        {f29Vencido ? (
+                            <p className="flex flex-wrap items-center gap-1.5 font-medium text-[var(--critico)]">
+                                <Etiqueta tono="critico">Vencido</Etiqueta>
+                                F29: el plazo era el {textoPlazoF29(plazo)}
+                            </p>
+                        ) : plazo.dias < 0 ? (
+                            <p>Plazo del F29: {textoPlazoF29(plazo)}</p>
+                        ) : (
+                            <p>F29 hasta el {textoPlazoF29(plazo)}</p>
+                        )}
+                        {mes.estado === "cerrado" && periodo.cerrado_at ? (
+                            <p>Cerrado el {formatearFechaLarga(periodo.cerrado_at)}</p>
+                        ) : periodo.motivo_reapertura ? (
+                            <p className="line-clamp-2" title={periodo.motivo_reapertura}>
+                                Reabierto: {periodo.motivo_reapertura}
+                            </p>
+                        ) : null}
+                        {periodo.cantidad_asientos > 0 ? (
+                            <Link
+                                href={`/dashboard/core-contable?desde=${anio}-${dosDigitos(numero)}-01&hasta=${ultimoDiaDelMes(anio, numero)}`}
+                                className="inline-flex items-center gap-1 font-medium text-[var(--accent-text)] underline-offset-4 hover:underline"
+                            >
+                                Ver asientos
+                                <Icon name="arrowRight" className="size-3.5" />
+                            </Link>
+                        ) : null}
+                    </>
+                ) : null}
+            </div>
 
-            <div className="mt-auto flex flex-wrap items-end justify-between gap-2 pt-1">
+            <div className="ml-auto max-w-xl">
                 <AccionesPeriodo
                     idPeriodo={periodo?.id_periodo ?? null}
                     anio={anio}
@@ -260,15 +252,6 @@ function TarjetaMes({
                     puedeRegistrar={puede}
                     puedeReabrir={esAdmin}
                 />
-                {periodo && periodo.cantidad_asientos > 0 ? (
-                    <Link
-                        href={`/dashboard/core-contable?desde=${anio}-${dosDigitos(numero)}-01&hasta=${ultimoDiaDelMes(anio, numero)}`}
-                        className="inline-flex items-center gap-1 py-2 text-[12.5px] font-medium text-[var(--accent-text)] underline-offset-4 hover:underline"
-                    >
-                        Ver asientos
-                        <Icon name="arrowRight" className="size-3.5" />
-                    </Link>
-                ) : null}
             </div>
         </li>
     );
@@ -306,11 +289,11 @@ export default async function PeriodosPage({ searchParams }: { searchParams: Pro
         <div className="flex flex-col gap-4">
             <Encabezado
                 titulo="Períodos contables"
-                descripcion="El ejercicio contable es el año calendario. Cada mes se abre para registrar asientos y se cierra, en orden, cuando ya está declarado. Un mes cerrado rechaza asientos aunque cuadren."
             />
 
             <Guia titulo="Cómo funcionan los períodos y el cierre mensual">
                 <ReglasGuia reglas={REGLAS} />
+                <LeyendaEstados esHistoria={esHistoria} />
             </Guia>
 
             {errorCarga ? (
@@ -356,7 +339,7 @@ export default async function PeriodosPage({ searchParams }: { searchParams: Pro
                                 </Link>
                             ))}
                         </nav>
-                        <p className="text-[12.5px] text-[var(--foreground-muted)]">
+                        <p className="text-[13px] text-[var(--foreground-muted)]">
                             {sinPeriodos ? null : (
                                 <>
                                     <span className="tabular font-semibold text-[var(--foreground)]">{resumen.abiertos}</span> abiertos
@@ -384,8 +367,6 @@ export default async function PeriodosPage({ searchParams }: { searchParams: Pro
                         </p>
                     </div>
 
-                    {sinPeriodos ? null : <LeyendaEstados esHistoria={esHistoria} />}
-
                     {sinPeriodos ? (
                         <Panel>
                             <PanelCabecera
@@ -395,7 +376,7 @@ export default async function PeriodosPage({ searchParams }: { searchParams: Pro
                                         : `El ejercicio ${anio} no tiene períodos abiertos`
                                 }
                             />
-                            <p className="mt-2 max-w-3xl text-[13.5px] text-[var(--foreground-muted)]">
+                            <p className="mt-2 max-w-3xl text-[14px] text-[var(--foreground-muted)]">
                                 {esHistoria
                                     ? "Carga solo los meses que vas a trabajar. Cada uno queda abierto para registrar sus asientos y después se cierra, en orden; los que no cargues siguen sin admitir asientos."
                                     : "Abre el mes que vas a trabajar. Los meses se abren de a uno y a medida que comienzan: uno que todavía no empieza no se puede abrir, porque no se registran operaciones con fecha futura."}
@@ -420,11 +401,11 @@ export default async function PeriodosPage({ searchParams }: { searchParams: Pro
                             )}
                         </Panel>
                     ) : (
-                        <ol aria-label={`Meses del ejercicio ${anio}`} className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4">
+                        <ol aria-label={`Meses del ejercicio ${anio}`} className="divide-y divide-[var(--border-subtle)] rounded-xl border border-[var(--border-subtle)] bg-[var(--surface)]">
                             {meses.map((mes) => (
-                                // La clave lleva el año: al cambiar de pestaña cada tarjeta
+                                // La clave lleva el año: al cambiar de pestaña cada fila
                                 // parte de cero, sin heredar una confirmación a medio hacer.
-                                <TarjetaMes
+                                <FilaMes
                                     key={`${anio}-${mes.numero}`}
                                     mes={mes}
                                     esHistoria={esHistoria}

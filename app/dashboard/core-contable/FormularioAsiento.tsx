@@ -366,7 +366,7 @@ export function FormularioAsiento({
             {desdeCopiloto ? (
                 <p
                     role="status"
-                    className="rounded-lg border border-[var(--border-subtle)] bg-[var(--background-raised)] px-3 py-2 text-[12.5px] text-[var(--foreground)]"
+                    className="rounded-lg border border-[var(--border-subtle)] bg-[var(--background-raised)] px-3 py-2 text-[13px] text-[var(--foreground)]"
                 >
                     El copiloto llenó este asiento. Revisa la fecha, las cuentas y los montos antes de guardarlo.
                 </p>
@@ -374,7 +374,7 @@ export function FormularioAsiento({
             <Panel>
                 <div className="grid gap-4 md:grid-cols-[auto_180px] md:items-start xl:grid-cols-[auto_180px_1fr]">
                     <fieldset>
-                        <legend className="mb-1.5 text-[12.5px] font-medium text-[var(--foreground-muted)]">
+                        <legend className="mb-1.5 text-[13px] font-medium text-[var(--foreground-muted)]">
                             Tipo de comprobante
                         </legend>
                         <div className="inline-flex rounded-lg border border-[var(--border-strong)] p-0.5">
@@ -408,7 +408,7 @@ export function FormularioAsiento({
                     <div className="flex flex-col gap-1.5">
                         <label
                             htmlFor={`${idBase}-fecha`}
-                            className="text-[12.5px] font-medium text-[var(--foreground-muted)]"
+                            className="text-[13px] font-medium text-[var(--foreground-muted)]"
                         >
                             Fecha contable
                         </label>
@@ -430,11 +430,11 @@ export function FormularioAsiento({
                         <div className="flex items-baseline justify-between gap-3">
                             <label
                                 htmlFor={`${idBase}-glosa`}
-                                className="text-[12.5px] font-medium text-[var(--foreground-muted)]"
+                                className="text-[13px] font-medium text-[var(--foreground-muted)]"
                             >
                                 Glosa
                             </label>
-                            <span className="tabular text-[11px] text-[var(--foreground-muted)]">
+                            <span className="tabular text-[12px] text-[var(--foreground-muted)]">
                                 {glosa.length}/{LARGO_GLOSA}
                             </span>
                         </div>
@@ -458,7 +458,7 @@ export function FormularioAsiento({
                 {estadoPeriodo ? (
                     <div
                         aria-live="polite"
-                        className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-2 border-t border-[var(--border-subtle)] pt-3 text-[12.5px]"
+                        className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-2 border-t border-[var(--border-subtle)] pt-3 text-[13px]"
                     >
                         {estadoPeriodo === "abierto" ? (
                             <span className="inline-flex items-center gap-1.5 text-[var(--positivo)]">
@@ -512,12 +512,12 @@ export function FormularioAsiento({
                     <table className="w-full min-w-[760px] border-collapse text-[13px]">
                         <thead className="text-[var(--foreground-muted)]">
                             <tr className="border-b border-[var(--border-subtle)]">
-                                <th scope="col" className="w-8 px-3 py-2.5 text-left text-[10.5px] font-semibold uppercase tracking-[0.07em]">#</th>
-                                <th scope="col" className="px-2 py-2.5 text-left text-[10.5px] font-semibold uppercase tracking-[0.07em]">Cuenta</th>
-                                <th scope="col" className="px-2 py-2.5 text-left text-[10.5px] font-semibold uppercase tracking-[0.07em]">Glosa de la línea</th>
-                                <th scope="col" className="px-2 py-2.5 text-left text-[10.5px] font-semibold uppercase tracking-[0.07em]">Tercero (RUT)</th>
-                                <th scope="col" className="w-36 px-2 py-2.5 text-right text-[10.5px] font-semibold uppercase tracking-[0.07em]">Debe</th>
-                                <th scope="col" className="w-36 px-2 py-2.5 text-right text-[10.5px] font-semibold uppercase tracking-[0.07em]">Haber</th>
+                                <th scope="col" className="w-8 px-3 py-2.5 text-left text-[12px] font-semibold">#</th>
+                                <th scope="col" className="px-2 py-2.5 text-left text-[12px] font-semibold">Cuenta</th>
+                                <th scope="col" className="px-2 py-2.5 text-left text-[12px] font-semibold">Glosa de la línea</th>
+                                <th scope="col" className="px-2 py-2.5 text-left text-[12px] font-semibold">Tercero (RUT)</th>
+                                <th scope="col" className="w-36 px-2 py-2.5 text-right text-[12px] font-semibold">Debe</th>
+                                <th scope="col" className="w-36 px-2 py-2.5 text-right text-[12px] font-semibold">Haber</th>
                                 <th scope="col" className="w-10 px-2 py-2.5"><span className="sr-only">Quitar</span></th>
                             </tr>
                         </thead>
@@ -618,10 +618,10 @@ export function FormularioAsiento({
                                         Agregar línea
                                     </Boton>
                                 </td>
-                                <td className="tabular border-t-2 border-[var(--border-strong)] px-2 pt-4 text-right font-bold">
+                                <td className="tabular border-t-2 border-[var(--border-strong)] px-2 pt-4 text-right font-semibold">
                                     {formatearCLP(totalDebe)}
                                 </td>
-                                <td className="tabular border-t-2 border-[var(--border-strong)] px-2 pt-4 text-right font-bold">
+                                <td className="tabular border-t-2 border-[var(--border-strong)] px-2 pt-4 text-right font-semibold">
                                     {formatearCLP(totalHaber)}
                                 </td>
                                 <td className="border-t-2 border-[var(--border-strong)]" />
@@ -717,7 +717,7 @@ export function FormularioAsiento({
                         </Boton>
                     ) : null}
                     {aviso ? (
-                        <span role="status" className="text-[12.5px] text-[var(--positivo)]">
+                        <span role="status" className="text-[13px] text-[var(--positivo)]">
                             {aviso}
                         </span>
                     ) : null}

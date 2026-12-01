@@ -24,7 +24,7 @@ function Tarjeta({
         >
             <p className="text-[12px] text-[var(--foreground-muted)]">{titulo}</p>
             <p
-                className={`mt-1 font-display text-[22px] font-semibold tabular-nums ${
+                className={`mt-1 font-display text-[20px] font-semibold tabular-nums ${
                     critico ? "text-[var(--critico)]" : "text-[var(--foreground)]"
                 }`}
             >
@@ -42,7 +42,7 @@ export function TarjetasResumen({ metricas }: { readonly metricas: MetricasCopil
     const mesCerrado = metricas.dias_transcurridos === metricas.dias_del_mes;
 
     return (
-        <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+        <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-[1.35fr_1fr_1fr_1fr]">
             <Tarjeta
                 titulo="Gasto del mes"
                 valor={formatearUsd(totales.costo_micro_usd)}

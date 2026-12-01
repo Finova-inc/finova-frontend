@@ -42,7 +42,7 @@ function FilaTotal({ linea, codigo, concepto, monto, destacado = false }: {
     readonly destacado?: boolean;
 }) {
     return (
-        <tr className={`border-b border-[var(--border-subtle)] font-semibold ${destacado ? "bg-[var(--background-raised)] text-[14px]" : ""}`}>
+        <tr className={`border-b border-[var(--border-subtle)] font-semibold ${destacado ? "total-libro bg-[var(--background-raised)] text-[14px]" : ""}`}>
             <td className={`tabular ${CELDA} text-[var(--foreground-muted)]`}>{linea}</td>
             <td className={`tabular ${CELDA}`}>{codigo}</td>
             <td className={CELDA}>{concepto}</td>
@@ -68,7 +68,7 @@ function FilaLinea({ linea, periodo }: { readonly linea: LineaF29; readonly peri
                 ) : (
                     linea.concepto
                 )}
-                {linea.suma === -1 ? <span className="text-[11.5px] text-[var(--foreground-muted)]"> · resta</span> : null}
+                {linea.suma === -1 ? <span className="text-[12px] text-[var(--foreground-muted)]"> · resta</span> : null}
             </td>
             <td className={NUMERO}>{linea.codigo_cantidad === null ? "" : linea.cantidad}</td>
             <td className={NUMERO}>
@@ -179,7 +179,7 @@ export function ListaAlertas({ alertas, periodo }: { readonly alertas: readonly 
                         </span>
                         <span className="flex-1">{alerta.mensaje}</span>
                         {filtro ? (
-                            <Link href={urlLibro(filtro)} className="no-imprimir shrink-0 text-[12.5px] font-medium text-[var(--accent-text)] underline-offset-4 hover:underline">
+                            <Link href={urlLibro(filtro)} className="no-imprimir shrink-0 text-[13px] font-medium text-[var(--accent-text)] underline-offset-4 hover:underline">
                                 Ver documentos
                             </Link>
                         ) : null}
@@ -266,7 +266,7 @@ export function Conciliacion({ conciliacion }: { readonly conciliacion: F29DelMe
                 {filas.map((f) => (
                     <tr key={f.cuenta} className="border-b border-[var(--border-subtle)] last:border-0">
                         <td className={CELDA}>
-                            {f.nombre} <span className="tabular text-[11.5px] text-[var(--foreground-muted)]">{f.cuenta}</span>
+                            {f.nombre} <span className="tabular text-[12px] text-[var(--foreground-muted)]">{f.cuenta}</span>
                         </td>
                         <td className={NUMERO}>{formatearCLP(f.libro)}</td>
                         <td className={NUMERO}>{formatearCLP(f.propuesta)}</td>

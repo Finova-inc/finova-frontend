@@ -1,7 +1,7 @@
-import Image from "next/image";
 import type { CSSProperties } from "react";
 
 import { Icon, type IconName } from "@/components/ui/Icon";
+import { LogoFinova } from "@/components/ui/LogoFinova";
 
 /**
  * Demo animada del dashboard, bajo el titular del hero (formato de
@@ -467,7 +467,7 @@ function Outro() {
                 hidden): el "text reveal" clásico, sin máscaras animadas. */}
             <span className="block overflow-hidden pb-[0.3em]">
                 <span className="flex items-center gap-[0.45em]" style={play("demo-rise-1")}>
-                    <Image src="/logo-finova.png" alt="" width={135} height={184} className="h-[5.6em] w-auto" />
+                    <LogoFinova fondo="oscuro" className="h-[5em] w-auto" />
                     <span className="font-display text-[6.2em] font-bold leading-none tracking-[-0.03em]">Finova</span>
                 </span>
             </span>

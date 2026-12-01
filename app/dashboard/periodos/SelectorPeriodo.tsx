@@ -82,7 +82,7 @@ export function SelectorPeriodo({
 
     return (
         <div role="group" aria-labelledby={`${idBase}-titulo`} className="flex flex-col gap-3">
-            <p id={`${idBase}-titulo`} className="text-[13.5px] font-medium">
+            <p id={`${idBase}-titulo`} className="text-[14px] font-medium">
                 ¿Qué mes de {anio} quieres {verbo.toLowerCase()}?
             </p>
 
@@ -128,7 +128,7 @@ export function SelectorPeriodo({
             )}
 
             {errores.length > 0 ? (
-                <p role="alert" className="text-[12.5px] text-[var(--critico)]">
+                <p role="alert" className="text-[13px] text-[var(--critico)]">
                     {errores.join(" ")}
                 </p>
             ) : null}

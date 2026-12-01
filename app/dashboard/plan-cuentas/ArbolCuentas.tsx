@@ -201,13 +201,13 @@ export function ArbolCuentas({
                 paneles.map(({ clase, nodoClase, secciones, total }) => (
                     <Panel key={clase.id} sinRelleno>
                         <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 px-5 pb-3 pt-4">
-                            <h2 className="font-display text-[15px] font-semibold tracking-[-0.01em]">
+                            <h2 className="font-display text-[16px] font-semibold tracking-[-0.01em]">
                                 <span className="tabular mr-2 text-[var(--foreground-muted)]">
                                     {nodoClase?.cuenta.codigo ?? clase.id}
                                 </span>
                                 {nodoClase?.cuenta.nombre ?? clase.nombre}
                             </h2>
-                            <p className="text-[11.5px] text-[var(--foreground-muted)]">
+                            <p className="text-[12px] text-[var(--foreground-muted)]">
                                 Naturaleza {clase.naturaleza} · {total} {total === 1 ? "cuenta imputable" : "cuentas imputables"}
                             </p>
                         </div>

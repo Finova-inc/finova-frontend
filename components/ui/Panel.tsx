@@ -55,7 +55,7 @@ export function PanelCabecera({ titulo, nota, className = "", escala = "base" }:
         <div className={`flex items-baseline justify-between gap-3 ${className}`}>
             <h3 className="font-display text-sm font-semibold">{titulo}</h3>
             {nota ? (
-                <span className={`${escala === "legible" ? "text-xs" : "text-[11.5px]"} text-[var(--foreground-muted)]`}>{nota}</span>
+                <span className={`${escala === "legible" ? "text-xs" : "text-[12px]"} text-[var(--foreground-muted)]`}>{nota}</span>
             ) : null}
         </div>
     );

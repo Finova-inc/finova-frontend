@@ -8,6 +8,7 @@
 
 import { redirect } from "next/navigation";
 import { periodoValido } from "@/lib/sii";
+import { urlDeVista } from "@/lib/vista-inicio";
 
 export default async function ContabilizacionPage({
     searchParams,
@@ -16,5 +17,5 @@ export default async function ContabilizacionPage({
 }) {
     const pedido = (await searchParams).periodo;
     const periodo = periodoValido(typeof pedido === "string" ? pedido : undefined);
-    redirect(periodo ? `/dashboard?periodo=${periodo}#por-contabilizar` : "/dashboard#por-contabilizar");
+    redirect(`${urlDeVista("pendientes", periodo ?? undefined)}#por-contabilizar`);
 }

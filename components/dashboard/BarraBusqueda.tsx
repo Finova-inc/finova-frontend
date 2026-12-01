@@ -214,7 +214,7 @@ export function BarraBusqueda({
                     onKeyDown={alTeclear}
                     className="min-w-0 flex-1 bg-transparent text-[13px] text-[var(--foreground)] outline-none placeholder:text-[var(--foreground-muted)] [&::-webkit-search-cancel-button]:hidden"
                 />
-                <kbd className="hidden shrink-0 rounded border border-[var(--border-subtle)] px-1.5 text-[10.5px] font-medium md:inline">
+                <kbd className="hidden shrink-0 rounded border border-[var(--border-subtle)] px-1.5 text-[12px] font-medium md:inline">
                     Ctrl K
                 </kbd>
             </label>
@@ -228,7 +228,7 @@ export function BarraBusqueda({
                     <ul id={idLista} role="listbox" aria-label="Resultados de la búsqueda">
                         {grupos.map((g) => (
                             <li key={g.titulo} role="presentation">
-                                <p className="px-3.5 pb-1 pt-2 text-[10.5px] font-semibold uppercase tracking-[0.08em] text-[var(--foreground-muted)]">
+                                <p className="px-3.5 pb-1 pt-2 text-[12px] font-semibold text-[var(--foreground-muted)]">
                                     {g.titulo}
                                 </p>
                                 <ul role="group" aria-label={g.titulo}>
@@ -255,7 +255,7 @@ export function BarraBusqueda({
                                                     <span className="block truncate text-[13px] text-[var(--foreground)]">
                                                         <Resaltado texto={r.titulo} busqueda={consulta} />
                                                     </span>
-                                                    <span className="block truncate text-[11.5px] text-[var(--foreground-muted)]">
+                                                    <span className="block truncate text-[12px] text-[var(--foreground-muted)]">
                                                         <Resaltado texto={r.detalle} busqueda={consulta} />
                                                         {r.fecha ? ` · ${formatearFechaContable(r.fecha)}` : ""}
                                                     </span>
@@ -269,20 +269,20 @@ export function BarraBusqueda({
                     </ul>
 
                     {!consulta && opciones.length === 0 ? (
-                        <p className="px-3.5 py-2.5 text-[12.5px] text-[var(--foreground-muted)]">
+                        <p className="px-3.5 py-2.5 text-[13px] text-[var(--foreground-muted)]">
                             Escribe parte de una glosa, una razón social, un RUT, un código de cuenta o un folio.
                         </p>
                     ) : null}
                     {estado === "buscando" && opciones.length === 0 ? (
-                        <p className="px-3.5 py-2.5 text-[12.5px] text-[var(--foreground-muted)]">Buscando…</p>
+                        <p className="px-3.5 py-2.5 text-[13px] text-[var(--foreground-muted)]">Buscando…</p>
                     ) : null}
                     {sinResultados ? (
-                        <p className="px-3.5 py-2.5 text-[12.5px] text-[var(--foreground-muted)]">
+                        <p className="px-3.5 py-2.5 text-[13px] text-[var(--foreground-muted)]">
                             Nada coincide con «{consulta}».
                         </p>
                     ) : null}
                     {estado === "error" ? (
-                        <p className="px-3.5 py-2.5 text-[12.5px] text-[var(--critico)]">{mensajeError}</p>
+                        <p className="px-3.5 py-2.5 text-[13px] text-[var(--critico)]">{mensajeError}</p>
                     ) : null}
                 </div>
             ) : null}

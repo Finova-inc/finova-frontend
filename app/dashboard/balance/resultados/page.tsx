@@ -68,11 +68,11 @@ function Bloque({ titulo, rubro, seccion, mayor, notas }: { titulo: string; rubr
     return (
         <>
             <tr className="bg-[var(--background-raised)]">
-                <th scope="col" className="px-4 py-2 text-left font-bold">
+                <th scope="col" className="px-4 py-2 text-left font-semibold">
                     {titulo}
                     <EnlaceNota notas={notas} rubro={rubro} />
                 </th>
-                <td className="tabular px-4 py-2 text-right font-bold">{formatearCLP(seccion.total)}</td>
+                <td className="tabular px-4 py-2 text-right font-semibold">{formatearCLP(seccion.total)}</td>
             </tr>
             {seccion.cuentas.map((c) => (
                 <tr key={c.id_cuenta}>
@@ -105,11 +105,11 @@ function Cuerpo({ estado, notas }: { readonly estado: EstadoResultados; readonly
                     <tbody>
                         <Bloque titulo="Ingresos" rubro="ingresos" seccion={estado.ingresos} mayor={mayor} notas={notas} />
                         <Bloque titulo="Gastos" rubro="gastos" seccion={estado.gastos} mayor={mayor} notas={notas} />
-                        <tr>
-                            <th scope="row" className="border-t-2 border-[var(--border-strong)] px-4 py-3 text-left font-bold">
+                        <tr className="total-libro">
+                            <th scope="row" className="border-t-2 border-[var(--border-strong)] px-4 py-3 text-left font-semibold">
                                 {perdida ? "Pérdida del período" : "Ganancia del período"}
                             </th>
-                            <td className="tabular border-t-2 border-[var(--border-strong)] px-4 py-3 text-right font-bold">
+                            <td className="tabular border-t-2 border-[var(--border-strong)] px-4 py-3 text-right font-semibold">
                                 {formatearCLP(estado.resultado)}
                             </td>
                         </tr>

@@ -21,8 +21,8 @@ export function TablaDeLineas({ lineas: crudas, total }: { readonly lineas: read
     return (
         <div className="mt-2 overflow-hidden rounded-lg border border-[var(--border-subtle)] bg-[var(--surface)]">
             <div className="max-h-[32rem] overflow-auto">
-                <table className="w-full min-w-[560px] border-collapse text-left text-[12.5px]">
-                    <thead className="sticky top-0 bg-[var(--background-raised)] text-[10.5px] font-semibold uppercase tracking-[0.07em] text-[var(--foreground-muted)]">
+                <table className="w-full min-w-[560px] border-collapse text-left text-[13px]">
+                    <thead className="sticky top-0 bg-[var(--background-raised)] text-[12px] font-semibold text-[var(--foreground-muted)]">
                         <tr>
                             <th scope="col" className="w-16 px-3 py-2 text-right">Fila</th>
                             <th scope="col" className="w-[34%] px-3 py-2">Qué pasó</th>
@@ -34,7 +34,7 @@ export function TablaDeLineas({ lineas: crudas, total }: { readonly lineas: read
                             <tr key={`${l.fila ?? "-"}-${i}`} className="border-t border-[var(--border-subtle)] align-top">
                                 <td className="tabular px-3 py-2 text-right text-[13px] font-semibold">{l.fila ?? "—"}</td>
                                 <td className="px-3 py-2">{l.mensaje}</td>
-                                <td className="break-words px-3 py-2 text-[11.5px] text-[var(--foreground-muted)]">{l.contenido || "—"}</td>
+                                <td className="break-words px-3 py-2 text-[12px] text-[var(--foreground-muted)]">{l.contenido || "—"}</td>
                             </tr>
                         ))}
                     </tbody>
@@ -56,7 +56,7 @@ export function LineasPlegables({ titulo, lineas, total }: { readonly titulo: st
     if (cuenta === 0) return null;
     return (
         <details className="mt-2">
-            <summary className="cursor-pointer text-[12.5px] font-medium underline-offset-4 hover:underline">
+            <summary className="cursor-pointer text-[13px] font-medium underline-offset-4 hover:underline">
                 {titulo} ({cuenta})
             </summary>
             <TablaDeLineas lineas={lineas} total={total} />
@@ -94,7 +94,7 @@ export function ResumenDeImportacion({ importacion }: { readonly importacion: Im
             {hayRechazos ? (
                 <div className="mt-3">
                     <p className="font-medium">Líneas rechazadas: no se guardaron</p>
-                    <p className="text-[12.5px] text-[var(--foreground-muted)]">
+                    <p className="text-[13px] text-[var(--foreground-muted)]">
                         Corrígelas en el archivo y vuelve a subirlo: lo que ya se guardó no se duplica. La fila cuenta los
                         registros del archivo: la primera línea con datos es la 1 (la cabecera no cuenta).
                     </p>

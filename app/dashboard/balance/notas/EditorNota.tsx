@@ -70,7 +70,7 @@ export function EditorNota({
                 empresa».
             </p>
             {estado.errores ? (
-                <ul role="alert" className="rounded-lg bg-[var(--critico-bg)] p-3 text-[12.5px] text-[var(--critico)]">
+                <ul role="alert" className="rounded-lg bg-[var(--critico-bg)] p-3 text-[13px] text-[var(--critico)]">
                     {estado.errores.map((error) => (
                         <li key={error}>{error}</li>
                     ))}
@@ -112,21 +112,21 @@ export function EditorGeneral({ ejercicio, datos }: { readonly ejercicio: number
                 La razón social ({datos.razon_social}) y el RUT ({datos.rut}) salen de la empresa. Lo demás se completa por ejercicio.
             </p>
             <div className="grid gap-3 sm:grid-cols-2">
-                <label className="flex flex-col gap-1 text-[12.5px] font-medium text-[var(--foreground-muted)]">
+                <label className="flex flex-col gap-1 text-[13px] font-medium text-[var(--foreground-muted)]">
                     Giro
                     <input value={giro} onChange={(e) => setGiro(e.target.value)} maxLength={200} className={CAMPO} />
                 </label>
-                <label className="flex flex-col gap-1 text-[12.5px] font-medium text-[var(--foreground-muted)]">
+                <label className="flex flex-col gap-1 text-[13px] font-medium text-[var(--foreground-muted)]">
                     Fecha de autorización de los estados
                     <input type="date" value={fecha} onChange={(e) => setFecha(e.target.value)} className={`tabular ${CAMPO}`} />
                 </label>
-                <label className="flex flex-col gap-1 text-[12.5px] font-medium text-[var(--foreground-muted)] sm:col-span-2">
+                <label className="flex flex-col gap-1 text-[13px] font-medium text-[var(--foreground-muted)] sm:col-span-2">
                     Domicilio
                     <input value={domicilio} onChange={(e) => setDomicilio(e.target.value)} maxLength={250} className={CAMPO} />
                 </label>
             </div>
             {estado.errores ? (
-                <ul role="alert" className="rounded-lg bg-[var(--critico-bg)] p-3 text-[12.5px] text-[var(--critico)]">
+                <ul role="alert" className="rounded-lg bg-[var(--critico-bg)] p-3 text-[13px] text-[var(--critico)]">
                     {estado.errores.map((error) => (
                         <li key={error}>{error}</li>
                     ))}

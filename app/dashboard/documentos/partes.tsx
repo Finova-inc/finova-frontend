@@ -7,7 +7,7 @@ import { CUADRATURAS, urlLibro, type ParametrosLibro } from "@/lib/sii";
 import { CLASES_TH } from "../core-contable/partes";
 
 const TONO_CUADRATURA = {
-    cuadra: "positivo",
+    cuadra: "callado",
     difiere: "critico",
     sin_xml: "aviso",
     solo_xml: "neutro",

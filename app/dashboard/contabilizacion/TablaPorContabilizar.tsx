@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useMemo, useState, useTransition } from "react";
 import { Boton } from "@/components/ui/Boton";
-import { Etiqueta } from "@/components/ui/Etiqueta";
+import { Etiqueta, type TonoEtiqueta } from "@/components/ui/Etiqueta";
 import { Presencia } from "@/components/ui/Presencia";
 import type { EstadoContabilizacion as Estado, ItemPorContabilizar } from "@/lib/api";
 import { formatearCLP, formatearFechaContable } from "@/lib/formato";
@@ -16,10 +16,10 @@ export interface OpcionCuenta {
     readonly etiqueta: string;
 }
 
-const ESTADO: Record<Estado, { readonly etiqueta: string; readonly tono: "aviso" | "neutro" | "positivo" | "critico" }> = {
+const ESTADO: Record<Estado, { readonly etiqueta: string; readonly tono: TonoEtiqueta }> = {
     pendiente: { etiqueta: "Por contabilizar", tono: "aviso" },
     borrador: { etiqueta: "En borrador", tono: "neutro" },
-    contabilizado: { etiqueta: "Contabilizado", tono: "positivo" },
+    contabilizado: { etiqueta: "Contabilizado", tono: "callado" },
     no_contabilizable: { etiqueta: "No se propone", tono: "critico" },
 };
 
@@ -114,25 +114,25 @@ export function TablaPorContabilizar({
                             )
                         ) : null}
                     </div>
-                    <p className="text-[12.5px] text-[var(--foreground-muted)]">
+                    <p className="text-[13px] text-[var(--foreground-muted)]">
                         {confirmando
                             ? "Los asientos entran al libro diario con número correlativo y ya no se modifican: si algo está mal, se corrige con una reversa. Revisa los borradores antes."
                             : "Proponer crea un borrador por documento, que puedes abrir y corregir. Nada entra al libro hasta que contabilizas."}
                     </p>
                     <Presencia mostrar={Boolean(estado.ok)}>
-                        <p role="status" className="text-[12.5px] text-[var(--positivo)]">
+                        <p role="status" className="text-[13px] text-[var(--positivo)]">
                             {estado.ok}
                         </p>
                     </Presencia>
                     {estado.detalle && estado.detalle.length > 0 ? (
-                        <ul className="list-disc pl-5 text-[12.5px] text-[var(--critico)]">
+                        <ul className="list-disc pl-5 text-[13px] text-[var(--critico)]">
                             {estado.detalle.map((d) => (
                                 <li key={d}>{d}</li>
                             ))}
                         </ul>
                     ) : null}
                     <Presencia mostrar={Boolean(estado.errores && estado.errores.length > 0)}>
-                        <p role="alert" className="text-[12.5px] text-[var(--critico)]">
+                        <p role="alert" className="text-[13px] text-[var(--critico)]">
                             {estado.errores?.join(" ")}
                         </p>
                     </Presencia>
@@ -204,7 +204,7 @@ export function TablaPorContabilizar({
                                             ) : (
                                                 <span className="font-medium">N° {i.folio}</span>
                                             )}
-                                            <p className="text-[11.5px] text-[var(--foreground-muted)]">
+                                            <p className="text-[12px] text-[var(--foreground-muted)]">
                                                 {i.tipo_dte ? nombreTipoDte(i.tipo_dte) : "Boleta de honorarios"}
                                             </p>
                                         </td>
@@ -212,7 +212,7 @@ export function TablaPorContabilizar({
                                             <p className="truncate" title={i.contraparte ?? undefined}>
                                                 {i.contraparte ?? "—"}
                                             </p>
-                                            <p className="tabular text-[11.5px] text-[var(--foreground-muted)]">{i.rut}</p>
+                                            <p className="tabular text-[12px] text-[var(--foreground-muted)]">{i.rut}</p>
                                         </td>
                                         <td className={`tabular whitespace-nowrap text-right ${CELDA}`}>{formatearCLP(i.monto_total)}</td>
                                         <td className={CELDA}>
@@ -221,7 +221,7 @@ export function TablaPorContabilizar({
                                                     aria-label={`Cuenta para N° ${i.folio}`}
                                                     value={cuentas[i.id] ?? i.id_cuenta_propuesta ?? ""}
                                                     onChange={(e) => setCuentas((actual) => ({ ...actual, [i.id]: e.target.value }))}
-                                                    className="max-w-[220px] rounded-lg border border-[var(--border-strong)] bg-[var(--background)] px-2 py-1 text-[12.5px]"
+                                                    className="max-w-[220px] rounded-lg border border-[var(--border-strong)] bg-[var(--background)] px-2 py-1 text-[13px]"
                                                 >
                                                     {i.id_cuenta_propuesta ? null : <option value="">Elige una cuenta…</option>}
                                                     {opciones.map((o) => (
@@ -248,7 +248,7 @@ export function TablaPorContabilizar({
                                                     {i.asiento.cita}
                                                 </Link>
                                             ) : null}
-                                            {i.motivo ? <p className="mt-1 max-w-[260px] text-[11.5px] text-[var(--foreground-muted)]">{i.motivo}</p> : null}
+                                            {i.motivo ? <p className="mt-1 max-w-[260px] text-[12px] text-[var(--foreground-muted)]">{i.motivo}</p> : null}
                                         </td>
                                     </tr>
                                 ))}

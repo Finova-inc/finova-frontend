@@ -1,8 +1,8 @@
-import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 
 import { SaltarAlContenido } from "@/components/ui/SaltarAlContenido";
+import { LogoFinova } from "@/components/ui/LogoFinova";
 
 /**
  * Marco de las pantallas de recuperación de contraseña: logo, título y una
@@ -23,7 +23,7 @@ export function MarcoRecuperacion({
             <SaltarAlContenido destino="#contenido-principal" />
             <header className="flex w-full max-w-[25rem] items-center">
                 <Link href="/" className="flex w-fit items-center gap-3 font-display text-[26px] font-bold tracking-tight">
-                    <Image src="/logo-finova.png" alt="" width={135} height={184} priority className="h-10 w-auto" />
+                    <LogoFinova className="h-9 w-auto" />
                     Finova
                 </Link>
             </header>

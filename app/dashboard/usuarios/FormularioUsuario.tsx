@@ -8,8 +8,8 @@ import { ROLES } from "@/lib/usuarios";
 import { agregarUsuario, type EstadoUsuarios } from "./actions";
 
 const CAMPO =
-    "rounded-lg border border-[var(--border-strong)] bg-[var(--background)] px-3 py-2 text-[13.5px] text-[var(--foreground)]";
-const ETIQUETA = "flex flex-col gap-1.5 text-[12.5px] font-medium text-[var(--foreground-muted)]";
+    "rounded-lg border border-[var(--border-strong)] bg-[var(--background)] px-3 py-2 text-[14px] text-[var(--foreground)]";
+const ETIQUETA = "flex flex-col gap-1.5 text-[13px] font-medium text-[var(--foreground-muted)]";
 
 /**
  * Dar acceso a la empresa a una persona.
@@ -71,7 +71,7 @@ export function FormularioUsuario() {
             </div>
 
             <fieldset className="flex flex-col gap-3 rounded-xl border border-[var(--border-subtle)] p-4">
-                <legend className="px-1 text-[12.5px] font-medium">Solo si el RUT todavía no tiene cuenta en Finova</legend>
+                <legend className="px-1 text-[13px] font-medium">Solo si el RUT todavía no tiene cuenta en Finova</legend>
                 <div className="grid gap-3 sm:grid-cols-3">
                     <label className={ETIQUETA}>
                         Nombre completo
@@ -105,13 +105,13 @@ export function FormularioUsuario() {
                     {enviando ? "Agregando…" : "Dar acceso"}
                 </Boton>
                 {estado.ok ? (
-                    <span role="status" className="text-[12.5px] text-[var(--positivo)]">
+                    <span role="status" className="text-[13px] text-[var(--positivo)]">
                         {estado.ok}
                     </span>
                 ) : null}
             </div>
             <Presencia mostrar={Boolean(estado.errores && estado.errores.length > 0)}>
-                <p role="alert" className="text-[12.5px] text-[var(--critico)]">
+                <p role="alert" className="text-[13px] text-[var(--critico)]">
                     {estado.errores?.join(" ")}
                 </p>
             </Presencia>

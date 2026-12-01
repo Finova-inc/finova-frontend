@@ -44,10 +44,10 @@ type FormularioCuentaProps = {
 
 const CLASES_CAMPO =
     "w-full rounded-lg border border-[var(--border-strong)] bg-[var(--background)] px-3 py-2 text-[13px] text-[var(--foreground)] placeholder:text-[var(--foreground-muted)] disabled:cursor-not-allowed disabled:bg-[var(--background-raised)] disabled:text-[var(--foreground-muted)]";
-const CLASES_ETIQUETA = "flex flex-col gap-1.5 text-[12.5px] font-medium text-[var(--foreground-muted)]";
+const CLASES_ETIQUETA = "flex flex-col gap-1.5 text-[13px] font-medium text-[var(--foreground-muted)]";
 const CLASES_FIJO =
     "w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--background-raised)] px-3 py-2 text-[13px] font-normal text-[var(--foreground)]";
-const CLASES_AYUDA = "text-[11.5px] font-normal text-[var(--foreground-muted)]";
+const CLASES_AYUDA = "text-[12px] font-normal text-[var(--foreground-muted)]";
 
 type Cambios = { -readonly [K in keyof ActualizarCuentaInput]: ActualizarCuentaInput[K] };
 
@@ -194,7 +194,7 @@ export function FormularioCuenta({
             </p>
 
             {conAsientos ? (
-                <p className="flex gap-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--surface)] p-3 text-[12.5px] text-[var(--foreground-muted)]">
+                <p className="flex gap-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--surface)] p-3 text-[13px] text-[var(--foreground-muted)]">
                     <Icon name="lock" className="mt-0.5 size-4 shrink-0" />
                     <span>
                         Esta cuenta ya tiene asientos: su código, su clase y su condición de imputable quedan fijos
@@ -269,7 +269,7 @@ export function FormularioCuenta({
                 </div>
 
                 <fieldset className="sm:col-span-2 lg:col-span-6">
-                    <legend className="mb-1.5 text-[12.5px] font-medium text-[var(--foreground-muted)]">Tipo</legend>
+                    <legend className="mb-1.5 text-[13px] font-medium text-[var(--foreground-muted)]">Tipo</legend>
                     <div className="grid gap-2 sm:grid-cols-2">
                         {(
                             [
@@ -394,7 +394,7 @@ export function FormularioCuenta({
             </div>
 
             {avisos.length > 0 ? (
-                <ul className="flex flex-col gap-1 text-[12.5px] text-[var(--aviso)]">
+                <ul className="flex flex-col gap-1 text-[13px] text-[var(--aviso)]">
                     {avisos.map((aviso) => (
                         <li key={aviso} className="flex gap-2">
                             <Icon name="info" className="mt-0.5 size-4 shrink-0" />
@@ -405,7 +405,7 @@ export function FormularioCuenta({
             ) : null}
 
             {errores.length > 0 ? (
-                <ul role="alert" className="flex flex-col gap-1 rounded-lg bg-[var(--critico-bg)] p-3 text-[12.5px] text-[var(--critico)]">
+                <ul role="alert" className="flex flex-col gap-1 rounded-lg bg-[var(--critico-bg)] p-3 text-[13px] text-[var(--critico)]">
                     {errores.map((error) => (
                         <li key={error}>{error}</li>
                     ))}

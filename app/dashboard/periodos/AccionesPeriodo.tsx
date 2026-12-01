@@ -75,7 +75,7 @@ export function AccionesPeriodo({
 
     const listaErrores =
         errores.length > 0 ? (
-            <p role="alert" className="text-[12.5px] text-[var(--critico)]">
+            <p role="alert" className="text-[13px] text-[var(--critico)]">
                 {errores.join(" ")}
             </p>
         ) : null;
@@ -136,7 +136,7 @@ export function AccionesPeriodo({
             );
         }
         return (
-            <div role="alertdialog" aria-labelledby={`${idBase}-cerrar`} className="flex flex-col gap-2 text-[12.5px]">
+            <div role="alertdialog" aria-labelledby={`${idBase}-cerrar`} className="flex flex-col gap-2 text-[13px]">
                 <p id={`${idBase}-cerrar`}>
                     ¿Cerrar <span className="capitalize">{nombre}</span>? Desde ahora no se podrán registrar asientos
                     con fechas de ese mes.
@@ -173,7 +173,7 @@ export function AccionesPeriodo({
     }
 
     return (
-        <div className="flex flex-col gap-2 text-[12.5px]">
+        <div className="flex flex-col gap-2 text-[13px]">
             <p>
                 Si <span className="capitalize">{nombre}</span> ya se declaró en el F29, registrar cambios en él obliga
                 a rectificar la declaración. El motivo queda en la auditoría.
@@ -236,7 +236,7 @@ export function AvisoMesesCerrados({
     readonly onCancelar: () => void;
 }) {
     return (
-        <div role="alertdialog" aria-labelledby={idTitulo} className="flex flex-col gap-2 text-[12.5px]">
+        <div role="alertdialog" aria-labelledby={idTitulo} className="flex flex-col gap-2 text-[13px]">
             <p id={idTitulo} className="max-w-xl rounded-lg bg-[var(--aviso-bg)] px-2.5 py-2">
                 <span className="capitalize">{nombre}</span> es anterior a meses que ya están cerrados (desde{" "}
                 {cerradoPosterior}). Lo que registres en él cambia los saldos con que parten esos meses; si ya se

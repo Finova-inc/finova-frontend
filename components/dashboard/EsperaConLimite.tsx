@@ -39,7 +39,7 @@ export function EsperaConLimite({
             {children}
             <span className="sr-only">{textoLector}</span>
             {lento ? (
-                <div className="flex flex-wrap items-center gap-3 rounded-xl bg-[var(--aviso-bg)] p-4 text-[13.5px] text-[var(--foreground)]">
+                <div className="flex flex-wrap items-center gap-3 rounded-xl bg-[var(--aviso-bg)] p-4 text-[14px] text-[var(--foreground)]">
                     <p className="min-w-0 flex-1">
                         <span className="font-semibold">El servicio está despertando.</span> Tras un rato sin uso puede tardar
                         unos segundos más. Si no carga, reintenta.

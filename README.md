@@ -157,7 +157,7 @@ finova-frontend/
 
 ### Nota sobre `images/` vs `public/`
 
-Son cosas distintas y se confunden con facilidad. `public/` se sirve tal cual en la raíz del sitio: cualquiera puede abrir `/logo-finova.png`. `images/` guarda los mockups de referencia del diseño y **no** se publica. No muevas archivos entre ambas sin pensar en eso.
+Son cosas distintas y se confunden con facilidad. `public/` se sirve tal cual en la raíz del sitio: cualquiera puede abrir `/login-photo.png`. `images/` guarda los mockups de referencia del diseño y **no** se publica. No muevas archivos entre ambas sin pensar en eso.
 
 ---
 

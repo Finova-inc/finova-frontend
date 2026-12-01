@@ -45,7 +45,7 @@ export function AccionesTercero({
 
     const errores =
         estado.errores && estado.errores.length > 0 ? (
-            <p role="alert" className="text-[12.5px] text-[var(--critico)]">
+            <p role="alert" className="text-[13px] text-[var(--critico)]">
                 {estado.errores.join(" ")}
             </p>
         ) : null;
@@ -117,7 +117,7 @@ export function AccionesTercero({
                     <p id={`${idBase}-baja`} className="font-medium">
                         ¿Dar de baja a {tercero.razon_social}?
                     </p>
-                    <ul className="flex list-disc flex-col gap-1 pl-5 text-[12.5px] text-[var(--foreground-muted)]">
+                    <ul className="flex list-disc flex-col gap-1 pl-5 text-[13px] text-[var(--foreground-muted)]">
                         <li>Deja de aparecer en Terceros y en los asientos nuevos.</li>
                         <li>
                             Sus documentos y asientos se conservan: la ley tributaria obliga a guardarlos, y es la base

@@ -9,9 +9,9 @@ function Cifra({ titulo, valor, tono = "normal", nota }: { readonly titulo: stri
     const color = tono === "malo" ? "text-[var(--critico)]" : tono === "aviso" ? "text-[var(--aviso)]" : "";
     return (
         <div className="rounded-lg border border-[var(--border-subtle)] bg-[var(--surface)] px-3.5 py-2.5">
-            <p className="text-[11.5px] font-medium text-[var(--foreground-muted)]">{titulo}</p>
-            <p className={`tabular font-display text-[18px] font-semibold ${color}`}>{valor}</p>
-            {nota ? <p className="text-[11px] text-[var(--foreground-muted)]">{nota}</p> : null}
+            <p className="text-[12px] font-medium text-[var(--foreground-muted)]">{titulo}</p>
+            <p className={`tabular font-display text-[20px] font-semibold ${color}`}>{valor}</p>
+            {nota ? <p className="text-[12px] text-[var(--foreground-muted)]">{nota}</p> : null}
         </div>
     );
 }
@@ -79,7 +79,7 @@ export function VistaPrevia({
             ))}
 
             {vista.totales.length > 0 ? (
-                <dl className="mt-3 flex flex-wrap gap-x-6 gap-y-1 text-[12.5px]">
+                <dl className="mt-3 flex flex-wrap gap-x-6 gap-y-1 text-[13px]">
                     {vista.totales.map((t) => (
                         <div key={t.titulo} className="flex gap-1.5">
                             <dt className="text-[var(--foreground-muted)]">{t.titulo}:</dt>
@@ -92,7 +92,7 @@ export function VistaPrevia({
             {hayRechazos ? (
                 <div className="mt-4">
                     <p className="font-medium text-[var(--critico)]">{dte ? "Estos documentos" : "Estas líneas"} se rechazarían</p>
-                    <p className="text-[12.5px] text-[var(--foreground-muted)]">
+                    <p className="text-[13px] text-[var(--foreground-muted)]">
                         Puedes importar el resto ahora, o corregirlas en el archivo y revisarlo de nuevo. La fila cuenta los
                         registros del archivo: la primera línea con datos es la 1 (la cabecera no cuenta).
                     </p>
@@ -104,12 +104,12 @@ export function VistaPrevia({
 
             {vista.muestra.filas.length > 0 ? (
                 <details className="mt-2">
-                    <summary className="cursor-pointer text-[12.5px] font-medium underline-offset-4 hover:underline">
+                    <summary className="cursor-pointer text-[13px] font-medium underline-offset-4 hover:underline">
                         Cómo se leyeron {dte ? "los" : "las"} {vista.muestra.total} {unidad} {validos}
                     </summary>
                     <div className="mt-2 max-h-[32rem] overflow-auto rounded-lg border border-[var(--border-subtle)]">
-                        <table className="w-full min-w-[560px] border-collapse text-left text-[12.5px]">
-                            <thead className="sticky top-0 bg-[var(--background-raised)] text-[10.5px] font-semibold uppercase tracking-[0.07em] text-[var(--foreground-muted)]">
+                        <table className="w-full min-w-[560px] border-collapse text-left text-[13px]">
+                            <thead className="sticky top-0 bg-[var(--background-raised)] text-[12px] font-semibold text-[var(--foreground-muted)]">
                                 <tr>
                                     {vista.muestra.columnas.map((c) => (
                                         <th key={c} scope="col" className="px-3 py-2">
@@ -155,9 +155,9 @@ export function VistaPrevia({
                     Cancelar
                 </Boton>
                 {sinNada ? (
-                    <span className="text-[12.5px] text-[var(--foreground-muted)]">Ninguna línea se pudo leer: revisa que sea el archivo correcto.</span>
+                    <span className="text-[13px] text-[var(--foreground-muted)]">Ninguna línea se pudo leer: revisa que sea el archivo correcto.</span>
                 ) : hayRechazos ? (
-                    <span className="text-[12.5px] text-[var(--foreground-muted)]">Las {r.con_error} rechazadas no se guardarán.</span>
+                    <span className="text-[13px] text-[var(--foreground-muted)]">Las {r.con_error} rechazadas no se guardarán.</span>
                 ) : null}
             </div>
         </section>

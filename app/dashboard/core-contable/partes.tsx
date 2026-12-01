@@ -37,7 +37,7 @@ export function Encabezado({
                 <EnlaceVolver porDefecto={volverA} />
                 <h1 className="font-display text-xl font-semibold tracking-[-0.015em]">{titulo}</h1>
                 {descripcion ? (
-                    <p className="mt-1 max-w-2xl text-[13.5px] text-[var(--foreground-muted)]">{descripcion}</p>
+                    <p className="mt-1 max-w-2xl text-[14px] text-[var(--foreground-muted)]">{descripcion}</p>
                 ) : null}
             </div>
             {acciones ? <div className="no-imprimir flex shrink-0 flex-wrap gap-2">{acciones}</div> : null}
@@ -64,7 +64,7 @@ export function Aviso({
     return (
         <div
             role={tono === "critico" ? "alert" : undefined}
-            className={`animate-aparecer rounded-xl p-4 text-[13.5px] ${TONOS_AVISO[tono]}`}
+            className={`animate-aparecer rounded-xl p-4 text-[14px] ${TONOS_AVISO[tono]}`}
         >
             {children}
         </div>
@@ -80,7 +80,7 @@ export function Aviso({
 export function Guia({ titulo, children }: { readonly titulo: string; readonly children: ReactNode }) {
     return (
         <details className="group no-imprimir rounded-xl border border-[var(--border-subtle)] bg-[var(--surface)]">
-            <summary className="flex cursor-pointer list-none items-center gap-2.5 rounded-xl px-4 py-3 text-[13.5px] font-medium transition-colors hover:bg-[var(--background-raised)] [&::-webkit-details-marker]:hidden">
+            <summary className="flex cursor-pointer list-none items-center gap-2.5 rounded-xl px-4 py-3 text-[14px] font-medium transition-colors hover:bg-[var(--background-raised)] [&::-webkit-details-marker]:hidden">
                 <Icon name="info" className="size-4 shrink-0 text-[var(--accent)]" />
                 {titulo}
                 <Icon
@@ -157,7 +157,7 @@ export function EtiquetasDeEstado({
             {asiento.origen === "reversa" ? <Etiqueta tono="neutro">Reversa</Etiqueta> : null}
             {asiento.origen === "apertura" ? <Etiqueta tono="neutro">Apertura</Etiqueta> : null}
             {!revertidoPor && asiento.origen !== "reversa" ? (
-                <Etiqueta tono="positivo">Contabilizado</Etiqueta>
+                <Etiqueta tono="callado">Contabilizado</Etiqueta>
             ) : null}
         </span>
     );
@@ -197,4 +197,4 @@ export function EstadoEnLibro({ asiento }: { readonly asiento: AsientoResumen & 
 
 /** Clases de las celdas de cabecera de tabla, iguales en todo el modulo. */
 export const CLASES_TH =
-    "px-4 py-2.5 text-[10.5px] font-semibold uppercase tracking-[0.07em] text-[var(--foreground-muted)]";
+"px-4 py-2.5 text-[12px] font-semibold text-[var(--foreground-muted)]";

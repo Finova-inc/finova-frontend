@@ -79,12 +79,12 @@ export function DialogoEliminarCuenta({ cuenta, cuentas, alCerrar }: DialogoElim
             onClick={(evento) => {
                 if (pulsoFuera.current && evento.target === evento.currentTarget && !enCurso) cerrar();
             }}
-            className="m-auto w-[min(28rem,calc(100vw-2rem))] overflow-hidden whitespace-normal rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface)] p-0 text-left text-[13.5px] text-[var(--foreground)] shadow-[0_24px_64px_rgb(20_17_15_/_0.28)] backdrop:bg-[rgb(20_17_15_/_0.45)]"
+            className="m-auto w-[min(28rem,calc(100vw-2rem))] overflow-hidden whitespace-normal rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface)] p-0 text-left text-[14px] text-[var(--foreground)] shadow-[0_24px_64px_rgb(20_17_15_/_0.28)] backdrop:bg-[rgb(20_17_15_/_0.45)]"
         >
             <div className="flex flex-col gap-3 px-5 pb-4 pt-5">
                 <h2
                     id={idTitulo}
-                    className={`flex items-start gap-2 font-display text-[17px] font-semibold leading-snug tracking-[-0.015em] ${
+                    className={`flex items-start gap-2 font-display text-[16px] font-semibold leading-snug tracking-[-0.015em] ${
                         caso === "eliminar" ? "text-[var(--critico)]" : ""
                     }`}
                 >
@@ -113,7 +113,7 @@ export function DialogoEliminarCuenta({ cuenta, cuentas, alCerrar }: DialogoElim
                 </p>
 
                 {errores.length > 0 ? (
-                    <ul role="alert" className="grid gap-1 rounded-lg bg-[var(--critico-bg)] px-3 py-2 text-[12.5px] text-[var(--critico)]">
+                    <ul role="alert" className="grid gap-1 rounded-lg bg-[var(--critico-bg)] px-3 py-2 text-[13px] text-[var(--critico)]">
                         {errores.map((error) => (
                             <li key={error}>{error}</li>
                         ))}

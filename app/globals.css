@@ -1,1308 +1,1309 @@
-@import "tailwindcss";
+@import "tailwindcss";
+
+/* ==========================================================================
+   1. ESTRATEGIA DE TEMA OSCURO
+   ==========================================================================
+   Tailwind v4 usa por defecto la estrategia `prefers-color-scheme`, donde las
+   utilidades dark: siguen al sistema operativo y no se pueden controlar desde
+   la aplicación.
+
+   Esta línea cambia a estrategia de clase: dark: aplica cuando <html> tiene la
+   clase .dark. Sin ella el botón de tema parece no hacer nada.
+
+   El :where() mantiene la especificidad en 0 para que las utilidades dark: no
+   le ganen a otras reglas por accidente.
+   ========================================================================== */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ==========================================================================
+   2. TOKENS DE DISEÑO
+   ==========================================================================
+   Se usa @theme (y no @theme inline) a propósito: `inline` fija los valores en
+   tiempo de build, lo que anularía los overrides de .dark en runtime.
+
+   La paleta parte de una idea concreta: naranjo y amarillo son colores de
+   DESTACADOR, el lápiz con que un contador marca un formulario en papel. Por
+   eso el naranjo es el acento de acción y el amarillo el del resaltado de texto.
+   ========================================================================== */
+@theme {
+    /* Tipografías.
+       next/font expone --font-newsreader y --font-inter (ver lib/fonts.ts).
+       Aquí se mapean a los tokens que consume Tailwind, de modo que queden
+       disponibles las utilidades font-display y font-sans.
+
+       Los nombres de origen y destino son distintos a propósito: si ambos se
+       llamaran --font-display, la variable se referenciaría a sí misma y la
+       declaración quedaría inválida. */
+    --font-display: var(--font-newsreader), Georgia, serif;
+    --font-sans: var(--font-inter), system-ui, sans-serif;
+    /* Serifa editorial del hero: la misma familia que los titulares. */
+    --font-serif: var(--font-newsreader), Georgia, serif;
+
+    /* ----------------------------------------------------------------------
+       Paleta base
+
+       Ningún fondo es blanco puro ni negro puro, y no es una decisión
+       estética sin más.
+
+       El blanco puro (#FFF) sobre una pantalla brillante produce más
+       deslumbramiento del necesario, y esta es una herramienta donde alguien
+       va a pasar horas revisando montos. El negro puro (#000) tiene el
+       problema inverso: contra texto claro genera un halo por dispersión que
+       cansa la vista, y en pantallas OLED provoca arrastre al hacer scroll.
+
+       Los dos fondos comparten temperatura CÁLIDA a propósito. La paleta de
+       acento ya es de destacador —naranjo y amarillo—, y un fondo neutro frío
+       peleaba con ella: el naranjo se veía sucio sobre gris azulado. Con un
+       papel y una tinta café, el acento se apoya sobre la misma familia
+       cromática en vez de contradecirla.
+       ---------------------------------------------------------------------- */
+    --color-ink: #14110f; /* tinta café: fondo en oscuro, texto en claro */
+    --color-paper: #faf7f2; /* papel cálido: fondo en claro */
+    --color-bone: #f1ebe1; /* papel sombreado: superficies elevadas en claro */
+    --color-cream: #f7f4ec; /* blanco crema: barra de navegacion */
+    --color-marker: #ff6a1a; /* naranjo destacador: acciones */
+    --color-marker-soft: #ff8642; /* naranjo desaturado para tema oscuro */
+    --color-highlight: #ffc53d; /* amarillo destacador: resaltado */
+    --color-graphite: #6e6459; /* gris cálido de apoyo */
+
+    /* El resto del estuche de destacadores. Naranjo y amarillo siguen siendo
+       acción y resaltado; estos dan variedad sin salir de la familia: todos
+       son tintas saturadas de destacador. Los componentes los consumen por
+       las variables --hl-* (sección 3), que se aclaran en tema oscuro. */
+    --color-mint: #14b386; /* verde destacador */
+    --color-pink: #ff4f8b; /* rosa destacador */
+    --color-sky: #2f8cff; /* celeste destacador */
+    --color-violet: #8b5cf6; /* lila destacador: lo que hace la IA */
+
+    /* Animaciones. Se declaran como tokens para poder usar animate-* en Tailwind. */
+    --animate-fade-up: fade-up 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+
+    /* Movimiento sutil del panel. Duraciones y curva salen de los tokens de la
+       seccion MOVIMIENTO (mas abajo); aqui solo se componen en animate-*.
+       Solo opacity y transform: no provocan reflujo. Con "reducir movimiento"
+       el bloque global del final las deja en su estado final. */
+    /* Entrada de una zona de pantalla: fundido y subida corta. */
+    --animate-entrada: entrada var(--duracion-entrada) var(--curva-salida) both;
+    /* Fundido corto: tooltip, cruce de cifras, contenido de un desplegable. */
+    --animate-aparecer: aparecer var(--duracion-corta) var(--curva-salida) both;
+    /* Barra de un grafico que crece desde la base. */
+    --animate-barra: barra-crece var(--duracion-entrada) var(--curva-salida) both;
+    /* Entrada de una pantalla del panel (app/dashboard/template.tsx) y apertura
+       del panel del copiloto: los mismos fotogramas de "entrada", mas cortos.
+       Rellena solo hacia atras: al terminar no deja ningun transform puesto. */
+    --animate-pantalla: entrada var(--duracion-larga) var(--curva-salida) backwards;
+
+    /* Las transiciones de Tailwind (transition-colors y demas) heredan la
+       curva de salida de los tokens, en vez de la ease por omision. La
+       duracion por omision de Tailwind ya es 150ms: se fija al token. */
+    --default-transition-duration: var(--duracion-corta);
+    --default-transition-timing-function: var(--curva-salida);
+
+    /* Carrusel del login (components/login/CarruselLogin.tsx).
+       Van como tokens --animate-*: Tailwind v4 descarta los @keyframes de
+       @theme que ningun token referencia. Solo opacity y transform, que los
+       resuelve el compositor sin repintar. */
+
+    /* Aparicion con rebote corto: sellos y tarjetas flotantes. */
+    --animate-pop: pop 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+
+    /* Relleno del segmento activo. Dura lo mismo que DURACION_MS de
+       CarruselLogin.tsx, que es quien cambia la diapositiva. */
+    --animate-carrusel: carrusel-avance 8s linear forwards;
+
+
+    @keyframes pop {
+        0% {
+            opacity: 0;
+            transform: scale(0.7);
+        }
+        70% {
+            transform: scale(1.06);
+        }
+        100% {
+            opacity: 1;
+            transform: scale(1);
+        }
+    }
+
+    @keyframes carrusel-avance {
+        from {
+            transform: scaleX(0);
+        }
+        to {
+            transform: scaleX(1);
+        }
+    }
+
+    @keyframes fade-up {
+        from {
+            opacity: 0;
+            transform: translateY(1rem);
+        }
+        to {
+            opacity: 1;
+            transform: none;
+        }
+    }
+
+    @keyframes entrada {
+        from {
+            opacity: 0;
+            transform: translateY(0.5rem);
+        }
+        to {
+            opacity: 1;
+            transform: none;
+        }
+    }
+
+    @keyframes aparecer {
+        from {
+            opacity: 0;
+        }
+        to {
+            opacity: 1;
+        }
+    }
+
+    @keyframes barra-crece {
+        from {
+            transform: scaleY(0);
+        }
+        to {
+            transform: none;
+        }
+    }
+}
+
+/* ==========================================================================
+   MOVIMIENTO — duraciones y curva, definidas una sola vez.
+
+   Reglas: 150-250 ms para transiciones; hasta 400 ms solo para la entrada de
+   una pantalla y las barras de un grafico. Curva de salida suave (ease-out).
+   Se anima opacity, transform y color/borde/sombra; nunca `transition: all`
+   ni nada que mueva el layout. Las cifras contables no se animan: aparecen
+   exactas. Con prefers-reduced-motion todo queda sin movimiento (bloque del
+   final de este archivo).
+   ========================================================================== */
+:root {
+    --duracion-corta: 150ms;
+    --duracion-media: 200ms;
+    --duracion-larga: 250ms;
+    --duracion-entrada: 400ms;
+    --curva-salida: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ==========================================================================
+   3. SUPERFICIES SEMÁNTICAS
+   ==========================================================================
+   Estas variables cambian con el tema. Los componentes las consumen por rol
+   (fondo, texto, borde) en vez de por color literal, de modo que una sola
+   definición sirve para ambos temas.
+   ========================================================================== */
+:root {
+    --background: var(--color-paper);
+    --background-raised: var(--color-bone);
+    --foreground: var(--color-ink);
+    --foreground-muted: var(--color-graphite);
+    /* Los bordes se derivan de la tinta, no de un gris arbitrario: así toman
+       la misma temperatura cálida que el resto y no aparecen azulados sobre
+       el papel. */
+    --border-subtle: rgb(20 17 15 / 0.1);
+    --accent: var(--color-marker);
+    /* Naranjo para TEXTO sobre fondo claro: el naranjo puro da 2.7:1 y el mínimo
+       es 4.5 (este da 5.3:1 sobre --color-paper). Fondos, bordes y botones siguen
+       con --accent. */
+    --accent-text: #b93c0a;
+
+    /* Header: color plano blanco crema, sin transparencia ni desenfoque.
+       El mismo color en ambos temas, para que la barra sea un elemento
+       constante de la marca y no cambie de identidad al alternar el tema. */
+    /* Cristal crema. El alfa es lo que permite ver el contenido pasar por
+       detras; con un color opaco el efecto de vidrio desaparece. */
+    --header-surface: rgb(247 244 236 / 0.72);
+    --header-surface-top: rgb(255 253 248 / 0.86);
+    --header-border: rgb(20 17 15 / 0.07);
+    --header-sheen: rgb(255 255 255 / 0.65);
+    --header-ink: var(--color-ink);
+    --header-ink-muted: rgb(20 17 15 / 0.6);
+    --header-hover: rgb(20 17 15 / 0.05);
+    --header-divider: rgb(20 17 15 / 0.12);
+    --header-cta-bg: var(--color-ink);
+    --header-cta-ink: var(--color-cream);
+    /* Pastilla del item activo, tomada del mockup: en images/Header.png el
+       enlace vigente va dentro de una capsula de color suave y el resto son
+       texto plano. Aqui se usa el ambar de la paleta en lugar del lavanda. */
+    --header-pill-bg: rgb(255 197 61 / 0.4);
+    --header-pill-ink: var(--color-ink);
+    /* Boton secundario: contorno sin relleno, como el "Login" del mockup. */
+    --header-ghost-border: rgb(20 17 15 / 0.18);
+
+    /* ----------------------------------------------------------------------
+       Colores semanticos de estado
+
+       Son DELIBERADAMENTE distintos del acento. El naranjo de la paleta
+       significa "accion": es el color de los botones y los enlaces. Si ademas
+       significara "peligro", una alerta critica y un boton primario se
+       leerian igual, y el panel perderia justo la jerarquia que necesita
+       cuando algo va mal.
+
+       Van sesgados a calido —el rojo hacia el ladrillo, el verde hacia el
+       oliva— por la misma razon que el resto de la paleta: sobre el papel
+       calido, un rojo o un verde frios se ven como un cuerpo extrano.
+
+       Cada color trae su variante de fondo, siempre con alfa: asi la pastilla
+       se apoya sobre la superficie que tenga debajo sin necesidad de una
+       version por tema.
+       ---------------------------------------------------------------------- */
+    --critico: #b3261e;
+    --critico-bg: rgb(179 38 30 / 0.09);
+    --aviso: #8a6a00;
+    --aviso-bg: rgb(255 197 61 / 0.18);
+    --positivo: #2f6b4f;
+    --positivo-bg: rgb(47 107 79 / 0.1);
+    /* Fondo suave del naranja de marca (caja del ícono de una alerta informativa).
+       Con alfa, como los otros fondos: sirve en ambos temas. */
+    --accent-bg: rgb(255 106 26 / 0.1);
+
+    /* Superficie de tarjeta, un punto por encima del fondo. En claro es casi
+       blanco pero no llega a serlo; en oscuro se eleva hacia el cafe. */
+    --surface: #fffdfa;
+    --border-strong: rgb(20 17 15 / 0.18);
+    --serie-ingresos: #e2560f;
+    --serie-gastos: #57493f;
+
+    /* Barra lateral del panel. En claro es papel sombreado, un punto por
+       debajo del lienzo y separada por un filo: una barra casi negra sobre el
+       papel calido pesaba mas que el contenido. En oscuro sigue mas oscura
+       que el fondo (ver .dark). */
+    --sidebar-bg: var(--color-bone);
+    --sidebar-ink: var(--color-ink);
+    --sidebar-muted: var(--color-graphite);
+    --sidebar-hover: rgb(20 17 15 / 0.06);
+    --sidebar-borde: rgb(20 17 15 / 0.08);
+    /* Opcion activa: el naranjo de marca, oscurecido para llegar a 4,5:1 sobre su pildora. */
+    --sidebar-activo-ink: #9a3008;
+    --sidebar-activo-bg: rgb(255 106 26 / 0.12);
+
+    /* Vitrina del login (.login-vitrina). */
+    --vitrina-bg: var(--color-bone);
+    --vitrina-ink: var(--color-ink);
+    --vitrina-muted: rgb(20 17 15 / 0.85);
+    --vitrina-pista: rgb(20 17 15 / 0.12);
+    --vitrina-pasado: rgb(20 17 15 / 0.4);
+    --vitrina-brillo: 0.16;
+
+    /* Placeholder de los campos. Tinta con alfa, no --foreground-muted: el
+       gris calido al 60% sobre papel casi no se leia. */
+    --placeholder: rgb(20 17 15 / 0.6);
+
+    /* Estuche de destacadores por rol. Se usan como relleno, tinte o ícono,
+       nunca como color de texto sobre papel: a ese tamaño ninguno llega al
+       contraste mínimo. Sobre ellos el texto va en tinta. */
+    --hl-orange: var(--color-marker);
+    --hl-yellow: var(--color-highlight);
+    --hl-mint: var(--color-mint);
+    --hl-pink: var(--color-pink);
+    --hl-sky: var(--color-sky);
+    --hl-violet: var(--color-violet);
+
+    /* Intensidad de los halos de color de la landing. En oscuro sube: sobre
+       papel un halo fuerte ensucia, sobre tinta apenas se nota. */
+    --halo: 14%;
+}
+
+/* Los tres tonos del logo (components/ui/LogoFinova.tsx). Sobre claro van un punto mas
+   profundos para que la primera barra no se pierda; .logo-sobre-* fija un juego cuando
+   el fondo no sigue al tema. */
+:root,
+.logo-sobre-claro {
+    --logo-1: #f2a900;
+    --logo-2: #ff8a1f;
+    --logo-3: #f25c0a;
+}
+
+.dark:not(:has(.solo-claro)),
+.logo-sobre-oscuro {
+    --logo-1: #ffc53d;
+    --logo-2: #ffa538;
+    --logo-3: #ff8642;
+}
+
+.dark:not(:has(.solo-claro)) {
+    --background: var(--color-ink);
+    /* Un paso por encima del fondo, hacia el café, no hacia el gris: elevar
+       una superficie desaturándola la haría parecer de otro material. */
+    --background-raised: #1e1a17;
+    /* Blanco roto cálido. El blanco puro sobre fondo oscuro produce halo por
+       dispersión y cansa en lecturas largas. */
+    --foreground: #f4f1ec;
+    --foreground-muted: #a8a099;
+    --border-subtle: rgb(255 255 255 / 0.12);
+    /* El naranjo puro vibra sobre negro; en oscuro se usa la versión suave. */
+    --accent: var(--color-marker-soft);
+    /* En oscuro el naranjo suave ya cumple (7.8:1 sobre --color-ink): mismo valor. */
+    --accent-text: var(--color-marker-soft);
+
+    /* El header conserva el crema tambien en tema oscuro: es un elemento
+       constante de la marca. Se ajustan los alfas para que el vidrio siga
+       leyendose sobre un fondo oscuro. */
+    --header-surface: rgb(247 244 236 / 0.82);
+    --header-surface-top: rgb(255 253 248 / 0.92);
+    --header-border: rgb(255 255 255 / 0.14);
+    --header-sheen: rgb(255 255 255 / 0.5);
+    --header-pill-bg: rgb(255 197 61 / 0.5);
+    --header-ghost-border: rgb(20 17 15 / 0.22);
+
+    /* Estados en tema oscuro.
+       Los tonos planos de arriba no sirven aqui: un rojo #b3261e sobre fondo
+       tinta queda por debajo del contraste minimo legible. Se aclaran y se
+       desaturan, que es lo mismo que ya hace el acento con --color-marker-soft. */
+    --critico: #ff8a7a;
+    --critico-bg: rgb(255 138 122 / 0.12);
+    --aviso: #ffc53d;
+    --aviso-bg: rgb(255 197 61 / 0.14);
+    --positivo: #7fc9a3;
+    --positivo-bg: rgb(127 201 163 / 0.12);
+
+    --surface: #1b1714;
+    --border-strong: rgb(255 255 255 / 0.2);
+    --serie-ingresos: #ff8642;
+    --serie-gastos: #8a7e73;
+
+    --sidebar-bg: #0f0c0a;
+    --sidebar-ink: #f0ece5;
+    --sidebar-muted: #968c81;
+    --sidebar-hover: rgb(255 255 255 / 0.06);
+    --sidebar-borde: transparent;
+    --sidebar-activo-ink: #ffd9c2;
+    --sidebar-activo-bg: rgb(255 106 26 / 0.16);
+
+    --vitrina-bg: #17130f;
+    --vitrina-ink: #ffffff;
+    --vitrina-muted: rgb(255 255 255 / 0.6);
+    --vitrina-pista: rgb(255 255 255 / 0.15);
+    --vitrina-pasado: rgb(255 255 255 / 0.45);
+    --vitrina-brillo: 0.22;
+
+    --placeholder: rgb(244 241 236 / 0.55);
+
+    /* Destacadores aclarados: los saturados de claro vibran sobre tinta. */
+    --hl-orange: var(--color-marker-soft);
+    --hl-mint: #3ddba8;
+    --hl-pink: #ff7aa8;
+    --hl-sky: #5aa8ff;
+    --hl-violet: #a78bfa;
+
+    --halo: 24%;
+}
+
+/* Paleta del copiloto (columna lateral y ventana en pantallas chicas). Parte de los mismos
+   valores del panel en cada tema, para que combine: en claro, el crema de la marca; en
+   oscuro, un negro neutro. Solo redefine variables por rol, asi que los componentes del
+   chat no cambian. Los valores base se repiten aqui porque una variable no puede leerse a
+   si misma al redefinirse. Sin degradados ni bordes de color: el unico acento es el de marca. */
+.copiloto-tema {
+    --surface: color-mix(in srgb, #fffdfa 65%, var(--color-cream));
+    --background-raised: var(--color-bone);
+    --accent: var(--color-marker);
+}
+
+.dark .copiloto-tema {
+    --background: #080708;
+    --surface: #0c0b0c;
+    --background-raised: #1b1613;
+    --border-subtle: rgb(255 255 255 / 0.09);
+    --foreground: #f4f1ec;
+    --foreground-muted: #a39b94;
+    --accent: var(--color-marker-soft);
+}
+
+/* Acciones secundarias de una fila de tabla: aparecen al pasar el cursor o al enfocar
+   algo de la fila. En pantallas tactiles se ven siempre. */
+@media (hover: hover) {
+    tr:not(:hover):not(:focus-within) .accion-fila {
+        opacity: 0;
+    }
+}
+
+/* Filete doble bajo el total que cierra un estado, como en un libro contable. */
+.total-libro > :is(td, th) {
+    border-bottom: 3px double var(--border-strong);
+}
+
+/* Tema oscuro SOLO de la landing (app/page.tsx envuelve todo en .landing).
+   Un negro cálido más profundo que el del panel, para que los halos de color
+   tengan contra qué brillar. Va por :has() para que también lo tome el body;
+   la especificidad (0,2,0) le gana a .dark sin !important, y el panel y el
+   login conservan su tema. */
+.dark:has(.landing) {
+    --background: #0e0b09;
+    --background-raised: #17120f;
+    --surface: #1c1612;
+    --border-subtle: rgb(255 255 255 / 0.1);
+}
+
+/* Banda de tinta (sección "Qué es Finova"): oscura en ambos temas, así que
+   fija los valores de tema oscuro para todo lo que contiene. */
+.band-ink {
+    --foreground: #f4f1ec;
+    --foreground-muted: #b8afa6;
+    --border-subtle: rgb(255 255 255 / 0.12);
+    --hl-orange: var(--color-marker-soft);
+    --hl-mint: #3ddba8;
+    --hl-pink: #ff7aa8;
+    --hl-sky: #5aa8ff;
+    --hl-violet: #a78bfa;
+    color: var(--foreground);
+    background: var(--color-ink);
+}
+
+.dark .band-ink {
+    background: #17120f;
+}
+
+/* ==========================================================================
+   4. ESTILOS BASE
+   ========================================================================== */
+@layer base {
+    html {
+        scroll-behavior: smooth;
+        /* Margen al saltar a un ancla: el header de la landing es fijo, y sin
+           esto taparía el título de la sección de destino. */
+        scroll-padding-top: 5rem;
+    }
+
+    body {
+        background: var(--background);
+        color: var(--foreground);
+        font-family: var(--font-sans);
+        /* Red de seguridad contra el scroll horizontal. La causa siempre se
+           corrige en el elemento culpable —normalmente falta un min-w-0 en un
+           hijo de grid o flex—, pero esto evita que un descuido futuro rompa la
+           lectura en móvil. */
+        overflow-x: hidden;
+    }
+
+    /* Toda tabla del panel va dentro de un .overflow-x-auto. Sin `position: relative`
+       ahí, un .sr-only (absoluto) de la tabla —el "Acciones" de una cabecera, el
+       radio oculto de un selector— no queda recortado por el contenedor y estira
+       la página al ancho de la tabla: en móvil se ve un panel de ~750 px. */
+    .overflow-x-auto {
+        position: relative;
+    }
+
+    /* Foco visible y consistente en todo el sitio. Requisito de accesibilidad:
+       quien navega con teclado tiene que saber siempre dónde está parado. */
+    :focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
+        border-radius: 2px;
+    }
+
+    /* Hover suave en lo que se pulsa y en las filas de tabla. Solo propiedades
+       de color, borde y sombra (nada de `all`). Esta en @layer base: cualquier
+       utilidad transition-* de un componente la reemplaza. */
+    a,
+    button,
+    summary,
+    tr {
+        transition-property: color, background-color, border-color, text-decoration-color, box-shadow;
+        transition-duration: var(--duracion-corta);
+        transition-timing-function: var(--curva-salida);
+    }
+
+    /* Cifras tabulares para que los montos no bailen al cambiar de valor. */
+    .tabular {
+        font-variant-numeric: tabular-nums;
+    }
+
+    /* Impresion del libro diario: el papel no tiene barra lateral, cabecera
+       ni filtros. `.no-imprimir` marca los controles de pantalla; la barra y
+       la cabecera del panel son el aside y el header del layout. */
+    @media print {
+        aside,
+        header,
+        .no-imprimir {
+            display: none !important;
+        }
+
+        main {
+            max-width: none !important;
+            padding: 0 !important;
+        }
+    }
+}
+
+/* ==========================================================================
+   5. REVELADO AL HACER SCROLL
+   ==========================================================================
+   El componente Reveal solo cambia el atributo data-reveal; la transición la
+   hace CSS. Escribir un atributo evita un re-render de React por cada sección
+   que entra en pantalla.
+   ========================================================================== */
+@layer components {
+    /* <dialog> nativo (DialogoModal, popup de empresas, eliminar cuenta): entra
+       con fundido y un leve escalado, y su fondo (::backdrop) con fundido.
+       @starting-style da el estado de partida al abrirse; `display` y `overlay`
+       con allow-discrete mantienen el dialogo en la capa superior mientras
+       dura la salida (solo se ve si el dialogo sigue montado al cerrarse; los
+       que se desmontan al cerrar solo animan la entrada). */
+    dialog {
+        opacity: 0;
+        transform: scale(0.97);
+        transition:
+            opacity var(--duracion-media) var(--curva-salida),
+            transform var(--duracion-media) var(--curva-salida),
+            overlay var(--duracion-media) var(--curva-salida) allow-discrete,
+            display var(--duracion-media) allow-discrete;
+    }
+
+    dialog[open] {
+        opacity: 1;
+        transform: none;
+    }
+
+    @starting-style {
+        dialog[open] {
+            opacity: 0;
+            transform: scale(0.97);
+        }
+    }
+
+    /* Salida iniciada por useSalidaDeDialogo (Escape o clic en el fondo): se
+       funde mientras sigue abierto; el close() llega cuando termina. */
+    dialog[data-saliendo] {
+        opacity: 0;
+        transform: scale(0.97);
+    }
+
+    dialog::backdrop {
+        opacity: 0;
+        transition:
+            opacity var(--duracion-media) var(--curva-salida),
+            overlay var(--duracion-media) var(--curva-salida) allow-discrete,
+            display var(--duracion-media) allow-discrete;
+    }
+
+    dialog[open]::backdrop {
+        opacity: 1;
+    }
+
+    dialog[data-saliendo]::backdrop {
+        opacity: 0;
+    }
+
+    @starting-style {
+        dialog[open]::backdrop {
+            opacity: 0;
+        }
+    }
+
+    /* Esqueleto de carga con brillo que se desplaza. Solo transform (un
+       degradado que viaja por encima de un fondo quieto), no repinta ni mueve
+       nada. Con "reducir movimiento" el bloque global lo deja en el ultimo
+       fotograma, donde el brillo queda fuera de la caja: estatico. */
+    .esqueleto {
+        position: relative;
+        overflow: hidden;
+    }
+
+    .esqueleto::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        transform: translateX(-100%);
+        background: linear-gradient(
+            90deg,
+            transparent,
+            color-mix(in srgb, var(--foreground) 7%, transparent),
+            transparent
+        );
+        animation: brillo-esqueleto 1.8s var(--curva-salida) infinite;
+    }
+
+    /* Contenido de un <details> que aparece con fundido al abrirse. Si el
+       navegador no entiende algo de esto, el desplegable abre igual, sin
+       efecto. No se anima la altura: eso movería el layout. */
+    details[open] > .al-abrir {
+        animation: aparecer var(--duracion-media) var(--curva-salida) both;
+    }
+
+    /* Mensajes de estado (exito, error, aviso, validacion): al aparecer entran
+       con un fundido corto. Solo opacidad: la altura no salta con la animacion.
+       role="alert"/"status" ya los anuncia; los .sr-only no se ven y se omiten. */
+    :where([role="alert"], [role="status"]):not(.sr-only) {
+        animation: aparecer var(--duracion-corta) var(--curva-salida) both;
+    }
+
+    /* Boton con una accion en curso (aria-busy="true", puesto donde el componente
+       ya tiene su estado pendiente): un brillo fino cruza el boton. Es un
+       pseudo-elemento absoluto: no cambia el ancho ni el alto. */
+    button[aria-busy="true"] {
+        position: relative;
+        overflow: hidden;
+        cursor: progress;
+    }
+
+    button[aria-busy="true"]::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        transform: translateX(-100%);
+        background: linear-gradient(
+            90deg,
+            transparent,
+            color-mix(in srgb, currentColor 22%, transparent),
+            transparent
+        );
+        animation: brillo-esqueleto 1.4s var(--curva-salida) infinite;
+    }
+    /* ----------------------------------------------------------------------
+       BARRA DE NAVEGACION
+       ----------------------------------------------------------------------
+       Vidrio crema de ancho completo, FIJO arriba. Es fixed y no sticky a
+       proposito: al achicarse con el scroll, un header sticky cambia la
+       altura del documento, el navegador compensa el scroll (scroll
+       anchoring), el centinela vuelve a verse y el header parpadea entre
+       grande y chico. Fixed no ocupa espacio, asi que no hay nada que
+       compensar; el hero reserva su alto con padding.
+       ---------------------------------------------------------------------- */
+    .site-header-bar {
+        position: fixed;
+        inset-inline: 0;
+        top: 0;
+
+        /* Capa 1 - el vidrio.
+           Un degradado vertical, mas opaco arriba que abajo, imita como la luz
+           entra por el canto superior de una lamina de cristal. Un color plano
+           se ve como una barra pintada; el degradado se ve como vidrio. */
+        background: linear-gradient(
+            to bottom,
+            var(--header-surface-top),
+            var(--header-surface)
+        );
+
+        /* Capa 2 - la refraccion.
+           blur difumina lo que pasa por detras; saturate compensa el lavado de
+           color que produce el propio desenfoque, y sin el el vidrio se ve
+           grisaceo.
+
+           El prefijo va PRIMERO a proposito: con el orden inverso Lightning
+           CSS (el compilador de Tailwind v4) descarta la version sin prefijo,
+           y Chrome/Edge ignoran -webkit-backdrop-filter: el vidrio quedaba
+           sin desenfoque y el texto de la pagina se leia a traves del header. */
+        -webkit-backdrop-filter: blur(20px) saturate(190%);
+        backdrop-filter: blur(20px) saturate(190%);
+
+        border-bottom: 1px solid var(--header-border);
+
+        /* Capa 3 - el volumen.
+           La sombra interior superior es el brillo del canto; la exterior
+           despega la barra de la pagina. */
+        box-shadow:
+            inset 0 1px 0 var(--header-sheen),
+            0 1px 24px rgb(0 0 0 / 0.06);
+    }
+
+    /* Capa 4 - el filo inferior.
+       Una linea de un pixel que se desvanece hacia los extremos: es el detalle
+       que separa un vidrio bien hecho de un rectangulo translucido. Va en un
+       pseudoelemento para no gastar un div en decoracion. */
+    .site-header-bar::after {
+        content: "";
+        position: absolute;
+        inset-inline: 0;
+        bottom: -1px;
+        height: 1px;
+        background: linear-gradient(
+            to right,
+            transparent,
+            var(--accent) 22%,
+            var(--accent) 78%,
+            transparent
+        );
+        opacity: 0.32;
+        pointer-events: none;
+    }
+
+    /* Sin soporte de backdrop-filter (navegadores antiguos), el fondo se vuelve
+       opaco: un vidrio sin desenfoque deja el texto de la pagina asomando
+       detras del header y lo hace ilegible. */
+    @supports not (backdrop-filter: blur(1px)) {
+        .site-header-bar {
+            background: var(--color-cream);
+        }
+    }
+
+    /* Nombre "Finova" que se pliega hacia el logo al hacer scroll.
+       HeaderScroll.tsx pone data-compact="true" en el header; cada letra
+       lleva --i (0-5). Al plegarse sale primero la ultima letra, de derecha a
+       izquierda; al desplegarse vuelven en orden inverso, desde la F. */
+    .wordmark-letter {
+        display: inline-block;
+        max-width: 1em;
+        transition:
+            max-width 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+            opacity 0.3s ease,
+            transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+        transition-delay: calc(var(--i) * 35ms);
+    }
+
+    [data-compact="true"] .wordmark-letter {
+        max-width: 0;
+        opacity: 0;
+        transform: translateX(-0.4em);
+        transition-delay: calc((5 - var(--i)) * 35ms);
+    }
+
+    /* ----------------------------------------------------------------------
+       PANEL DE VIDRIO
+       ----------------------------------------------------------------------
+       Version neutra del glassmorfismo del header: sigue el color de fondo del
+       tema en vez de invertirlo. Se usa en las maquetas de pantalla y en la
+       secuencia de procesos.
+       ---------------------------------------------------------------------- */
+    .glass-panel {
+        background: color-mix(in srgb, var(--background) 72%, transparent);
+        border: 1px solid var(--border-subtle);
+        /* Prefijo primero: ver la nota de .site-header-bar. */
+        -webkit-backdrop-filter: blur(12px) saturate(150%);
+        backdrop-filter: blur(12px) saturate(150%);
+        box-shadow: 0 4px 24px rgb(0 0 0 / 0.06);
+    }
+
+    /* ----------------------------------------------------------------------
+       COPILOTO IA: TABLERO PARA ESCRIBIR
+       ----------------------------------------------------------------------
+       .copiloto-tablero es el tablero donde se escribe la pregunta: flota
+       sobre los mensajes con el fondo al 30% de opacidad y un desenfoque
+       suave, para que lo de atras se adivine sin estorbar la lectura. Si el
+       texto perdiera contraste, se sube el desenfoque o la saturacion, no la
+       opacidad.
+
+       Prefijo primero: ver la nota de .site-header-bar.
+       ---------------------------------------------------------------------- */
+    .copiloto-tablero {
+        background: color-mix(in srgb, var(--surface) 30%, transparent);
+        border: 1px solid color-mix(in srgb, var(--foreground) 14%, transparent);
+        border-radius: 16px;
+        -webkit-backdrop-filter: blur(14px) saturate(140%);
+        backdrop-filter: blur(14px) saturate(140%);
+        box-shadow: 0 8px 28px rgb(0 0 0 / 0.12);
+    }
+
+    /* El foco se marca en el tablero completo: el cuadro de texto no tiene borde propio. */
+    .copiloto-tablero:focus-within {
+        border-color: var(--accent);
+    }
+
+    /* Sin desenfoque (navegador antiguo) o con "reducir transparencia", fondo
+       solido: un vidrio sin desenfoque deja el texto de atras asomando. */
+    @supports not (backdrop-filter: blur(1px)) {
+        .copiloto-tablero {
+            background: var(--surface);
+        }
+    }
+
+    @media (prefers-reduced-transparency: reduce) {
+        .copiloto-tablero {
+            background: var(--surface);
+            -webkit-backdrop-filter: none;
+            backdrop-filter: none;
+        }
+    }
+
+    /* ----------------------------------------------------------------------
+       PANEL DEL CARRUSEL DEL LOGIN
+       ----------------------------------------------------------------------
+       Sigue el tema: papel calido en claro, tinta cafe en oscuro, siempre con
+       un brillo de destacador naranjo y otro amarillo. Los colores salen de
+       las variables --vitrina-* (seccion 3). Estatico: no cuesta nada tras el
+       primer pintado.
+       ---------------------------------------------------------------------- */
+    .login-vitrina {
+        color: var(--vitrina-ink);
+        background:
+            radial-gradient(circle at 50% 18%, rgb(255 106 26 / var(--vitrina-brillo)), transparent 55%),
+            radial-gradient(circle at 100% 100%, rgb(255 197 61 / var(--vitrina-brillo)), transparent 45%),
+            var(--vitrina-bg);
+    }
+
+    [data-reveal] {
+        opacity: 0;
+        transform: translateY(1.25rem);
+        transition:
+            opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+            transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    [data-reveal="true"] {
+        opacity: 1;
+        transform: none;
+    }
+
+    /* Secciones de la landing bajo el hero: el navegador no las maqueta ni
+       las pinta hasta que se acercan a la pantalla (medido: el layout de la
+       carga baja casi a la mitad). `auto` en el tamaño intrínseco recuerda el
+       alto real una vez pintadas, así el scroll de vuelta no salta. */
+    .landing main > [data-reveal] {
+        content-visibility: auto;
+        contain-intrinsic-size: auto 900px;
+    }
+}
+
+/* ==========================================================================
+   5b. ANIMACIONES DE LA LANDING
+   ==========================================================================
+   Fuera de @theme a propósito: Tailwind v4 descarta los @keyframes de @theme
+   que ningún token --animate-* referencia, y estos se usan desde style inline.
+
+   Solo se animan propiedades que compone la GPU (opacity, translate, scale,
+   transform). Nada de clip-path, mask, width ni filtros: esas repintan en
+   cada fotograma en el hilo principal.
+
+   DEMO DEL HERO (components/landing/HeroDemo.tsx)
+   Ciclo de 16 s; los porcentajes son de ese ciclo (1 s = 6,25%). Dos tipos:
+   - De estado (demo-camera, demo-empty, demo-select, demo-in-*, demo-window,
+     demo-chip-out): sus instantes van dentro del keyframe y corren sin
+     retraso. Todo se reinicia junto entre 13,5 y 14 s (84,4–87,5%), oculto
+     detrás de la cortina del cierre.
+   - Cierre (demo-curtain, demo-rise-*): a los 12,2 s una cortina sube desde
+     abajo, aparece "Finova" con su lema y a los 15,2 s la cortina sigue hacia
+     arriba y descubre el dashboard ya reiniciado.
+   - De gesto (demo-tap, demo-ripple, demo-press, demo-focus): empiezan en
+     0% y se ubican en el ciclo con animation-delay.
+
+   Regla para movimiento reducido: el estilo BASE de cada elemento es su
+   estado final (dashboard completo, sin cursor ni anillos). Los keyframes
+   solo lo esconden o lo mueven, así que con la animación anulada (sección 6)
+   todo queda completo y quieto.
+
+   Se anima `translate` y `scale`, no `transform`, para no pisar las
+   transformaciones propias de cada elemento. La cámara y las barras de los
+   capítulos usan `transform` porque no tienen otras.
+   ========================================================================== */
+
+/* Cámara: general → bandeja (desde su borde, x = 13 em) → editor arriba →
+   editor abajo → general.
+   Escala 1,6 sobre un lienzo de 80 x 46 em, con origen arriba a la izquierda:
+   translate = -(esquina del encuadre) x 1,6. */
+@keyframes demo-camera {
+    0%,
+    9.4% {
+        transform: none;
+    }
+    16.3%,
+    21.3% {
+        transform: translate(-20.8em, -4.8em) scale(1.6);
+    }
+    28.8%,
+    41.3% {
+        transform: translate(-48em, -4.8em) scale(1.6);
+    }
+    47.5%,
+    62.5% {
+        transform: translate(-48em, -22.4em) scale(1.6);
+    }
+    70%,
+    76.25% {
+        transform: none;
+    }
+    /* Retrocede al 94% centrado: translate = (1 - 0,94) x centro (40, 23). */
+    80.6%,
+    84.4% {
+        transform: translate(2.4em, 1.38em) scale(0.94);
+    }
+    84.5%,
+    100% {
+        transform: none;
+    }
+}
+
+/* Editor vacío, hasta que se elige la factura (base: opacity 0). */
+@keyframes demo-empty {
+    0%,
+    22.5% {
+        opacity: 1;
+    }
+    25%,
+    84.4% {
+        opacity: 0;
+    }
+    87.5%,
+    100% {
+        opacity: 1;
+    }
+}
+
+/* Fila seleccionada tras el clic de los 3,2 s. */
+@keyframes demo-select {
+    0%,
+    19.5% {
+        opacity: 0;
+    }
+    21%,
+    84.4% {
+        opacity: 1;
+    }
+    87.5%,
+    100% {
+        opacity: 0;
+    }
+}
+
+/* Entradas de estado: aparecen en su instante y se quedan hasta el reinicio.
+   a 4,2 s copiloto y campos · b 6,0 s línea 1 · c 6,5 s línea 2 y total debe
+   d 7,6 s línea 3, total haber y "Cuadrado" · e 9,9 s aviso de contabilizado
+   f 10,6 s la fila pasa a "Contabilizado". */
+@keyframes demo-in-a {
+    0%,
+    24.75% {
+        opacity: 0;
+        translate: 0 0.5em;
+    }
+    26.25%,
+    84.4% {
+        opacity: 1;
+        translate: none;
+    }
+    87.5%,
+    100% {
+        opacity: 0;
+        translate: none;
+    }
+}
+
+@keyframes demo-in-b {
+    0%,
+    36% {
+        opacity: 0;
+        translate: 0 0.5em;
+    }
+    37.5%,
+    84.4% {
+        opacity: 1;
+        translate: none;
+    }
+    87.5%,
+    100% {
+        opacity: 0;
+        translate: none;
+    }
+}
+
+@keyframes demo-in-c {
+    0%,
+    39.1% {
+        opacity: 0;
+        translate: 0 0.5em;
+    }
+    40.6%,
+    84.4% {
+        opacity: 1;
+        translate: none;
+    }
+    87.5%,
+    100% {
+        opacity: 0;
+        translate: none;
+    }
+}
+
+@keyframes demo-in-d {
+    0%,
+    46% {
+        opacity: 0;
+        translate: 0 0.5em;
+    }
+    47.5%,
+    84.4% {
+        opacity: 1;
+        translate: none;
+    }
+    87.5%,
+    100% {
+        opacity: 0;
+        translate: none;
+    }
+}
+
+@keyframes demo-in-e {
+    0%,
+    60.4% {
+        opacity: 0;
+        translate: 0 0.5em;
+    }
+    61.9%,
+    84.4% {
+        opacity: 1;
+        translate: none;
+    }
+    87.5%,
+    100% {
+        opacity: 0;
+        translate: none;
+    }
+}
+
+@keyframes demo-in-f {
+    0%,
+    64.75% {
+        opacity: 0;
+        translate: 0 0.5em;
+    }
+    66.25%,
+    84.4% {
+        opacity: 1;
+        translate: none;
+    }
+    87.5%,
+    100% {
+        opacity: 0;
+        translate: none;
+    }
+}
+
+/* "Descuadre", solo entre la línea 2 y la 3 (base: opacity 0). */
+@keyframes demo-window {
+    0%,
+    39.1% {
+        opacity: 0;
+    }
+    40.6%,
+    46% {
+        opacity: 1;
+    }
+    47.5%,
+    100% {
+        opacity: 0;
+    }
+}
+
+/* "Por clasificar" se apaga al contabilizar (base: opacity 0). */
+@keyframes demo-chip-out {
+    0%,
+    64.75% {
+        opacity: 1;
+    }
+    66.25%,
+    84.4% {
+        opacity: 0;
+    }
+    87.5%,
+    100% {
+        opacity: 1;
+    }
+}
+
+/* Cursor: entra en diagonal, llega al 12% (1,92 s), hace clic y se va. */
+@keyframes demo-tap {
+    0% {
+        opacity: 0;
+        translate: 4em 3em;
+        scale: 1;
+    }
+    4% {
+        opacity: 1;
+    }
+    12% {
+        translate: none;
+        scale: 1;
+    }
+    13% {
+        scale: 0.85;
+    }
+    14.5% {
+        scale: 1;
+    }
+    20% {
+        opacity: 1;
+        translate: none;
+    }
+    24%,
+    100% {
+        opacity: 0;
+        translate: 0.6em 0.4em;
+    }
+}
+
+/* Onda del clic. */
+@keyframes demo-ripple {
+    0% {
+        opacity: 0.45;
+        scale: 0.3;
+    }
+    5%,
+    100% {
+        opacity: 0;
+        scale: 1.8;
+    }
+}
+
+/* Botón que se hunde con el clic. */
+@keyframes demo-press {
+    0%,
+    100% {
+        scale: 1;
+    }
+    1.5% {
+        scale: 0.93;
+    }
+    4% {
+        scale: 1;
+    }
+}
+
+/* Anillo de foco con su etiqueta: ~2 s visible. */
+@keyframes demo-focus {
+    0% {
+        opacity: 0;
+        scale: 1.06;
+    }
+    3%,
+    13% {
+        opacity: 1;
+        scale: 1;
+    }
+    16%,
+    100% {
+        opacity: 0;
+        scale: 1;
+    }
+}
+
+/* Cierre: la cortina sube desde abajo (12,2–12,9 s), se queda mientras
+   aparece la marca y sigue hacia arriba (15,2–15,9 s). Es la técnica de
+   "cortina" de transitions.dev: mover un panel con translate se compone en
+   GPU, mientras que una máscara animada repintaría en cada fotograma.
+   Base: fuera de cuadro, abajo. */
+@keyframes demo-curtain {
+    0%,
+    76.25% {
+        translate: 0 100%;
+    }
+    80.6%,
+    95% {
+        translate: none;
+    }
+    99.4%,
+    100% {
+        translate: 0 -100%;
+    }
+}
+
+/* Texto que sube desde detrás de su línea (envoltorio con overflow hidden):
+   1 la marca, 2 el lema, un poco después. Salen junto con la cortina. */
+@keyframes demo-rise-1 {
+    0%,
+    80.6% {
+        translate: 0 110%;
+    }
+    83.1%,
+    100% {
+        translate: none;
+    }
+}
+
+@keyframes demo-rise-2 {
+    0%,
+    81.9% {
+        translate: 0 110%;
+    }
+    84.4%,
+    100% {
+        translate: none;
+    }
+}
+
+/* Brillo del esqueleto de carga (.esqueleto). */
+@keyframes brillo-esqueleto {
+    from {
+        transform: translateX(-100%);
+    }
+    to {
+        transform: translateX(100%);
+    }
+}
+
+/* Entrada del hero: corta y con poco recorrido, para que acompañe la carga
+   sin hacerla esperar. */
+@keyframes soft-in {
+    from {
+        opacity: 0;
+        translate: 0 0.375rem;
+    }
+    to {
+        opacity: 1;
+        translate: none;
+    }
+}
+
+/* Carrusel de módulos. Recorre exactamente la mitad del contenido, porque la
+   lista se renderiza duplicada: al llegar al 50% el fotograma es idéntico al
+   inicial y el bucle no tiene costura visible. */
+@keyframes marquee-scroll {
+    from {
+        transform: translateX(0);
+    }
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+/* ==========================================================================
+   6. MOVIMIENTO REDUCIDO
+   ==========================================================================
+   Quien activa "reducir movimiento" en su sistema suele hacerlo por trastornos
+   vestibulares o sensibilidad al movimiento: para esas personas la animación no
+   es un adorno, es un síntoma.
+
+   El !important en opacity es deliberado y no es pereza: si el revelado quedara
+   en opacity 0 sin animación que lo suba, el contenido sería invisible. Ante la
+   duda, siempre visible.
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        /* Sin esto, lo que entra con retraso (y fill: both) quedaría
+           invisible durante el retraso aunque no haya animación. */
+        animation-delay: 0s !important;
+        transition-duration: 0.01ms !important;
+        transition-delay: 0s !important;
+        scroll-behavior: auto !important;
+    }
+
+    [data-reveal] {
+        opacity: 1 !important;
+        transform: none !important;
+    }
+
+    /* Excepcion: la barra de progreso del carrusel del login. Es un relleno
+       lineal y fino, no un desplazamiento que maree, y sin ella no se sabe
+       cuando cambia la diapositiva. Gana al selector * por especificidad. */
+    [data-progreso-carrusel] {
+        animation-duration: 8s !important;
+    }
+}
 
-/* ==========================================================================
-   1. ESTRATEGIA DE TEMA OSCURO
-   ==========================================================================
-   Tailwind v4 usa por defecto la estrategia `prefers-color-scheme`, donde las
-   utilidades dark: siguen al sistema operativo y no se pueden controlar desde
-   la aplicación.
-
-   Esta línea cambia a estrategia de clase: dark: aplica cuando <html> tiene la
-   clase .dark. Sin ella el botón de tema parece no hacer nada.
-
-   El :where() mantiene la especificidad en 0 para que las utilidades dark: no
-   le ganen a otras reglas por accidente.
+/* ============================================================================
+   Login fijo (app/login/page.tsx). La pagina no se desplaza en ninguna
+   resolucion: el contenido del formulario se achica con el alto de la ventana
+   en vez de salirse. Los umbrales dejan unos 60 px de holgura para un mensaje de
+   error. Siempre es claro: .solo-claro desactiva el tema oscuro (arriba).
    ========================================================================== */
-@custom-variant dark (&:where(.dark, .dark *));
-
-/* ==========================================================================
-   2. TOKENS DE DISEÑO
-   ==========================================================================
-   Se usa @theme (y no @theme inline) a propósito: `inline` fija los valores en
-   tiempo de build, lo que anularía los overrides de .dark en runtime.
-
-   La paleta parte de una idea concreta: naranjo y amarillo son colores de
-   DESTACADOR, el lápiz con que un contador marca un formulario en papel. Por
-   eso el naranjo es el acento de acción y el amarillo el del resaltado de texto.
-   ========================================================================== */
-@theme {
-    /* Tipografías.
-       next/font expone --font-newsreader y --font-inter (ver lib/fonts.ts).
-       Aquí se mapean a los tokens que consume Tailwind, de modo que queden
-       disponibles las utilidades font-display y font-sans.
-
-       Los nombres de origen y destino son distintos a propósito: si ambos se
-       llamaran --font-display, la variable se referenciaría a sí misma y la
-       declaración quedaría inválida. */
-    --font-display: var(--font-newsreader), Georgia, serif;
-    --font-sans: var(--font-inter), system-ui, sans-serif;
-    /* Serifa editorial del hero: la misma familia que los titulares. */
-    --font-serif: var(--font-newsreader), Georgia, serif;
-
-    /* ----------------------------------------------------------------------
-       Paleta base
-
-       Ningún fondo es blanco puro ni negro puro, y no es una decisión
-       estética sin más.
-
-       El blanco puro (#FFF) sobre una pantalla brillante produce más
-       deslumbramiento del necesario, y esta es una herramienta donde alguien
-       va a pasar horas revisando montos. El negro puro (#000) tiene el
-       problema inverso: contra texto claro genera un halo por dispersión que
-       cansa la vista, y en pantallas OLED provoca arrastre al hacer scroll.
-
-       Los dos fondos comparten temperatura CÁLIDA a propósito. La paleta de
-       acento ya es de destacador —naranjo y amarillo—, y un fondo neutro frío
-       peleaba con ella: el naranjo se veía sucio sobre gris azulado. Con un
-       papel y una tinta café, el acento se apoya sobre la misma familia
-       cromática en vez de contradecirla.
-       ---------------------------------------------------------------------- */
-    --color-ink: #14110f; /* tinta café: fondo en oscuro, texto en claro */
-    --color-paper: #faf7f2; /* papel cálido: fondo en claro */
-    --color-bone: #f1ebe1; /* papel sombreado: superficies elevadas en claro */
-    --color-cream: #f7f4ec; /* blanco crema: barra de navegacion */
-    --color-marker: #ff6a1a; /* naranjo destacador: acciones */
-    --color-marker-soft: #ff8642; /* naranjo desaturado para tema oscuro */
-    --color-highlight: #ffc53d; /* amarillo destacador: resaltado */
-    --color-graphite: #6e6459; /* gris cálido de apoyo */
-
-    /* El resto del estuche de destacadores. Naranjo y amarillo siguen siendo
-       acción y resaltado; estos dan variedad sin salir de la familia: todos
-       son tintas saturadas de destacador. Los componentes los consumen por
-       las variables --hl-* (sección 3), que se aclaran en tema oscuro. */
-    --color-mint: #14b386; /* verde destacador */
-    --color-pink: #ff4f8b; /* rosa destacador */
-    --color-sky: #2f8cff; /* celeste destacador */
-    --color-violet: #8b5cf6; /* lila destacador: lo que hace la IA */
-
-    /* Animaciones. Se declaran como tokens para poder usar animate-* en Tailwind. */
-    --animate-fade-up: fade-up 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
-
-    /* Movimiento sutil del panel. Duraciones y curva salen de los tokens de la
-       seccion MOVIMIENTO (mas abajo); aqui solo se componen en animate-*.
-       Solo opacity y transform: no provocan reflujo. Con "reducir movimiento"
-       el bloque global del final las deja en su estado final. */
-    /* Entrada de una zona de pantalla: fundido y subida corta. */
-    --animate-entrada: entrada var(--duracion-entrada) var(--curva-salida) both;
-    /* Fundido corto: tooltip, cruce de cifras, contenido de un desplegable. */
-    --animate-aparecer: aparecer var(--duracion-corta) var(--curva-salida) both;
-    /* Barra de un grafico que crece desde la base. */
-    --animate-barra: barra-crece var(--duracion-entrada) var(--curva-salida) both;
-    /* Entrada de una pantalla del panel (app/dashboard/template.tsx) y apertura
-       del panel del copiloto: los mismos fotogramas de "entrada", mas cortos.
-       Rellena solo hacia atras: al terminar no deja ningun transform puesto. */
-    --animate-pantalla: entrada var(--duracion-larga) var(--curva-salida) backwards;
-
-    /* Las transiciones de Tailwind (transition-colors y demas) heredan la
-       curva de salida de los tokens, en vez de la ease por omision. La
-       duracion por omision de Tailwind ya es 150ms: se fija al token. */
-    --default-transition-duration: var(--duracion-corta);
-    --default-transition-timing-function: var(--curva-salida);
-
-    /* Carrusel del login (components/login/CarruselLogin.tsx).
-       Van como tokens --animate-*: Tailwind v4 descarta los @keyframes de
-       @theme que ningun token referencia. Solo opacity y transform, que los
-       resuelve el compositor sin repintar. */
-
-    /* Aparicion con rebote corto: sellos y tarjetas flotantes. */
-    --animate-pop: pop 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
-
-    /* Relleno del segmento activo. Dura lo mismo que DURACION_MS de
-       CarruselLogin.tsx, que es quien cambia la diapositiva. */
-    --animate-carrusel: carrusel-avance 8s linear forwards;
-
-    /* Halo muy tenue que respira detras del boton del copiloto en la cabecera.
-       Solo opacity y scale; con "reducir movimiento" queda quieto y visible. */
-    --animate-brillo: brillo 4s ease-in-out infinite;
-
-    @keyframes brillo {
-        0%,
-        100% {
-            opacity: 0.15;
-            transform: scale(0.96);
-        }
-        50% {
-            opacity: 0.35;
-            transform: scale(1.04);
-        }
-    }
-
-    @keyframes pop {
-        0% {
-            opacity: 0;
-            transform: scale(0.7);
-        }
-        70% {
-            transform: scale(1.06);
-        }
-        100% {
-            opacity: 1;
-            transform: scale(1);
-        }
-    }
-
-    @keyframes carrusel-avance {
-        from {
-            transform: scaleX(0);
-        }
-        to {
-            transform: scaleX(1);
-        }
-    }
-
-    @keyframes fade-up {
-        from {
-            opacity: 0;
-            transform: translateY(1rem);
-        }
-        to {
-            opacity: 1;
-            transform: none;
-        }
-    }
-
-    @keyframes entrada {
-        from {
-            opacity: 0;
-            transform: translateY(0.5rem);
-        }
-        to {
-            opacity: 1;
-            transform: none;
-        }
-    }
-
-    @keyframes aparecer {
-        from {
-            opacity: 0;
-        }
-        to {
-            opacity: 1;
-        }
-    }
-
-    @keyframes barra-crece {
-        from {
-            transform: scaleY(0);
-        }
-        to {
-            transform: none;
-        }
-    }
-}
-
-/* ==========================================================================
-   MOVIMIENTO — duraciones y curva, definidas una sola vez.
-
-   Reglas: 150-250 ms para transiciones; hasta 400 ms solo para la entrada de
-   una pantalla y las barras de un grafico. Curva de salida suave (ease-out).
-   Se anima opacity, transform y color/borde/sombra; nunca `transition: all`
-   ni nada que mueva el layout. Las cifras contables no se animan: aparecen
-   exactas. Con prefers-reduced-motion todo queda sin movimiento (bloque del
-   final de este archivo).
-   ========================================================================== */
-:root {
-    --duracion-corta: 150ms;
-    --duracion-media: 200ms;
-    --duracion-larga: 250ms;
-    --duracion-entrada: 400ms;
-    --curva-salida: cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-/* ==========================================================================
-   3. SUPERFICIES SEMÁNTICAS
-   ==========================================================================
-   Estas variables cambian con el tema. Los componentes las consumen por rol
-   (fondo, texto, borde) en vez de por color literal, de modo que una sola
-   definición sirve para ambos temas.
-   ========================================================================== */
-:root {
-    --background: var(--color-paper);
-    --background-raised: var(--color-bone);
-    --foreground: var(--color-ink);
-    --foreground-muted: var(--color-graphite);
-    /* Los bordes se derivan de la tinta, no de un gris arbitrario: así toman
-       la misma temperatura cálida que el resto y no aparecen azulados sobre
-       el papel. */
-    --border-subtle: rgb(20 17 15 / 0.1);
-    --accent: var(--color-marker);
-    /* Naranjo para TEXTO sobre fondo claro: el naranjo puro da 2.7:1 y el mínimo
-       es 4.5 (este da 5.3:1 sobre --color-paper). Fondos, bordes y botones siguen
-       con --accent. */
-    --accent-text: #b93c0a;
-
-    /* Header: color plano blanco crema, sin transparencia ni desenfoque.
-       El mismo color en ambos temas, para que la barra sea un elemento
-       constante de la marca y no cambie de identidad al alternar el tema. */
-    /* Cristal crema. El alfa es lo que permite ver el contenido pasar por
-       detras; con un color opaco el efecto de vidrio desaparece. */
-    --header-surface: rgb(247 244 236 / 0.72);
-    --header-surface-top: rgb(255 253 248 / 0.86);
-    --header-border: rgb(20 17 15 / 0.07);
-    --header-sheen: rgb(255 255 255 / 0.65);
-    --header-ink: var(--color-ink);
-    --header-ink-muted: rgb(20 17 15 / 0.6);
-    --header-hover: rgb(20 17 15 / 0.05);
-    --header-divider: rgb(20 17 15 / 0.12);
-    --header-cta-bg: var(--color-ink);
-    --header-cta-ink: var(--color-cream);
-    /* Pastilla del item activo, tomada del mockup: en images/Header.png el
-       enlace vigente va dentro de una capsula de color suave y el resto son
-       texto plano. Aqui se usa el ambar de la paleta en lugar del lavanda. */
-    --header-pill-bg: rgb(255 197 61 / 0.4);
-    --header-pill-ink: var(--color-ink);
-    /* Boton secundario: contorno sin relleno, como el "Login" del mockup. */
-    --header-ghost-border: rgb(20 17 15 / 0.18);
-
-    /* ----------------------------------------------------------------------
-       Colores semanticos de estado
-
-       Son DELIBERADAMENTE distintos del acento. El naranjo de la paleta
-       significa "accion": es el color de los botones y los enlaces. Si ademas
-       significara "peligro", una alerta critica y un boton primario se
-       leerian igual, y el panel perderia justo la jerarquia que necesita
-       cuando algo va mal.
-
-       Van sesgados a calido —el rojo hacia el ladrillo, el verde hacia el
-       oliva— por la misma razon que el resto de la paleta: sobre el papel
-       calido, un rojo o un verde frios se ven como un cuerpo extrano.
-
-       Cada color trae su variante de fondo, siempre con alfa: asi la pastilla
-       se apoya sobre la superficie que tenga debajo sin necesidad de una
-       version por tema.
-       ---------------------------------------------------------------------- */
-    --critico: #b3261e;
-    --critico-bg: rgb(179 38 30 / 0.09);
-    --aviso: #8a6a00;
-    --aviso-bg: rgb(255 197 61 / 0.18);
-    --positivo: #2f6b4f;
-    --positivo-bg: rgb(47 107 79 / 0.1);
-    /* Fondo suave del naranja de marca (caja del ícono de una alerta informativa).
-       Con alfa, como los otros fondos: sirve en ambos temas. */
-    --accent-bg: rgb(255 106 26 / 0.1);
-
-    /* Superficie de tarjeta, un punto por encima del fondo. En claro es casi
-       blanco pero no llega a serlo; en oscuro se eleva hacia el cafe. */
-    --surface: #fffdfa;
-    --border-strong: rgb(20 17 15 / 0.18);
-
-    /* Barra lateral del panel. En claro es papel sombreado, un punto por
-       debajo del lienzo y separada por un filo: una barra casi negra sobre el
-       papel calido pesaba mas que el contenido. En oscuro sigue mas oscura
-       que el fondo (ver .dark). */
-    --sidebar-bg: var(--color-bone);
-    --sidebar-ink: var(--color-ink);
-    --sidebar-muted: var(--color-graphite);
-    --sidebar-hover: rgb(20 17 15 / 0.06);
-    --sidebar-borde: rgb(20 17 15 / 0.08);
-    /* Opcion activa: el naranjo de marca, oscurecido para llegar a 4,5:1 sobre su pildora. */
-    --sidebar-activo-ink: #9a3008;
-    --sidebar-activo-bg: rgb(255 106 26 / 0.12);
-
-    /* Vitrina del login (.login-vitrina). */
-    --vitrina-bg: var(--color-bone);
-    --vitrina-ink: var(--color-ink);
-    --vitrina-muted: rgb(20 17 15 / 0.85);
-    --vitrina-pista: rgb(20 17 15 / 0.12);
-    --vitrina-pasado: rgb(20 17 15 / 0.4);
-    --vitrina-brillo: 0.16;
-
-    /* Placeholder de los campos. Tinta con alfa, no --foreground-muted: el
-       gris calido al 60% sobre papel casi no se leia. */
-    --placeholder: rgb(20 17 15 / 0.6);
-
-    /* Estuche de destacadores por rol. Se usan como relleno, tinte o ícono,
-       nunca como color de texto sobre papel: a ese tamaño ninguno llega al
-       contraste mínimo. Sobre ellos el texto va en tinta. */
-    --hl-orange: var(--color-marker);
-    --hl-yellow: var(--color-highlight);
-    --hl-mint: var(--color-mint);
-    --hl-pink: var(--color-pink);
-    --hl-sky: var(--color-sky);
-    --hl-violet: var(--color-violet);
-
-    /* Intensidad de los halos de color de la landing. En oscuro sube: sobre
-       papel un halo fuerte ensucia, sobre tinta apenas se nota. */
-    --halo: 14%;
-}
-
-.dark {
-    --background: var(--color-ink);
-    /* Un paso por encima del fondo, hacia el café, no hacia el gris: elevar
-       una superficie desaturándola la haría parecer de otro material. */
-    --background-raised: #1e1a17;
-    /* Blanco roto cálido. El blanco puro sobre fondo oscuro produce halo por
-       dispersión y cansa en lecturas largas. */
-    --foreground: #f4f1ec;
-    --foreground-muted: #a8a099;
-    --border-subtle: rgb(255 255 255 / 0.12);
-    /* El naranjo puro vibra sobre negro; en oscuro se usa la versión suave. */
-    --accent: var(--color-marker-soft);
-    /* En oscuro el naranjo suave ya cumple (7.8:1 sobre --color-ink): mismo valor. */
-    --accent-text: var(--color-marker-soft);
-
-    /* El header conserva el crema tambien en tema oscuro: es un elemento
-       constante de la marca. Se ajustan los alfas para que el vidrio siga
-       leyendose sobre un fondo oscuro. */
-    --header-surface: rgb(247 244 236 / 0.82);
-    --header-surface-top: rgb(255 253 248 / 0.92);
-    --header-border: rgb(255 255 255 / 0.14);
-    --header-sheen: rgb(255 255 255 / 0.5);
-    --header-pill-bg: rgb(255 197 61 / 0.5);
-    --header-ghost-border: rgb(20 17 15 / 0.22);
-
-    /* Estados en tema oscuro.
-       Los tonos planos de arriba no sirven aqui: un rojo #b3261e sobre fondo
-       tinta queda por debajo del contraste minimo legible. Se aclaran y se
-       desaturan, que es lo mismo que ya hace el acento con --color-marker-soft. */
-    --critico: #ff8a7a;
-    --critico-bg: rgb(255 138 122 / 0.12);
-    --aviso: #ffc53d;
-    --aviso-bg: rgb(255 197 61 / 0.14);
-    --positivo: #7fc9a3;
-    --positivo-bg: rgb(127 201 163 / 0.12);
-
-    --surface: #1b1714;
-    --border-strong: rgb(255 255 255 / 0.2);
-
-    --sidebar-bg: #0f0c0a;
-    --sidebar-ink: #f0ece5;
-    --sidebar-muted: #968c81;
-    --sidebar-hover: rgb(255 255 255 / 0.06);
-    --sidebar-borde: transparent;
-    --sidebar-activo-ink: #ffd9c2;
-    --sidebar-activo-bg: rgb(255 106 26 / 0.16);
-
-    --vitrina-bg: #17130f;
-    --vitrina-ink: #ffffff;
-    --vitrina-muted: rgb(255 255 255 / 0.6);
-    --vitrina-pista: rgb(255 255 255 / 0.15);
-    --vitrina-pasado: rgb(255 255 255 / 0.45);
-    --vitrina-brillo: 0.22;
-
-    --placeholder: rgb(244 241 236 / 0.55);
-
-    /* Destacadores aclarados: los saturados de claro vibran sobre tinta. */
-    --hl-orange: var(--color-marker-soft);
-    --hl-mint: #3ddba8;
-    --hl-pink: #ff7aa8;
-    --hl-sky: #5aa8ff;
-    --hl-violet: #a78bfa;
-
-    --halo: 24%;
-}
-
-/* Paleta del copiloto (columna lateral y ventana en pantallas chicas). Parte de los mismos
-   valores del panel en cada tema, para que combine, y les suma un matiz: en
-   claro, el crema de la marca; en oscuro, un leve tono morado sobre el cafe.
-   Solo redefine variables por rol, asi que los componentes del chat no cambian.
-   Los valores base se repiten aqui porque una variable no puede leerse a si
-   misma al redefinirse. --copiloto-franja es la linea de color del flotante. */
-.copiloto-tema {
-    --surface: color-mix(in srgb, #fffdfa 65%, var(--color-cream));
-    --background-raised: var(--color-bone);
-    --accent: var(--color-marker);
-    --copiloto-franja: linear-gradient(90deg, var(--color-marker), var(--color-highlight));
-}
-
-/* Oscuro: el copiloto es negro, para que se lea como una pieza propia de
-   Finova y no como otra tarjeta del panel. Lo firman los colores de la marca
-   en baja intensidad: un resplandor naranjo arriba a la derecha y uno lila
-   (el color de "lo que hace la IA") abajo a la izquierda, y el borde de la
-   columna anclada en naranjo. Las burbujas suben hacia el cafe, no hacia el
-   gris, igual que el resto del tema oscuro. */
-.dark .copiloto-tema {
-    --background: #080708;
-    --surface: #0c0b0c;
-    --background-raised: #1b1613;
-    --border-subtle: rgb(255 255 255 / 0.09);
-    --foreground: #f4f1ec;
-    --foreground-muted: #a39b94;
-    --accent: var(--color-marker-soft);
-    --copiloto-franja: linear-gradient(90deg, var(--color-marker-soft), var(--hl-violet));
-}
-
-/* Solo en los paneles: en el boton de "Preguntar al copiloto" el resplandor no se leeria. */
-.dark .copiloto-tema:not(button) {
-    background-image:
-        radial-gradient(110% 45% at 100% 0%, rgb(255 134 66 / 0.11), transparent 70%),
-        radial-gradient(90% 40% at 0% 100%, rgb(167 139 250 / 0.08), transparent 70%);
-}
-
-.dark .copiloto-tema .copiloto-tablero {
-    border-color: rgb(255 134 66 / 0.22);
-}
-
-/* Sin esto, la regla de arriba (mas especifica) apagaria el borde de foco. */
-.dark .copiloto-tema .copiloto-tablero:focus-within {
-    border-color: var(--accent);
-}
-
-@media (min-width: 1024px) {
-    .dark .copiloto-tema.copiloto-anclado {
-        border-left-color: rgb(255 134 66 / 0.35);
-    }
-}
-
-/* Tema oscuro SOLO de la landing (app/page.tsx envuelve todo en .landing).
-   Un negro cálido más profundo que el del panel, para que los halos de color
-   tengan contra qué brillar. Va por :has() para que también lo tome el body;
-   la especificidad (0,2,0) le gana a .dark sin !important, y el panel y el
-   login conservan su tema. */
-.dark:has(.landing) {
-    --background: #0e0b09;
-    --background-raised: #17120f;
-    --surface: #1c1612;
-    --border-subtle: rgb(255 255 255 / 0.1);
-}
-
-/* Banda de tinta (sección "Qué es Finova"): oscura en ambos temas, así que
-   fija los valores de tema oscuro para todo lo que contiene. */
-.band-ink {
-    --foreground: #f4f1ec;
-    --foreground-muted: #b8afa6;
-    --border-subtle: rgb(255 255 255 / 0.12);
-    --hl-orange: var(--color-marker-soft);
-    --hl-mint: #3ddba8;
-    --hl-pink: #ff7aa8;
-    --hl-sky: #5aa8ff;
-    --hl-violet: #a78bfa;
-    color: var(--foreground);
-    background: var(--color-ink);
-}
-
-.dark .band-ink {
-    background: #17120f;
-}
-
-/* ==========================================================================
-   4. ESTILOS BASE
-   ========================================================================== */
-@layer base {
-    html {
-        scroll-behavior: smooth;
-        /* Margen al saltar a un ancla: el header de la landing es fijo, y sin
-           esto taparía el título de la sección de destino. */
-        scroll-padding-top: 5rem;
-    }
-
-    body {
-        background: var(--background);
-        color: var(--foreground);
-        font-family: var(--font-sans);
-        /* Red de seguridad contra el scroll horizontal. La causa siempre se
-           corrige en el elemento culpable —normalmente falta un min-w-0 en un
-           hijo de grid o flex—, pero esto evita que un descuido futuro rompa la
-           lectura en móvil. */
-        overflow-x: hidden;
-    }
-
-    /* Toda tabla del panel va dentro de un .overflow-x-auto. Sin `position: relative`
-       ahí, un .sr-only (absoluto) de la tabla —el "Acciones" de una cabecera, el
-       radio oculto de un selector— no queda recortado por el contenedor y estira
-       la página al ancho de la tabla: en móvil se ve un panel de ~750 px. */
-    .overflow-x-auto {
-        position: relative;
-    }
-
-    /* Foco visible y consistente en todo el sitio. Requisito de accesibilidad:
-       quien navega con teclado tiene que saber siempre dónde está parado. */
-    :focus-visible {
-        outline: 2px solid var(--accent);
-        outline-offset: 2px;
-        border-radius: 2px;
-    }
-
-    /* Hover suave en lo que se pulsa y en las filas de tabla. Solo propiedades
-       de color, borde y sombra (nada de `all`). Esta en @layer base: cualquier
-       utilidad transition-* de un componente la reemplaza. */
-    a,
-    button,
-    summary,
-    tr {
-        transition-property: color, background-color, border-color, text-decoration-color, box-shadow;
-        transition-duration: var(--duracion-corta);
-        transition-timing-function: var(--curva-salida);
-    }
-
-    /* Cifras tabulares para que los montos no bailen al cambiar de valor. */
-    .tabular {
-        font-variant-numeric: tabular-nums;
-    }
-
-    /* Impresion del libro diario: el papel no tiene barra lateral, cabecera
-       ni filtros. `.no-imprimir` marca los controles de pantalla; la barra y
-       la cabecera del panel son el aside y el header del layout. */
-    @media print {
-        aside,
-        header,
-        .no-imprimir {
-            display: none !important;
-        }
-
-        main {
-            max-width: none !important;
-            padding: 0 !important;
-        }
-    }
-}
-
-/* ==========================================================================
-   5. REVELADO AL HACER SCROLL
-   ==========================================================================
-   El componente Reveal solo cambia el atributo data-reveal; la transición la
-   hace CSS. Escribir un atributo evita un re-render de React por cada sección
-   que entra en pantalla.
-   ========================================================================== */
-@layer components {
-    /* <dialog> nativo (DialogoModal, popup de empresas, eliminar cuenta): entra
-       con fundido y un leve escalado, y su fondo (::backdrop) con fundido.
-       @starting-style da el estado de partida al abrirse; `display` y `overlay`
-       con allow-discrete mantienen el dialogo en la capa superior mientras
-       dura la salida (solo se ve si el dialogo sigue montado al cerrarse; los
-       que se desmontan al cerrar solo animan la entrada). */
-    dialog {
-        opacity: 0;
-        transform: scale(0.97);
-        transition:
-            opacity var(--duracion-media) var(--curva-salida),
-            transform var(--duracion-media) var(--curva-salida),
-            overlay var(--duracion-media) var(--curva-salida) allow-discrete,
-            display var(--duracion-media) allow-discrete;
-    }
-
-    dialog[open] {
-        opacity: 1;
-        transform: none;
-    }
-
-    @starting-style {
-        dialog[open] {
-            opacity: 0;
-            transform: scale(0.97);
-        }
-    }
-
-    /* Salida iniciada por useSalidaDeDialogo (Escape o clic en el fondo): se
-       funde mientras sigue abierto; el close() llega cuando termina. */
-    dialog[data-saliendo] {
-        opacity: 0;
-        transform: scale(0.97);
-    }
-
-    dialog::backdrop {
-        opacity: 0;
-        transition:
-            opacity var(--duracion-media) var(--curva-salida),
-            overlay var(--duracion-media) var(--curva-salida) allow-discrete,
-            display var(--duracion-media) allow-discrete;
-    }
-
-    dialog[open]::backdrop {
-        opacity: 1;
-    }
-
-    dialog[data-saliendo]::backdrop {
-        opacity: 0;
-    }
-
-    @starting-style {
-        dialog[open]::backdrop {
-            opacity: 0;
-        }
-    }
-
-    /* Esqueleto de carga con brillo que se desplaza. Solo transform (un
-       degradado que viaja por encima de un fondo quieto), no repinta ni mueve
-       nada. Con "reducir movimiento" el bloque global lo deja en el ultimo
-       fotograma, donde el brillo queda fuera de la caja: estatico. */
-    .esqueleto {
-        position: relative;
-        overflow: hidden;
-    }
-
-    .esqueleto::after {
-        content: "";
-        position: absolute;
-        inset: 0;
-        transform: translateX(-100%);
-        background: linear-gradient(
-            90deg,
-            transparent,
-            color-mix(in srgb, var(--foreground) 7%, transparent),
-            transparent
-        );
-        animation: brillo-esqueleto 1.8s var(--curva-salida) infinite;
-    }
-
-    /* Contenido de un <details> que aparece con fundido al abrirse. Si el
-       navegador no entiende algo de esto, el desplegable abre igual, sin
-       efecto. No se anima la altura: eso movería el layout. */
-    details[open] > .al-abrir {
-        animation: aparecer var(--duracion-media) var(--curva-salida) both;
-    }
-
-    /* Mensajes de estado (exito, error, aviso, validacion): al aparecer entran
-       con un fundido corto. Solo opacidad: la altura no salta con la animacion.
-       role="alert"/"status" ya los anuncia; los .sr-only no se ven y se omiten. */
-    :where([role="alert"], [role="status"]):not(.sr-only) {
-        animation: aparecer var(--duracion-corta) var(--curva-salida) both;
-    }
-
-    /* Boton con una accion en curso (aria-busy="true", puesto donde el componente
-       ya tiene su estado pendiente): un brillo fino cruza el boton. Es un
-       pseudo-elemento absoluto: no cambia el ancho ni el alto. */
-    button[aria-busy="true"] {
-        position: relative;
-        overflow: hidden;
-        cursor: progress;
-    }
-
-    button[aria-busy="true"]::after {
-        content: "";
-        position: absolute;
-        inset: 0;
-        pointer-events: none;
-        transform: translateX(-100%);
-        background: linear-gradient(
-            90deg,
-            transparent,
-            color-mix(in srgb, currentColor 22%, transparent),
-            transparent
-        );
-        animation: brillo-esqueleto 1.4s var(--curva-salida) infinite;
-    }
-    /* ----------------------------------------------------------------------
-       BARRA DE NAVEGACION
-       ----------------------------------------------------------------------
-       Vidrio crema de ancho completo, FIJO arriba. Es fixed y no sticky a
-       proposito: al achicarse con el scroll, un header sticky cambia la
-       altura del documento, el navegador compensa el scroll (scroll
-       anchoring), el centinela vuelve a verse y el header parpadea entre
-       grande y chico. Fixed no ocupa espacio, asi que no hay nada que
-       compensar; el hero reserva su alto con padding.
-       ---------------------------------------------------------------------- */
-    .site-header-bar {
-        position: fixed;
-        inset-inline: 0;
-        top: 0;
-
-        /* Capa 1 - el vidrio.
-           Un degradado vertical, mas opaco arriba que abajo, imita como la luz
-           entra por el canto superior de una lamina de cristal. Un color plano
-           se ve como una barra pintada; el degradado se ve como vidrio. */
-        background: linear-gradient(
-            to bottom,
-            var(--header-surface-top),
-            var(--header-surface)
-        );
-
-        /* Capa 2 - la refraccion.
-           blur difumina lo que pasa por detras; saturate compensa el lavado de
-           color que produce el propio desenfoque, y sin el el vidrio se ve
-           grisaceo.
-
-           El prefijo va PRIMERO a proposito: con el orden inverso Lightning
-           CSS (el compilador de Tailwind v4) descarta la version sin prefijo,
-           y Chrome/Edge ignoran -webkit-backdrop-filter: el vidrio quedaba
-           sin desenfoque y el texto de la pagina se leia a traves del header. */
-        -webkit-backdrop-filter: blur(20px) saturate(190%);
-        backdrop-filter: blur(20px) saturate(190%);
-
-        border-bottom: 1px solid var(--header-border);
-
-        /* Capa 3 - el volumen.
-           La sombra interior superior es el brillo del canto; la exterior
-           despega la barra de la pagina. */
-        box-shadow:
-            inset 0 1px 0 var(--header-sheen),
-            0 1px 24px rgb(0 0 0 / 0.06);
-    }
-
-    /* Capa 4 - el filo inferior.
-       Una linea de un pixel que se desvanece hacia los extremos: es el detalle
-       que separa un vidrio bien hecho de un rectangulo translucido. Va en un
-       pseudoelemento para no gastar un div en decoracion. */
-    .site-header-bar::after {
-        content: "";
-        position: absolute;
-        inset-inline: 0;
-        bottom: -1px;
-        height: 1px;
-        background: linear-gradient(
-            to right,
-            transparent,
-            var(--accent) 22%,
-            var(--accent) 78%,
-            transparent
-        );
-        opacity: 0.32;
-        pointer-events: none;
-    }
-
-    /* Sin soporte de backdrop-filter (navegadores antiguos), el fondo se vuelve
-       opaco: un vidrio sin desenfoque deja el texto de la pagina asomando
-       detras del header y lo hace ilegible. */
-    @supports not (backdrop-filter: blur(1px)) {
-        .site-header-bar {
-            background: var(--color-cream);
-        }
-    }
-
-    /* Nombre "Finova" que se pliega hacia el logo al hacer scroll.
-       HeaderScroll.tsx pone data-compact="true" en el header; cada letra
-       lleva --i (0-5). Al plegarse sale primero la ultima letra, de derecha a
-       izquierda; al desplegarse vuelven en orden inverso, desde la F. */
-    .wordmark-letter {
-        display: inline-block;
-        max-width: 1em;
-        transition:
-            max-width 0.45s cubic-bezier(0.16, 1, 0.3, 1),
-            opacity 0.3s ease,
-            transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
-        transition-delay: calc(var(--i) * 35ms);
-    }
-
-    [data-compact="true"] .wordmark-letter {
-        max-width: 0;
-        opacity: 0;
-        transform: translateX(-0.4em);
-        transition-delay: calc((5 - var(--i)) * 35ms);
-    }
-
-    /* ----------------------------------------------------------------------
-       PANEL DE VIDRIO
-       ----------------------------------------------------------------------
-       Version neutra del glassmorfismo del header: sigue el color de fondo del
-       tema en vez de invertirlo. Se usa en las maquetas de pantalla y en la
-       secuencia de procesos.
-       ---------------------------------------------------------------------- */
-    .glass-panel {
-        background: color-mix(in srgb, var(--background) 72%, transparent);
-        border: 1px solid var(--border-subtle);
-        /* Prefijo primero: ver la nota de .site-header-bar. */
-        -webkit-backdrop-filter: blur(12px) saturate(150%);
-        backdrop-filter: blur(12px) saturate(150%);
-        box-shadow: 0 4px 24px rgb(0 0 0 / 0.06);
-    }
-
-    /* ----------------------------------------------------------------------
-       COPILOTO IA: TABLERO PARA ESCRIBIR
-       ----------------------------------------------------------------------
-       .copiloto-tablero es el tablero donde se escribe la pregunta: flota
-       sobre los mensajes con el fondo al 30% de opacidad y un desenfoque
-       suave, para que lo de atras se adivine sin estorbar la lectura. Si el
-       texto perdiera contraste, se sube el desenfoque o la saturacion, no la
-       opacidad.
-
-       Prefijo primero: ver la nota de .site-header-bar.
-       ---------------------------------------------------------------------- */
-    .copiloto-tablero {
-        background: color-mix(in srgb, var(--surface) 30%, transparent);
-        border: 1px solid color-mix(in srgb, var(--foreground) 14%, transparent);
-        border-radius: 16px;
-        -webkit-backdrop-filter: blur(14px) saturate(140%);
-        backdrop-filter: blur(14px) saturate(140%);
-        box-shadow: 0 8px 28px rgb(0 0 0 / 0.12);
-    }
-
-    /* El foco se marca en el tablero completo: el cuadro de texto no tiene borde propio. */
-    .copiloto-tablero:focus-within {
-        border-color: var(--accent);
-    }
-
-    /* Sin desenfoque (navegador antiguo) o con "reducir transparencia", fondo
-       solido: un vidrio sin desenfoque deja el texto de atras asomando. */
-    @supports not (backdrop-filter: blur(1px)) {
-        .copiloto-tablero {
-            background: var(--surface);
-        }
-    }
-
-    @media (prefers-reduced-transparency: reduce) {
-        .copiloto-tablero {
-            background: var(--surface);
-            -webkit-backdrop-filter: none;
-            backdrop-filter: none;
-        }
-    }
-
-    /* ----------------------------------------------------------------------
-       PANEL DEL CARRUSEL DEL LOGIN
-       ----------------------------------------------------------------------
-       Sigue el tema: papel calido en claro, tinta cafe en oscuro, siempre con
-       un brillo de destacador naranjo y otro amarillo. Los colores salen de
-       las variables --vitrina-* (seccion 3). Estatico: no cuesta nada tras el
-       primer pintado.
-       ---------------------------------------------------------------------- */
-    .login-vitrina {
-        color: var(--vitrina-ink);
-        background:
-            radial-gradient(circle at 50% 18%, rgb(255 106 26 / var(--vitrina-brillo)), transparent 55%),
-            radial-gradient(circle at 100% 100%, rgb(255 197 61 / var(--vitrina-brillo)), transparent 45%),
-            var(--vitrina-bg);
-    }
-
-    [data-reveal] {
-        opacity: 0;
-        transform: translateY(1.25rem);
-        transition:
-            opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
-            transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    [data-reveal="true"] {
-        opacity: 1;
-        transform: none;
-    }
-
-    /* Secciones de la landing bajo el hero: el navegador no las maqueta ni
-       las pinta hasta que se acercan a la pantalla (medido: el layout de la
-       carga baja casi a la mitad). `auto` en el tamaño intrínseco recuerda el
-       alto real una vez pintadas, así el scroll de vuelta no salta. */
-    .landing main > [data-reveal] {
-        content-visibility: auto;
-        contain-intrinsic-size: auto 900px;
-    }
-}
-
-/* ==========================================================================
-   5b. ANIMACIONES DE LA LANDING
-   ==========================================================================
-   Fuera de @theme a propósito: Tailwind v4 descarta los @keyframes de @theme
-   que ningún token --animate-* referencia, y estos se usan desde style inline.
-
-   Solo se animan propiedades que compone la GPU (opacity, translate, scale,
-   transform). Nada de clip-path, mask, width ni filtros: esas repintan en
-   cada fotograma en el hilo principal.
-
-   DEMO DEL HERO (components/landing/HeroDemo.tsx)
-   Ciclo de 16 s; los porcentajes son de ese ciclo (1 s = 6,25%). Dos tipos:
-   - De estado (demo-camera, demo-empty, demo-select, demo-in-*, demo-window,
-     demo-chip-out): sus instantes van dentro del keyframe y corren sin
-     retraso. Todo se reinicia junto entre 13,5 y 14 s (84,4–87,5%), oculto
-     detrás de la cortina del cierre.
-   - Cierre (demo-curtain, demo-rise-*): a los 12,2 s una cortina sube desde
-     abajo, aparece "Finova" con su lema y a los 15,2 s la cortina sigue hacia
-     arriba y descubre el dashboard ya reiniciado.
-   - De gesto (demo-tap, demo-ripple, demo-press, demo-focus): empiezan en
-     0% y se ubican en el ciclo con animation-delay.
-
-   Regla para movimiento reducido: el estilo BASE de cada elemento es su
-   estado final (dashboard completo, sin cursor ni anillos). Los keyframes
-   solo lo esconden o lo mueven, así que con la animación anulada (sección 6)
-   todo queda completo y quieto.
-
-   Se anima `translate` y `scale`, no `transform`, para no pisar las
-   transformaciones propias de cada elemento. La cámara y las barras de los
-   capítulos usan `transform` porque no tienen otras.
-   ========================================================================== */
-
-/* Cámara: general → bandeja (desde su borde, x = 13 em) → editor arriba →
-   editor abajo → general.
-   Escala 1,6 sobre un lienzo de 80 x 46 em, con origen arriba a la izquierda:
-   translate = -(esquina del encuadre) x 1,6. */
-@keyframes demo-camera {
-    0%,
-    9.4% {
-        transform: none;
-    }
-    16.3%,
-    21.3% {
-        transform: translate(-20.8em, -4.8em) scale(1.6);
-    }
-    28.8%,
-    41.3% {
-        transform: translate(-48em, -4.8em) scale(1.6);
-    }
-    47.5%,
-    62.5% {
-        transform: translate(-48em, -22.4em) scale(1.6);
-    }
-    70%,
-    76.25% {
-        transform: none;
-    }
-    /* Retrocede al 94% centrado: translate = (1 - 0,94) x centro (40, 23). */
-    80.6%,
-    84.4% {
-        transform: translate(2.4em, 1.38em) scale(0.94);
-    }
-    84.5%,
-    100% {
-        transform: none;
-    }
-}
-
-/* Editor vacío, hasta que se elige la factura (base: opacity 0). */
-@keyframes demo-empty {
-    0%,
-    22.5% {
-        opacity: 1;
-    }
-    25%,
-    84.4% {
-        opacity: 0;
-    }
-    87.5%,
-    100% {
-        opacity: 1;
-    }
-}
-
-/* Fila seleccionada tras el clic de los 3,2 s. */
-@keyframes demo-select {
-    0%,
-    19.5% {
-        opacity: 0;
-    }
-    21%,
-    84.4% {
-        opacity: 1;
-    }
-    87.5%,
-    100% {
-        opacity: 0;
-    }
-}
-
-/* Entradas de estado: aparecen en su instante y se quedan hasta el reinicio.
-   a 4,2 s copiloto y campos · b 6,0 s línea 1 · c 6,5 s línea 2 y total debe
-   d 7,6 s línea 3, total haber y "Cuadrado" · e 9,9 s aviso de contabilizado
-   f 10,6 s la fila pasa a "Contabilizado". */
-@keyframes demo-in-a {
-    0%,
-    24.75% {
-        opacity: 0;
-        translate: 0 0.5em;
-    }
-    26.25%,
-    84.4% {
-        opacity: 1;
-        translate: none;
-    }
-    87.5%,
-    100% {
-        opacity: 0;
-        translate: none;
-    }
-}
-
-@keyframes demo-in-b {
-    0%,
-    36% {
-        opacity: 0;
-        translate: 0 0.5em;
-    }
-    37.5%,
-    84.4% {
-        opacity: 1;
-        translate: none;
-    }
-    87.5%,
-    100% {
-        opacity: 0;
-        translate: none;
-    }
-}
-
-@keyframes demo-in-c {
-    0%,
-    39.1% {
-        opacity: 0;
-        translate: 0 0.5em;
-    }
-    40.6%,
-    84.4% {
-        opacity: 1;
-        translate: none;
-    }
-    87.5%,
-    100% {
-        opacity: 0;
-        translate: none;
-    }
-}
-
-@keyframes demo-in-d {
-    0%,
-    46% {
-        opacity: 0;
-        translate: 0 0.5em;
-    }
-    47.5%,
-    84.4% {
-        opacity: 1;
-        translate: none;
-    }
-    87.5%,
-    100% {
-        opacity: 0;
-        translate: none;
-    }
-}
-
-@keyframes demo-in-e {
-    0%,
-    60.4% {
-        opacity: 0;
-        translate: 0 0.5em;
-    }
-    61.9%,
-    84.4% {
-        opacity: 1;
-        translate: none;
-    }
-    87.5%,
-    100% {
-        opacity: 0;
-        translate: none;
-    }
-}
-
-@keyframes demo-in-f {
-    0%,
-    64.75% {
-        opacity: 0;
-        translate: 0 0.5em;
-    }
-    66.25%,
-    84.4% {
-        opacity: 1;
-        translate: none;
-    }
-    87.5%,
-    100% {
-        opacity: 0;
-        translate: none;
-    }
-}
-
-/* "Descuadre", solo entre la línea 2 y la 3 (base: opacity 0). */
-@keyframes demo-window {
-    0%,
-    39.1% {
-        opacity: 0;
-    }
-    40.6%,
-    46% {
-        opacity: 1;
-    }
-    47.5%,
-    100% {
-        opacity: 0;
-    }
-}
-
-/* "Por clasificar" se apaga al contabilizar (base: opacity 0). */
-@keyframes demo-chip-out {
-    0%,
-    64.75% {
-        opacity: 1;
-    }
-    66.25%,
-    84.4% {
-        opacity: 0;
-    }
-    87.5%,
-    100% {
-        opacity: 1;
-    }
-}
-
-/* Cursor: entra en diagonal, llega al 12% (1,92 s), hace clic y se va. */
-@keyframes demo-tap {
-    0% {
-        opacity: 0;
-        translate: 4em 3em;
-        scale: 1;
-    }
-    4% {
-        opacity: 1;
-    }
-    12% {
-        translate: none;
-        scale: 1;
-    }
-    13% {
-        scale: 0.85;
-    }
-    14.5% {
-        scale: 1;
-    }
-    20% {
-        opacity: 1;
-        translate: none;
-    }
-    24%,
-    100% {
-        opacity: 0;
-        translate: 0.6em 0.4em;
-    }
-}
-
-/* Onda del clic. */
-@keyframes demo-ripple {
-    0% {
-        opacity: 0.45;
-        scale: 0.3;
-    }
-    5%,
-    100% {
-        opacity: 0;
-        scale: 1.8;
-    }
-}
-
-/* Botón que se hunde con el clic. */
-@keyframes demo-press {
-    0%,
-    100% {
-        scale: 1;
-    }
-    1.5% {
-        scale: 0.93;
-    }
-    4% {
-        scale: 1;
-    }
-}
-
-/* Anillo de foco con su etiqueta: ~2 s visible. */
-@keyframes demo-focus {
-    0% {
-        opacity: 0;
-        scale: 1.06;
-    }
-    3%,
-    13% {
-        opacity: 1;
-        scale: 1;
-    }
-    16%,
-    100% {
-        opacity: 0;
-        scale: 1;
-    }
-}
-
-/* Cierre: la cortina sube desde abajo (12,2–12,9 s), se queda mientras
-   aparece la marca y sigue hacia arriba (15,2–15,9 s). Es la técnica de
-   "cortina" de transitions.dev: mover un panel con translate se compone en
-   GPU, mientras que una máscara animada repintaría en cada fotograma.
-   Base: fuera de cuadro, abajo. */
-@keyframes demo-curtain {
-    0%,
-    76.25% {
-        translate: 0 100%;
-    }
-    80.6%,
-    95% {
-        translate: none;
-    }
-    99.4%,
-    100% {
-        translate: 0 -100%;
-    }
-}
-
-/* Texto que sube desde detrás de su línea (envoltorio con overflow hidden):
-   1 la marca, 2 el lema, un poco después. Salen junto con la cortina. */
-@keyframes demo-rise-1 {
-    0%,
-    80.6% {
-        translate: 0 110%;
-    }
-    83.1%,
-    100% {
-        translate: none;
-    }
-}
-
-@keyframes demo-rise-2 {
-    0%,
-    81.9% {
-        translate: 0 110%;
-    }
-    84.4%,
-    100% {
-        translate: none;
-    }
-}
-
-/* Brillo del esqueleto de carga (.esqueleto). */
-@keyframes brillo-esqueleto {
-    from {
-        transform: translateX(-100%);
-    }
-    to {
-        transform: translateX(100%);
-    }
-}
-
-/* Entrada del hero: corta y con poco recorrido, para que acompañe la carga
-   sin hacerla esperar. */
-@keyframes soft-in {
-    from {
-        opacity: 0;
-        translate: 0 0.375rem;
-    }
-    to {
-        opacity: 1;
-        translate: none;
-    }
-}
-
-/* Carrusel de módulos. Recorre exactamente la mitad del contenido, porque la
-   lista se renderiza duplicada: al llegar al 50% el fotograma es idéntico al
-   inicial y el bucle no tiene costura visible. */
-@keyframes marquee-scroll {
-    from {
-        transform: translateX(0);
-    }
-    to {
-        transform: translateX(-50%);
-    }
-}
-
-/* ==========================================================================
-   6. MOVIMIENTO REDUCIDO
-   ==========================================================================
-   Quien activa "reducir movimiento" en su sistema suele hacerlo por trastornos
-   vestibulares o sensibilidad al movimiento: para esas personas la animación no
-   es un adorno, es un síntoma.
-
-   El !important en opacity es deliberado y no es pereza: si el revelado quedara
-   en opacity 0 sin animación que lo suba, el contenido sería invisible. Ante la
-   duda, siempre visible.
-   ========================================================================== */
-@media (prefers-reduced-motion: reduce) {
-    html {
-        scroll-behavior: auto;
-    }
-
-    *,
-    *::before,
-    *::after {
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-        /* Sin esto, lo que entra con retraso (y fill: both) quedaría
-           invisible durante el retraso aunque no haya animación. */
-        animation-delay: 0s !important;
-        transition-duration: 0.01ms !important;
-        transition-delay: 0s !important;
-        scroll-behavior: auto !important;
-    }
-
-    [data-reveal] {
-        opacity: 1 !important;
-        transform: none !important;
-    }
-
-    /* Excepcion: la barra de progreso del carrusel del login. Es un relleno
-       lineal y fino, no un desplazamiento que maree, y sin ella no se sabe
-       cuando cambia la diapositiva. Gana al selector * por especificidad. */
-    [data-progreso-carrusel] {
-        animation-duration: 8s !important;
-    }
-}
+@media (max-height: 740px) { .login-contenido { zoom: 0.93; } }
+@media (max-height: 680px) { .login-contenido { zoom: 0.85; } }
+@media (max-height: 620px) { .login-contenido { zoom: 0.77; } }
+@media (max-height: 560px) { .login-contenido { zoom: 0.69; } }
+@media (max-height: 500px) { .login-contenido { zoom: 0.61; } }
+@media (max-height: 440px) { .login-contenido { zoom: 0.53; } }

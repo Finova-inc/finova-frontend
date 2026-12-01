@@ -95,7 +95,7 @@ export default async function F29Page({ searchParams }: { searchParams: Promise<
     const encabezado = (
         <Encabezado
             titulo="Formulario F29"
-            descripcion="Propuesta de declaración mensual de IVA y retenciones, armada con los documentos del SII que importaste. Finova no declara ni paga: tú la revisas, la apruebas y la presentas en sii.cl."
+            descripcion="Finova no declara ni paga: tú la revisas, la apruebas y la presentas en sii.cl."
             acciones={<BotonImprimir />}
         />
     );
@@ -139,7 +139,7 @@ export default async function F29Page({ searchParams }: { searchParams: Promise<
                     {/* En papel no se ve el selector: el mes va escrito. */}
                     <span className="hidden text-[14px] font-semibold capitalize print:inline">{datos.nombre}</span>
                 </div>
-                <p className="text-[12.5px] text-[var(--foreground-muted)]">
+                <p className="text-[13px] text-[var(--foreground-muted)]">
                     Vence el <span className="font-medium text-[var(--foreground)]">{diaDelVencimiento(datos.vencimiento.con_pago_internet)}</span>{" "}
                     pagando por internet · sin pago, el {diaDelVencimiento(datos.vencimiento.sin_pago)}
                 </p>
@@ -176,7 +176,7 @@ export default async function F29Page({ searchParams }: { searchParams: Promise<
             ) : null}
 
             <div className="@container">
-                <div className="grid grid-cols-2 gap-3 @3xl:grid-cols-4">
+                <div className="grid grid-cols-2 gap-3 @3xl:grid-cols-[1fr_1fr_1fr_1.35fr]">
                     <Indicador titulo="IVA débito fiscal · 538" valor={formatearCLP(totales.debitos)} nota={`${datos.documentos.ventas} ventas del RCV`} />
                     <Indicador
                         titulo="IVA crédito fiscal · 537"
@@ -273,7 +273,7 @@ export default async function F29Page({ searchParams }: { searchParams: Promise<
             <Panel sinRelleno>
                 <div className="px-5 pt-4">
                     <PanelCabecera titulo="Cruce con la contabilidad" nota="Primero contabilidad, después tributación" />
-                    <p className="mt-1 text-[12.5px] text-[var(--foreground-muted)]">
+                    <p className="mt-1 text-[13px] text-[var(--foreground-muted)]">
                         El IVA que se declara tiene que estar registrado en el libro mayor del mes. Mientras los documentos no
                         se contabilicen, no va a cuadrar.
                     </p>

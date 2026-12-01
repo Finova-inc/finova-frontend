@@ -23,7 +23,7 @@ export function BotonExportarNotas({
                 Exportar a PDF
             </Boton>
             {aviso ? (
-                <div role="alert" className="max-w-md rounded-lg border border-[var(--aviso)] bg-[var(--surface)] p-3 text-left text-[12.5px]">
+                <div role="alert" className="max-w-md rounded-lg border border-[var(--aviso)] bg-[var(--surface)] p-3 text-left text-[13px]">
                     <p className="font-semibold">Antes de exportar</p>
                     {vacias.length > 0 ? (
                         <>

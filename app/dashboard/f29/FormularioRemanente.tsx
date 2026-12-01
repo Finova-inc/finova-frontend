@@ -20,7 +20,7 @@ function MarcaUtm({ valor, sugerida }: { readonly valor: string; readonly sugeri
     if (!marca) return null;
     return (
         <p
-            className={`text-[11.5px] ${marca.tipo === "sugerida" ? "text-[var(--positivo)]" : "text-[var(--foreground-muted)]"}`}
+            className={`text-[12px] ${marca.tipo === "sugerida" ? "text-[var(--positivo)]" : "text-[var(--foreground-muted)]"}`}
             role={marca.tipo === "sin-sugerencia" ? "status" : undefined}
         >
             {marca.texto}
@@ -78,7 +78,7 @@ export function FormularioRemanente({
         <form onSubmit={guardar} className="no-imprimir flex flex-col gap-3 text-[13px]">
             <div className="grid gap-3 sm:grid-cols-3">
                 <div className="flex flex-col gap-1.5">
-                    <label htmlFor={`${id}-rem`} className="text-[12.5px] font-medium text-[var(--foreground-muted)]">
+                    <label htmlFor={`${id}-rem`} className="text-[13px] font-medium text-[var(--foreground-muted)]">
                         Remanente de {mesAnterior} (código 77)
                     </label>
                     <input
@@ -91,7 +91,7 @@ export function FormularioRemanente({
                     />
                 </div>
                 <div className="flex flex-col gap-1.5">
-                    <label htmlFor={`${id}-utm-ant`} className="text-[12.5px] font-medium text-[var(--foreground-muted)]">
+                    <label htmlFor={`${id}-utm-ant`} className="text-[13px] font-medium text-[var(--foreground-muted)]">
                         UTM de {mesAnterior}
                     </label>
                     <input
@@ -105,7 +105,7 @@ export function FormularioRemanente({
                     <MarcaUtm valor={utmAnterior} sugerida={utmSugerida.anterior} />
                 </div>
                 <div className="flex flex-col gap-1.5">
-                    <label htmlFor={`${id}-utm-act`} className="text-[12.5px] font-medium text-[var(--foreground-muted)]">
+                    <label htmlFor={`${id}-utm-act`} className="text-[13px] font-medium text-[var(--foreground-muted)]">
                         UTM de {mesActual}
                     </label>
                     <input
@@ -120,7 +120,7 @@ export function FormularioRemanente({
                 </div>
             </div>
 
-            <p className="text-[12.5px] text-[var(--foreground-muted)]">
+            <p className="text-[13px] text-[var(--foreground-muted)]">
                 {sugerido !== null ? (
                     <>
                         El F29 aprobado de {mesAnterior} dejó un remanente de{" "}
@@ -143,10 +143,10 @@ export function FormularioRemanente({
                 <Boton type="submit" variante="neutro" aria-busy={enCurso} disabled={enCurso}>
                     {enCurso ? "Guardando…" : "Guardar remanente"}
                 </Boton>
-                {estado.ok ? <span className="text-[12.5px] text-[var(--positivo)]">Guardado. La propuesta se recalculó.</span> : null}
+                {estado.ok ? <span className="text-[13px] text-[var(--positivo)]">Guardado. La propuesta se recalculó.</span> : null}
             </div>
             <Presencia mostrar={Boolean(estado.errores && estado.errores.length > 0)}>
-                <p role="alert" className="text-[12.5px] text-[var(--critico)]">
+                <p role="alert" className="text-[13px] text-[var(--critico)]">
                     {estado.errores?.join(" ")}
                 </p>
             </Presencia>

@@ -74,7 +74,7 @@ export function TablasMetricas({ metricas }: { readonly metricas: MetricasCopilo
                         </tr>
                     ))}
                 </Tabla>
-                <p className="border-t border-[var(--border-subtle)] px-4 py-2.5 text-[12.5px] text-[var(--foreground-muted)]">
+                <p className="border-t border-[var(--border-subtle)] px-4 py-2.5 text-[13px] text-[var(--foreground-muted)]">
                     {valoradas === 0
                         ? "Sin valoraciones todavía"
                         : `Valoraciones: ${utiles} ${utiles === 1 ? "útil" : "útiles"} · ${no_utiles} no ${
@@ -104,7 +104,7 @@ export function TablasMetricas({ metricas }: { readonly metricas: MetricasCopilo
                     nota="Sin RUT ni usuario; se borran a los 90 días. Sirven para armar casos de preguntas-esperadas.json"
                 />
                 {metricas.preguntas_no_utiles.length === 0 ? (
-                    <p className="px-4 py-3 text-[12.5px] text-[var(--foreground-muted)]">Ninguna este mes.</p>
+                    <p className="px-4 py-3 text-[13px] text-[var(--foreground-muted)]">Ninguna este mes.</p>
                 ) : (
                     <Tabla cabeceras={["Fecha", "Pregunta", "Consultó"]}>
                         {metricas.preguntas_no_utiles.map((p, i) => (
@@ -145,7 +145,7 @@ export function TablasMetricas({ metricas }: { readonly metricas: MetricasCopilo
                         <tr key={`${u.etiqueta}`} className="border-b border-[var(--border-subtle)] last:border-0">
                             <td className={CELDA}>
                                 {u.etiqueta}
-                                <span className="block text-[11.5px] text-[var(--foreground-muted)]">{u.razon_social}</span>
+                                <span className="block text-[12px] text-[var(--foreground-muted)]">{u.razon_social}</span>
                             </td>
                             <td className={`${CELDA} text-right`}>{formatearUsd(u.costo_micro_usd)}</td>
                             <td className={`${CELDA} text-right`}>{u.preguntas}</td>

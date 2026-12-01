@@ -26,12 +26,12 @@ import { Aviso } from "../core-contable/partes";
    ========================================================================== */
 
 const ENLACE = "text-[var(--accent-text)] underline-offset-4 hover:underline";
-const TITULO_DE_BLOQUE = "text-[10.5px] font-semibold uppercase tracking-[0.07em] text-[var(--foreground-muted)]";
+const TITULO_DE_BLOQUE ="text-[12px] font-semibold text-[var(--foreground-muted)]";
 
 function Dato({ titulo, children, ancho = false }: { readonly titulo: string; readonly children: ReactNode; readonly ancho?: boolean }) {
     return (
         <div className={`min-w-0 ${ancho ? "sm:col-span-2" : ""}`}>
-            <dt className="text-[10.5px] font-semibold uppercase tracking-[0.07em] text-[var(--foreground-muted)]">{titulo}</dt>
+            <dt className="text-[12px] font-semibold text-[var(--foreground-muted)]">{titulo}</dt>
             <dd className="mt-0.5 break-words">{children}</dd>
         </div>
     );
@@ -41,7 +41,7 @@ function Dato({ titulo, children, ancho = false }: { readonly titulo: string; re
 function MiniTabla({ entrada }: { readonly entrada: Extract<Entrada, { tipo: "tabla" }> }) {
     return (
         <div className="mt-1 overflow-x-auto">
-            <table className="w-full min-w-[20rem] border-collapse text-left text-[12.5px]">
+            <table className="w-full min-w-[20rem] border-collapse text-left text-[13px]">
                 <caption className="sr-only">{entrada.etiqueta}</caption>
                 <thead>
                     <tr>
@@ -128,7 +128,7 @@ function DetalleTecnico({ grupos }: { readonly grupos: readonly { readonly titul
     if (conDatos.length === 0) return null;
     return (
         <details className="mt-5 rounded-lg border border-[var(--border-subtle)]">
-            <summary className="cursor-pointer rounded-lg px-3 py-2 text-[12.5px] font-medium text-[var(--foreground-muted)] hover:text-[var(--foreground)]">
+            <summary className="cursor-pointer rounded-lg px-3 py-2 text-[13px] font-medium text-[var(--foreground-muted)] hover:text-[var(--foreground)]">
                 Detalle técnico
             </summary>
             <div className="al-abrir border-t border-[var(--border-subtle)] px-3 py-3">
@@ -136,7 +136,7 @@ function DetalleTecnico({ grupos }: { readonly grupos: readonly { readonly titul
                 {conDatos.map((grupo) => (
                     <div key={grupo.titulo ?? "tecnico"} className="mt-3">
                         {grupo.titulo ? <h4 className={TITULO_DE_BLOQUE}>{grupo.titulo}</h4> : null}
-                        <dl className="mt-2 grid gap-x-6 gap-y-2 text-[12.5px] sm:grid-cols-2">
+                        <dl className="mt-2 grid gap-x-6 gap-y-2 text-[13px] sm:grid-cols-2">
                             {grupo.filas.map((fila) => (
                                 <Dato key={fila.etiqueta} titulo={fila.etiqueta}>
                                     <span className="font-mono text-[12px]">{fila.valor}</span>

@@ -89,7 +89,7 @@ export function SimuladorIa({
                         className={CAMPO}
                     />
                     {usuariosValidos === null && (
-                        <p id="sim-usuarios-ayuda" className="mt-1 text-[11.5px] text-[var(--critico)]">
+                        <p id="sim-usuarios-ayuda" className="mt-1 text-[12px] text-[var(--critico)]">
                             Un número entero entre 1 y 10.000.
                         </p>
                     )}
@@ -132,7 +132,7 @@ export function SimuladorIa({
                         className={CAMPO}
                     />
                     {precioValido === null && (
-                        <p id="sim-precio-ayuda" className="mt-1 text-[11.5px] text-[var(--critico)]">
+                        <p id="sim-precio-ayuda" className="mt-1 text-[12px] text-[var(--critico)]">
                             Pesos enteros, por ejemplo 49900.
                         </p>
                     )}
@@ -156,7 +156,7 @@ export function SimuladorIa({
                     <dt className="text-[12px] text-[var(--foreground-muted)]">La IA se lleva</dt>
                     <dd className="font-display text-[20px] font-semibold tabular-nums">{resultado.porcentajeIa}</dd>
                 </div>
-                <p className="text-[11.5px] text-[var(--foreground-muted)]">
+                <p className="text-[12px] text-[var(--foreground-muted)]">
                     {costoPorPreguntaMicroUsd !== null
                         ? `Con el costo medido este mes: ${formatearUsd(costoPorPreguntaMicroUsd)} por pregunta.`
                         : `Sin preguntas medidas: usa la estimación de ${formatearUsd(

@@ -101,7 +101,7 @@ export function FilaCuenta({
                         <span
                             className={
                                 esGrupo
-                                    ? "font-display text-[13.5px] font-semibold"
+                                    ? "font-display text-[14px] font-semibold"
                                     : esAgrupacion
                                       ? "font-semibold"
                                       : ""
@@ -110,7 +110,7 @@ export function FilaCuenta({
                             <Resaltado texto={cuenta.nombre} busqueda={busqueda} />
                         </span>
                         {cuenta.codigo_sii ? (
-                            <span className="tabular ml-1 shrink-0 text-[11px] text-[var(--foreground-muted)]" title="Código SII">
+                            <span className="tabular ml-1 shrink-0 text-[12px] text-[var(--foreground-muted)]" title="Código SII">
                                 SII {cuenta.codigo_sii}
                             </span>
                         ) : null}
@@ -149,7 +149,8 @@ export function FilaCuenta({
                             </>
                         ) : null}
                         {puedeEditar && modo === "nada" ? (
-                            inactiva ? (
+                            <span className="accion-fila flex gap-0.5">
+                            {inactiva ? (
                                 <Boton variante="fantasma" onClick={() => setModo("reactivar")}>
                                     Reactivar
                                 </Boton>
@@ -184,7 +185,8 @@ export function FilaCuenta({
                                         <Icon name="trash" className="size-4" />
                                     </button>
                                 </>
-                            )
+                            )}
+                            </span>
                         ) : null}
                     </div>
                     {/* Dentro de la celda: un <dialog> no puede ser hijo de <tbody>. */}
@@ -236,7 +238,7 @@ export function FilaCuenta({
                             </div>
                         </div>
                         {errores.length > 0 ? (
-                            <p role="alert" className="mt-2 text-[12.5px] text-[var(--critico)]">
+                            <p role="alert" className="mt-2 text-[13px] text-[var(--critico)]">
                                 {errores.join(" ")}
                             </p>
                         ) : null}

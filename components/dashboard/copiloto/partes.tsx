@@ -50,7 +50,7 @@ function Fragmentos({ fragmentos, enlaces }: { readonly fragmentos: readonly Fra
                         <ConEnlaces texto={f.texto} enlaces={enlaces} />
                     </strong>
                 ) : f.tipo === "codigo" ? (
-                    <code key={i} className="rounded bg-[var(--background-raised)] px-1 py-px font-mono text-[12.5px]">
+                    <code key={i} className="rounded bg-[var(--background-raised)] px-1 py-px font-mono text-[13px]">
                         {f.texto}
                     </code>
                 ) : (
@@ -83,7 +83,7 @@ function TablaRespuesta({
                 tabIndex={0}
                 className="max-h-80 w-full overflow-auto rounded-lg border border-[var(--border-subtle)]"
             >
-                <table className="w-full border-separate border-spacing-0 text-[12.5px]">
+                <table className="w-full border-separate border-spacing-0 text-[13px]">
                     <thead className="sticky top-0 bg-[var(--background-raised)]">
                         <tr>
                             {encabezados.map((celda, i) => (
@@ -153,7 +153,7 @@ export function TextoEnriquecido({ texto, enlaces }: { readonly texto: string; r
 
 export function BurbujaUsuario({ texto, seleccion }: { readonly texto: string; readonly seleccion?: string }) {
     return (
-        <div className="ml-auto max-w-[85%] animate-aparecer whitespace-pre-wrap rounded-xl rounded-br-sm bg-[var(--background-raised)] px-3.5 py-2.5 text-[13.5px] leading-relaxed text-[var(--foreground)]">
+        <div className="ml-auto max-w-[85%] animate-aparecer whitespace-pre-wrap rounded-xl rounded-br-sm bg-[var(--background-raised)] px-3.5 py-2.5 text-[14px] leading-relaxed text-[var(--foreground)]">
             {seleccion && (
                 <blockquote className="mb-1.5 line-clamp-3 border-l-2 border-[var(--accent)] pl-2 text-[12px] text-[var(--foreground-muted)]">
                     <span className="sr-only">Sobre el texto: </span>
@@ -184,7 +184,7 @@ function TarjetaPropuesta({
                 Asiento propuesto · {NOMBRE_TIPO[propuesta.tipo_comprobante]} · {formatearFechaContable(propuesta.fecha)}
             </p>
             <p className="mt-0.5 font-medium">{propuesta.glosa}</p>
-            <table className="mt-2 w-full text-[12.5px]">
+            <table className="mt-2 w-full text-[13px]">
                 <thead className="sr-only">
                     <tr>
                         <th scope="col">Cuenta</th>
@@ -232,11 +232,11 @@ export function BurbujaAsistente({ mensaje, alValorar, alLlenarFormulario }: Bur
             >
                 <Icon name="sparkle" className="size-4" />
             </div>
-            <div className="min-w-0 flex-1 pt-0.5 text-[13.5px] leading-relaxed text-[var(--foreground)]">
+            <div className="min-w-0 flex-1 pt-0.5 text-[14px] leading-relaxed text-[var(--foreground)]">
                 {mensaje.texto && <TextoEnriquecido texto={mensaje.texto} enlaces={mensaje.enlaces} />}
                 {mensaje.propuesta && <TarjetaPropuesta propuesta={mensaje.propuesta} alLlenar={alLlenarFormulario} />}
                 {esperando && (
-                    <p className="flex items-center gap-2 text-[12.5px] text-[var(--foreground-muted)]">
+                    <p className="flex items-center gap-2 text-[13px] text-[var(--foreground-muted)]">
                         {/* Solo opacidad: con "reducir movimiento" el punto queda quieto. */}
                         <span aria-hidden="true" className="size-1.5 rounded-full bg-[var(--accent)] motion-safe:animate-pulse" />
                         {mensaje.consultando ?? "Pensando…"}
@@ -245,7 +245,7 @@ export function BurbujaAsistente({ mensaje, alValorar, alLlenarFormulario }: Bur
                 {mensaje.aviso && (
                     <p
                         role={mensaje.estado === "error" ? "alert" : undefined}
-                        className={`mt-2 text-[12.5px] ${
+                        className={`mt-2 text-[13px] ${
                             mensaje.estado === "error" ? "text-[var(--critico)]" : "text-[var(--foreground-muted)]"
                         }`}
                     >
@@ -294,10 +294,10 @@ export function Sugerencias({ preguntas, alElegir }: SugerenciasProps) {
                 <Icon name="sparkle" className="size-5" />
             </div>
             <div>
-                <p className="font-display text-[15px] font-semibold text-[var(--foreground)]">
+                <p className="font-display text-[16px] font-semibold text-[var(--foreground)]">
                     ¿Qué quieres saber de tu contabilidad?
                 </p>
-                <p className="mt-1 text-[12.5px] text-[var(--foreground-muted)]">
+                <p className="mt-1 text-[13px] text-[var(--foreground-muted)]">
                     Prueba con una de estas preguntas o escribe la tuya.
                 </p>
             </div>
