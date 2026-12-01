@@ -1,67 +1,57 @@
-import { AboutSection } from "@/components/landing/AboutSection";
-import { FaqSection } from "@/components/landing/FaqSection";
-import { FeaturesSection } from "@/components/landing/FeaturesSection";
+import "@/components/landing/landing.css";
+
+import { BentoInicio } from "@/components/landing/BentoInicio";
+import { Confianza } from "@/components/landing/Confianza";
+import { CopilotoSection } from "@/components/landing/CopilotoSection";
 import { HeroSection } from "@/components/landing/HeroSection";
-import { ModuleStrip } from "@/components/landing/ModuleStrip";
 import { PricingSection } from "@/components/landing/PricingSection";
+import { Preguntas } from "@/components/landing/Preguntas";
+import { QueEsFinova } from "@/components/landing/QueEsFinova";
+import { Razones } from "@/components/landing/Razones";
 import { SiteFooter } from "@/components/landing/SiteFooter";
 import { SiteHeader } from "@/components/landing/SiteHeader";
-import { TrustSection } from "@/components/landing/TrustSection";
-import { Reveal } from "@/components/ui/Reveal";
 import { SaltarAlContenido } from "@/components/ui/SaltarAlContenido";
 
 /**
  * Página de inicio de Finova.
  *
- * Es solo una raíz de composición: no tiene lógica ni marcado propio, ordena las
- * secciones. Cada una vive en su archivo, lo que mantiene los archivos revisables
- * y permite mover el orden sin tocar el contenido.
+ * Es solo una raíz de composición: ordena las secciones, cada una en su archivo.
+ * Todo el CSS de la landing va bajo .lp (components/landing/landing.css) para no
+ * filtrarse a las demás rutas. Casi todo es de servidor; solo HeaderScroll y
+ * CarruselRazones son de cliente.
  *
- * El envoltorio .landing activa el tema oscuro propio de la landing
- * (globals.css, `.dark:has(.landing)`); `contents` hace que no exista como
- * caja, así que no altera el layout del body.
- *
- * Detalle importante sobre Reveal: las secciones se pasan como `children` desde
- * aquí, que es un componente de servidor. Así siguen renderizándose en el
- * servidor aunque Reveal sea de cliente. Si se importaran dentro de Reveal
- * pasarían al bundle del navegador sin que nada lo advirtiera.
- *
- * HeroSection queda fuera de Reveal: trae su propia entrada escalonada, y
- * envolverla sumaría un segundo movimiento encima.
+ * El diseño es el de la maqueta aprobada. Quedan fuera, sin borrar sus archivos,
+ * TrustSection y FaqSection (reemplazadas por Confianza y Preguntas), además de «Cómo funciona» (ComoFunciona, los tres pasos, que se retiró
+ * por ahora), la demo animada, el carrusel de módulos, «Ventajas» y la «Qué es
+ * Finova» anteriores.
  */
 export default function LandingPage() {
     return (
-        <div className="landing contents">
+        <div className="lp">
             <SaltarAlContenido destino="#contenido-principal" />
-            <SiteHeader />
+            <div className="marco">
+                <SiteHeader />
 
-            <main id="contenido-principal" className="flex-1">
-                <HeroSection />
+                <main id="contenido-principal">
+                    <HeroSection />
 
-                <ModuleStrip />
+                    <div className="fondo">
+                        <BentoInicio />
+                        <section className="pasos" id="como-funciona">
+                            <QueEsFinova />
+                            <Razones />
+                            <CopilotoSection />
+                        </section>
+                        <div className="crema">
+                            <Confianza />
+                            <PricingSection />
+                            <Preguntas />
+                        </div>
+                    </div>
+                </main>
 
-                <Reveal>
-                    <AboutSection />
-                </Reveal>
-
-                <Reveal>
-                    <FeaturesSection />
-                </Reveal>
-
-                <Reveal>
-                    <PricingSection />
-                </Reveal>
-
-                <Reveal>
-                    <TrustSection />
-                </Reveal>
-
-                <Reveal>
-                    <FaqSection />
-                </Reveal>
-            </main>
-
-            <SiteFooter />
+                <SiteFooter />
+            </div>
         </div>
     );
 }

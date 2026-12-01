@@ -10,6 +10,9 @@ import { useEffect, useRef, type ReactNode } from "react";
  * variantes group-data-[compact=true] de SiteHeader). Mismo patrón que Reveal:
  * escribir un atributo evita un re-render de React.
  *
+ * `className` permite que otra barra (la de la landing nueva) use este mismo comportamiento sin las
+ * clases de la anterior.
+ *
  * El contenido llega como `children` desde SiteHeader, que es de servidor, así
  * que el marcado del nav no entra al bundle del navegador.
  *
@@ -17,7 +20,7 @@ import { useEffect, useRef, type ReactNode } from "react";
  * escuchar el evento scroll: el observador no corre en cada píxel de scroll y
  * solo avisa cuando el centinela entra o sale de pantalla.
  */
-export function HeaderScroll({ children }: { readonly children: ReactNode }) {
+export function HeaderScroll({ children, className = "site-header-bar group z-50" }: { readonly children: ReactNode; readonly className?: string }) {
     const sentinelRef = useRef<HTMLDivElement>(null);
     const headerRef = useRef<HTMLElement>(null);
 
@@ -47,7 +50,7 @@ export function HeaderScroll({ children }: { readonly children: ReactNode }) {
                 className="pointer-events-none absolute inset-x-0 top-0 h-6"
             />
 
-            <header ref={headerRef} data-compact="false" className="site-header-bar group z-50">
+            <header ref={headerRef} data-compact="false" className={className}>
                 {children}
             </header>
         </>

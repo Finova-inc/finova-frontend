@@ -371,7 +371,7 @@ export function LoginForm() {
             <button
                 type="submit"
                 disabled={isSubmitting || isLockedOut}
-                className="mt-2 flex items-center justify-center gap-2 rounded-lg bg-[var(--accent)] px-5 py-3.5 font-display text-[15px] font-semibold text-ink transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
+                className="mt-2 flex items-center justify-center gap-2 rounded-full bg-[var(--accent)] px-5 py-3.5 font-display text-[15px] font-semibold text-ink transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
             >
                 {isSubmitting ? "Verificando…" : "Iniciar sesión"}
                 {!isSubmitting && <Icon name="arrowRight" className="size-4" />}
